@@ -1115,7 +1115,7 @@ body{background:#e6e6ef;color:var(--ink)}
 /* ===== v10 · splash copy, explore-style pokes ===== */
 .sp-h{font-family:"Noto Sans KR",var(--font);font-size:44px;font-weight:700;letter-spacing:-.05em;line-height:1.16;bottom:176px}
 .sp-p{bottom:118px;line-height:1.5;max-width:300px}
-.pdial{height:calc(100% - 64px)!important;min-height:0;margin-top:0;-webkit-mask:linear-gradient(180deg,transparent 0,#000 16%,#000 82%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 16%,#000 82%,transparent 100%)}
+.pdial{height:calc(100% - 128px)!important;min-height:0;margin-top:0;-webkit-mask:linear-gradient(180deg,transparent 0,#000 16%,#000 82%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 16%,#000 82%,transparent 100%)}
 .wcenter{left:18px;right:16px;height:124px;margin-top:-72px;border-radius:62px;padding:0 14px 0 150px;background:#fff;border:0;box-shadow:0 16px 40px rgba(70,70,120,.12),0 1px 2px rgba(70,70,120,.06);-webkit-backdrop-filter:none;backdrop-filter:none}
 .wc-txt b{font-size:19px;font-weight:700;letter-spacing:-.03em;color:#111;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
 .wc-txt span{font-size:15px;color:#7d7d86;margin-top:1px}
@@ -1131,6 +1131,12 @@ body{background:#e6e6ef;color:var(--ink)}
 .pkacts{position:absolute;left:0;right:0;bottom:158px;display:flex;justify-content:center;gap:8px;z-index:5}
 .pkacts button{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.9);color:#111;font-size:14px;font-weight:600;box-shadow:0 8px 20px rgba(70,70,120,.12);display:flex;align-items:center;gap:6px}
 #wLike.on{color:var(--coral)}
+
+/* v12 · memo card back under the dial */
+.wmsg{position:relative;z-index:5;margin:6px 20px 0;padding:16px 18px;border-radius:24px}
+.wmsg q{font-size:16px;font-weight:500;color:#111;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wmsg .meta .lab{font-size:12px;line-height:1.35}
+.wmsg .hrt.on{color:var(--coral)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -1345,12 +1351,13 @@ body{background:#e6e6ef;color:var(--ink)}
     <!-- 받은 콕 · 다이얼 -->
     <section class="screen full withdock" data-s="pokes" data-nomini data-parent="kok" style="overflow:hidden">
       <div class="pad">
-        <div class="bigt" data-r style="margin-bottom:0"><h1>Pokes</h1><div style="display:flex;gap:2px"><button class="ib2 tap" id="wLike" aria-label="좋아요"></button><button class="ib2 tap" id="wReply" aria-label="답장 콕" data-ic="hand"></button><button class="ib2 tap" id="pkMore" aria-label="더보기" data-ic="more"></button></div></div>
+        <div class="bigt" data-r style="margin-bottom:0"><h1>Pokes</h1><button class="ib2 tap" id="pkMore" aria-label="더보기" data-ic="more"></button></div>
       </div>
       <div class="pdial" id="wheel" tabindex="0" aria-label="받은 콕 다이얼. 위아래 화살표로 돌려요">
-        <div class="wcenter" id="wcenter"><div class="wc-txt"><b id="wcT"></b><span id="wcA"></span><em id="wcM"></em></div><button class="wplay tap" id="wcPlay">Play</button></div>
+        <div class="wcenter" id="wcenter"><div class="wc-txt"><b id="wcT"></b><span id="wcA"></span></div><button class="wplay tap" id="wcPlay">Play</button></div>
         <div id="witems"></div>
       </div>
+      <div class="wmsg" id="wmsg" aria-live="polite"></div>
     </section>
 
     <!-- D4 받은 콕 -->
@@ -2539,12 +2546,13 @@ function wheelDraw() { const W = $('#wheel'), h = W.clientHeight, cy = h / 2 - 1
   $$('.witem', W).forEach(el => { const i = +el.dataset.wi, d = i - wpos, a = d * STEP; if (Math.abs(a) > 1.2) { el.style.opacity = 0; el.style.pointerEvents = 'none'; return; }
     const x = 22 + R * (1 - Math.cos(a)), y = cy + R * Math.sin(a), sc = 1 - Math.min(.3, Math.abs(d) * .08);
     el.style.transform = `translate(${x}px,${y - 60}px) rotate(${-a}rad) scale(${sc})`; el.style.opacity = Math.max(.06, 1 - Math.abs(d) * .2); el.style.pointerEvents = 'auto';
-    el.querySelector('.wlab').style.opacity = Math.min(1, Math.abs(d) * 1.6); el.style.zIndex = 100 - Math.round(Math.abs(d) * 10);
+    el.querySelector('.wlab').style.opacity = Math.max(0, Math.min(1, (Math.abs(d) - .35) * 2.2)); el.style.zIndex = 100 - Math.round(Math.abs(d) * 10);
     el.classList.toggle('spin', POKES[i].song === cur && playing && Math.abs(d) < .5); });
   const n = Math.round(wpos); if (n !== wIdx) { wIdx = n; wheelPick(n); } }
-function wheelPick(i) { const p = POKES[i], sg = SONGS[p.song]; const tx = $('.wc-txt'); tx.classList.add('swap');
-  setTimeout(() => { $('#wcT').textContent = sg.t; $('#wcA').textContent = `${sg.a}`; $('#wcM').textContent = `“${p.msg}” — ${p.who}, ${p.c} ${p.t}`; tx.classList.remove('swap');
-    $('#wLike').innerHTML = svg(wLiked.has(i) ? 'heartf' : 'heart', 20); $('#wLike').classList.toggle('on', wLiked.has(i)); $('#wReply').setAttribute('aria-label', `${p.c}에 답장 콕`); wPlayBtn(); }, 160);
+function wheelPick(i) { const p = POKES[i], sg = SONGS[p.song]; const tx = $('.wc-txt'), mm = $('#wmsg'); tx.classList.add('swap'); mm.classList.add('swap');
+  setTimeout(() => { $('#wcT').textContent = sg.t; $('#wcA').textContent = `${sg.a} · ${p.c}에서`; tx.classList.remove('swap');
+    mm.innerHTML = `<q></q><div class="meta"><span class="av" style="background:${p.av}">${p.who[0]}</span><span class="lab muted"><b style="color:#111">${p.who}</b> · ${p.c} · ${p.t}에 보냄</span><button class="hrt tap${wLiked.has(i) ? ' on' : ''}" data-wlike aria-label="좋아요">${svg(wLiked.has(i) ? 'heartf' : 'heart', 18)}</button><button class="rep tap" data-wreply>답장 콕</button></div>`;
+    mm.querySelector('q').textContent = p.msg; mm.classList.remove('swap'); wPlayBtn(); }, 160);
   if (navigator.vibrate) try { navigator.vibrate(6); } catch (e) {} }
 function wPlayBtn() { const p = POKES[wIdx]; const on = p && cur === p.song && playing; $('#wcPlay').textContent = on ? 'Pause' : 'Play'; $('#wcPlay').classList.toggle('on', on); }
 function wheelLoop() { if (!wdrag) { wpos += wvel; wvel *= .9; if (Math.abs(wvel) < .004) { wvel = 0; wpos += (Math.round(wpos) - wpos) * .2; } }
@@ -2558,9 +2566,10 @@ wEl.addEventListener('pointermove', e => { if (!wdrag) return; const dy = e.clie
 wEl.addEventListener('pointerup', e => { const d = wdrag; wdrag = null; if (d && d.moved < 6) { const it = document.elementFromPoint(e.clientX, e.clientY); const w = it && it.closest('.witem'); if (w) wheelGo(+w.dataset.wi); } });
 wEl.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); wheelGo(Math.min(POKES.length - 1, wIdx + 1)); } if (e.key === 'ArrowUp') { e.preventDefault(); wheelGo(Math.max(0, wIdx - 1)); } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#wcPlay').click(); } });
 $('#wcPlay').addEventListener('click', e => { e.stopPropagation(); const p = POKES[wIdx]; if (cur === p.song) playing = !playing; else { setSong(p.song); playing = true; } syncPlay(); wPlayBtn(); });
-$('#wLike').addEventListener('click', () => { const b = $('#wLike'), on = !wLiked.has(wIdx); on ? wLiked.add(wIdx) : wLiked.delete(wIdx); b.classList.toggle('on', on); b.innerHTML = svg(on ? 'heartf' : 'heart', 20); b.animate([{ transform: 'scale(1.3)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
+$('#wmsg').addEventListener('click', e => { if (e.target.closest('[data-wreply]')) { pkReply(); return; }
+  const b = e.target.closest('[data-wlike]'); if (!b) return; const on = !wLiked.has(wIdx); on ? wLiked.add(wIdx) : wLiked.delete(wIdx); b.classList.toggle('on', on); b.innerHTML = svg(on ? 'heartf' : 'heart', 18); b.animate([{ transform: 'scale(1.35)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
 function pkReply() { const p = POKES[wIdx], g = GC.find(x => x.c === p.c); closeSheets(); kokTo(p.c, p.t, [p.song].concat(g ? g.songs : [])); }
-$('#wReply').addEventListener('click', pkReply); $('#pkReply').addEventListener('click', pkReply);
+$('#pkReply').addEventListener('click', pkReply);
 $('#pkMore').addEventListener('click', () => openSheet('pkSheet'));
 $('#pkList').addEventListener('click', () => { closeSheets(); show('inbox'); });
 $('#pkClose').addEventListener('click', () => { closeSheets(); show('kok'); });
