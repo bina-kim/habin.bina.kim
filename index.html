@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="No.1 Radio">
+<title>World No.1 Radio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm night-time radio app — spin the planet, hear what's No.1 there
+   IDEA: Radio Garden-style tuner: the globe is the dial, the ring in the middle is the needle
+   PICTURE: full-screen dark globe with glowing green station dots under a fixed tuning ring
+   COLOUR and TYPE: charcoal #121414 space, land #2a302d, signal green #c6ff3d, white text · Space Grotesk + Inter
+   LAYOUT: phone app — top bar, globe fills the screen, bottom sheet "now tuned", tab bar; sheet floats left on wide screens */
+:root{color-scheme:dark;--bg:#121414;--sea:#1a1e1d;--land:#2c3330;--edge:#3a4440;--ink:#f2f5f3;--soft:#9aa5a0;--g:#c6ff3d;--sheet:#1c2120;--line:#2c3431}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+.num{font-family:"Space Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;position:relative;z-index:3}
+.brand{font:700 18px "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.brand span{color:var(--g)}
+.clockTop{font-size:14px;color:var(--soft)}
+.topR{display:flex;align-items:center;gap:8px}
+.meBtn{min-height:40px;padding:0 12px 0 26px;border-radius:999px;border:1px solid var(--line);background:#1c2120 radial-gradient(circle at 13px 50%,#fff 0 4px,transparent 4.5px);color:var(--ink);font-family:"Space Grotesk",sans-serif;cursor:pointer;white-space:nowrap}
+.tourBtn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--g);background:transparent;color:var(--g);font:700 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tourBtn svg{width:14px;height:14px}
+.tourBtn[aria-pressed=true]{background:var(--g);color:#08130d}
+.prog[hidden]{display:none}
+.view{flex:1;position:relative;display:none}
+.view.on{display:block}
+#globeWrap{position:absolute;inset:0;touch-action:none;cursor:grab}
+#globeWrap:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 6px rgba(0,0,0,.25);pointer-events:none;transition:border-color .2s}
+.ring.hit{border-color:var(--g);box-shadow:0 0 0 6px rgba(198,255,61,.15),0 0 24px rgba(198,255,61,.35)}
+.hint{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:13px;color:var(--soft);pointer-events:none}
+.sheet{position:absolute;left:10px;right:10px;bottom:10px;max-width:460px;margin:0 auto;background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:2}
+.prog{position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 2px 2px;background:#2c3431;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--g)}
+.prog[hidden],.tourTag[hidden],.morePop[hidden]{display:none}
+.tourTag{color:var(--g);font-weight:700}
+.head{display:flex;align-items:center;gap:6px;height:34px}
+.where{flex:1;font-size:13px;color:var(--soft);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.where b{color:var(--g);font-weight:700}
+.ib{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:#252b29;color:var(--ink);cursor:pointer;font:700 12px "Space Grotesk",sans-serif}
+.ib svg{width:16px;height:16px}
+.ib[aria-pressed=true],.ib[aria-expanded=true]{color:var(--g);border-color:var(--g)}
+.title{font:700 24px/1.25 "Space Grotesk",sans-serif;height:30px;margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{display:flex;align-items:baseline;gap:10px;height:22px}
+.artist{flex:1;margin:0;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artist .feat{color:var(--soft);font-weight:400}
+.clock{flex:none;margin:0;font-size:13px;color:var(--soft);white-space:nowrap}
+.clock .t{font-size:15px;font-weight:700;color:var(--ink)}
+.acts{display:flex;gap:6px;margin-top:10px}
+.acts a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 13px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;border:1px solid var(--line);background:#252b29;color:var(--ink)}
+.acts a.sp{background:var(--g);color:#08130d;border-color:var(--g);flex:1}
+.acts .ib{width:40px;height:40px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.morePop{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.morePop p{margin:0 0 4px;font-size:12px;color:var(--soft)}
+.more{list-style:none;margin:0;padding:0}
+.more li{display:flex;gap:10px;padding:5px 0;font-size:14px}
+.more .n{color:var(--g);width:1.2em;flex:none;font-weight:700}
+.more em{font-style:normal;color:var(--soft)}
+.tabs{display:flex;border-top:1px solid var(--line);background:#161a19;padding-bottom:env(safe-area-inset-bottom);position:relative;z-index:3}
+.tabs button{flex:1;min-height:56px;background:none;border:0;color:var(--soft);font:500 13px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.tabs svg{width:22px;height:22px}
+.tabs button[aria-selected=true]{color:var(--g)}
+.list{position:absolute;inset:0;overflow-y:auto;padding:4px 16px 24px;-webkit-overflow-scrolling:touch}
+.list h2{font:700 24px/1.1 "Space Grotesk",sans-serif;margin:8px 0 12px}
+.search{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px;margin-bottom:12px}
+.item{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.item .cc{width:44px;height:44px;border-radius:12px;background:#232a28;display:grid;place-items:center;font:700 13px "Space Grotesk";color:var(--g)}
+.item .nm{font-size:13px;color:var(--soft)}
+.item .sg{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .ar{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .tm{font-size:13px;color:var(--soft);white-space:nowrap}
+.empty{color:var(--soft);padding:24px 4px}
+.note{font-size:13px;color:var(--soft);margin-top:20px}
+.note a{color:inherit}
+@media(min-width:900px){body:not(.phone) .sheet{left:24px;right:auto;bottom:24px;width:420px;margin:0}body:not(.phone) .list{max-width:720px;margin:0 auto;left:0;right:0}}
+/* ---- phone preview on desktop ---- */
+.statusbar,.viewToggle{display:none}
+html:has(body.phone),body.phone{background:#fff}
+body.phone .app{top:50%;left:50%;right:auto;bottom:auto;width:393px;height:min(852px,calc(100vh - 40px));transform:translate(-50%,-50%);border-radius:54px;border:12px solid #050606;outline:2px solid #2a302e;box-shadow:0 30px 80px rgba(0,0,0,.25),0 0 0 1px #000;overflow:hidden;padding:0;background:var(--bg)}
+body.phone .statusbar{display:flex;align-items:center;justify-content:space-between;height:54px;padding:16px 32px 0;font:600 15px Inter,sans-serif;flex:none;position:relative}
+body.phone .statusbar::after{content:"";position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000}
+.sbIcons{display:flex;gap:6px;align-items:center}.sbIcons i{display:block;background:var(--ink);border-radius:2px}
+body.phone .app::after{content:"";position:absolute;left:50%;bottom:8px;width:130px;height:5px;margin-left:-65px;border-radius:3px;background:rgba(255,255,255,.55);z-index:9;pointer-events:none}
+body.phone .tabs{padding-bottom:14px}
+.viewToggle{position:fixed;right:20px;bottom:20px;z-index:20;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#1c2120;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+@media(min-width:700px){.viewToggle{display:inline-flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){.ring{transition:none}}
+</style>
+</head>
+<body>
+<button class="viewToggle" id="viewToggle" type="button"></button>
+<div class="app">
+  <div class="statusbar" aria-hidden="true"><span class="num" id="sbTime">9:41</span><span class="sbIcons"><i style="width:3px;height:6px"></i><i style="width:3px;height:8px"></i><i style="width:3px;height:10px"></i><i style="width:3px;height:12px"></i><i style="width:24px;height:11px;margin-left:4px;border-radius:3px"></i></span></div>
+  <header class="top">
+    <div class="brand">No.1 <span>Radio</span></div>
+    <div class="topR">
+      <button class="clockTop num meBtn" id="myClock" type="button" aria-label="Show where I am"></button>
+      <button class="tourBtn" id="tour" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><span>Tour</span></button>
+    </div>
+  </header>
+
+  <main class="view on" id="v-explore" role="tabpanel" aria-label="Explore">
+    <div id="globeWrap" aria-label="Globe. Drag to spin, or use the arrows in the card to change country."><canvas id="cv"></canvas></div>
+    <div class="ring" id="ring" aria-hidden="true"></div>
+    <p class="hint" id="hint">Drag the globe · put a green dot in the ring</p>
+    <section class="sheet" id="sheet" aria-live="polite">
+      <div class="prog" id="prog" hidden><i id="progBar"></i></div>
+      <div class="head">
+        <p class="where"><span class="tourTag num" id="tourTag" hidden>Tour <span id="tourLeft">10</span>s · </span><span id="where"></span></p>
+        <button class="ib" id="prev" type="button" aria-label="Previous country (west)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="ib" id="next" type="button" aria-label="Next country (east)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="ib" id="fav" type="button" aria-pressed="false" aria-label="Save country"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      </div>
+      <p class="title" id="title"></p>
+      <div class="sub"><p class="artist" id="artist"></p><p class="clock"><span class="t num" id="time"></span> <span id="mood"></span></p></div>
+      <div class="acts" id="acts"></div>
+      <div class="morePop" id="morePop" hidden><p id="moreTitle"></p><ol class="more" id="more"></ol></div>
+    </section>
+  </main>
+
+  <main class="view" id="v-charts" role="tabpanel" aria-label="Charts">
+    <div class="list">
+      <h2>No.1 everywhere</h2>
+      <input class="search" id="q" type="search" placeholder="Search country, song or artist" aria-label="Search country, song or artist">
+      <div id="allList"></div>
+      <p class="note">Charts: Spotify daily charts compiled by <a href="https://kworb.net/spotify/">kworb.net</a>, latest chart day per country between Nov 22 and Nov 24, 2026. Clocks are live; rankings change when the app is updated. Listen buttons open the song in Spotify, YouTube or Apple Music.</p>
+    </div>
+  </main>
+
+  <main class="view" id="v-saved" role="tabpanel" aria-label="Saved">
+    <div class="list">
+      <h2>Saved countries</h2>
+      <div id="savedList"></div>
+    </div>
+  </main>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" type="button" data-v="explore" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>Explore</button>
+    <button role="tab" type="button" data-v="charts" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button>
+    <button role="tab" type="button" data-v="saved" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Saved</button>
+  </nav>
+</div>
+
+<script>window.echarts={registerMap:(n,g)=>{window.__world=g}};</script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const D=[
+ ["global","Worldwide","UTC",null,null,"2026-11-24",[["Flower In A Hurricane","Justice","Tame Impala, SZA, King Gizzard & The Lizard Wizard"],["Stop The Wedding!","Ashe"],["BbY WOW","KAROL G","Judeline, rusowsky"]]],
+ ["au","Australia","Australia/Sydney",-33.87,151.21,"2026-11-24",[["Stop The Wedding!","Ashe"],["Housewife","Tate McRae"],["Flower In A Hurricane","Justice"]]],
+ ["kr","South Korea","Asia/Seoul",37.57,126.98,"2026-11-24",[["NEON","A2O","A2O LITE"],["The Adult I Dreamed Of","Meomuru"],["체포하겠어","ILLIT"]]],
+ ["jp","Japan","Asia/Tokyo",35.68,139.69,"2026-11-23",[["しわあわせ","Vaundy"],["結び","Ayumu Imazu"],["Yes! 東京","EBiDAN"]]],
+ ["tw","Taiwan","Asia/Taipei",25.03,121.56,"2026-11-23",[["Love Options","BESTie"],["甲乙丙丁 - 你我怎么两清","Jess Lee"],["NEON","A2O"]]],
+ ["ph","Philippines","Asia/Manila",14.6,120.98,"2026-11-24",[["ako ang bagyo","SHEAN"],["Na Para Bang","Mariah Deborah"],["Mahal Magmahal","Esremborak"]]],
+ ["id","Indonesia","Asia/Jakarta",-6.2,106.85,"2026-11-24",[["Iqro'","Raim Laode"],["Sesi Potret","eńau","Ari Lesmana"],["Dunia Yang Nanti","Raim Laode"]]],
+ ["th","Thailand","Asia/Bangkok",13.75,100.5,"2026-11-23",[["อย่ามากกว่าฉันก็พอ (Jealous)","GAVIN:D","Violette Wautier"],["เขียว เหลือง แดง (Get high)","PUN","THE TOYS"],["เมื่อไหร่จะมี (มีใจให้กัน)","BLVCKHEART"]]],
+ ["in","India","Asia/Kolkata",28.61,77.21,"2026-11-23",[["Alfaaz","Hamza Malik","Zain Zohaib"],["Dilruba Dilnasheen","Rito Riba","Siddhant Kaushal"],["Veezha Veera","Sai Abhyankkar"]]],
+ ["tr","Türkiye","Europe/Istanbul",41.01,28.98,"2026-11-24",[["Umrumdışı","Mabel Matiz"],["Kralın Kızı","Ahiyan"],["AYRILIYORUZ","Zeki Arkun"]]],
+ ["za","South Africa","Africa/Johannesburg",-26.2,28.05,"2026-11-22",[["Nayvee's Prayer","DJ Zinhle","Nayvee Womculo, Young Stunna"],["Ubaba wakho","Mzukulu","Naledi Aphiwe"],["Luqale sakudlala","G-Jealous"]]],
+ ["se","Sweden","Europe/Stockholm",59.33,18.07,"2026-11-23",[["Djurens vaggvisa","Humlan Djojj","Josefine Götestam"],["Last Christmas","Wham!"],["All I Want for Christmas Is You","Mariah Carey"]]],
+ ["de","Germany","Europe/Berlin",52.52,13.4,"2026-11-23",[["Flower In A Hurricane","Justice","Tame Impala, SZA"],["365","Sampagne"],["Last Christmas","Wham!"]]],
+ ["fr","France","Europe/Paris",48.86,2.35,"2026-11-23",[["Fille à Papa","Vacra","La Rvfleuze"],["Flower In A Hurricane","Justice"],["Bodycount","Le Crime","TK"]]],
+ ["it","Italy","Europe/Rome",41.9,12.5,"2026-11-23",[["Victory Lap","Sfera Ebbasta","Shiva, Geolier"],["800 cv","Sfera Ebbasta"],["Purosangue","Sfera Ebbasta"]]],
+ ["es","Spain","Europe/Madrid",40.42,-3.7,"2026-11-24",[["RETRICA","Lucho RK"],["RIGHT NOW","Lucho RK"],["Jukiar","Clarent","Quevedo"]]],
+ ["ng","Nigeria","Africa/Lagos",6.52,3.38,"2026-11-23",[["Feel Alright","Rema","Wizkid"],["If You Like","BNXN"],["Oh My","Kidd Carder","BNXN"]]],
+ ["gb","United Kingdom","Europe/London",51.51,-0.13,"2026-11-24",[["Babydoll","Jamie Miller"],["Stop The Wedding!","Ashe"],["Flower In A Hurricane","Justice"]]],
+ ["br","Brazil","America/Sao_Paulo",-23.55,-46.63,"2026-11-23",[["Pós - Ao Vivo","Felipe e Rodrigo"],["Postinho de Gasolina","João Gustavo e Murilo","Grelo"],["Geme Baixo","MC Jvila"]]],
+ ["ar","Argentina","America/Argentina/Buenos_Aires",-34.6,-58.38,"2026-11-23",[["Vuelve","Anuel AA"],["Las mas bonitas son p#tas","Anuel AA"],["BbY WOW","KAROL G"]]],
+ ["us","USA (East)","America/New_York",40.71,-74.0,"2026-11-24",[["Flower In A Hurricane","Justice","Tame Impala, SZA, King Gizzard & The Lizard Wizard"],["Choosin' Texas","Ella Langley"],["Last Christmas","Wham!"]]],
+ ["ca","Canada (Toronto)","America/Toronto",43.65,-79.38,"2026-11-23",[["Flower In A Hurricane","Justice","Tame Impala, SZA"],["Housewife","Tate McRae"],["Choosin' Texas","Ella Langley"]]],
+ ["co","Colombia","America/Bogota",4.71,-74.07,"2026-11-24",[["Peli De Terror","Køddy G","THE FAVORITES"],["PARADIXE","Feid","El Americano 4KT, Pirlo"],["CAPCANA COCOA","Blessd","Anuel AA"]]],
+ ["mx","Mexico","America/Mexico_City",19.43,-99.13,"2026-11-23",[["Suzuki (from GTAVI: The Album)","Fuerza Regida"],["Olimpo","Neton Vega","Fuerza Regida"],["BbY WOW","KAROL G"]]]
+].map(([c,n,tz,lat,lon,d,s])=>({c,n,tz,lat,lon,d,s}));
+const GEO=D.filter(x=>x.lat!=null).sort((a,b)=>a.lon-b.lon);
+const byC=Object.fromEntries(D.map(x=>[x.c,x]));
+
+/* ---------- where am I? estimated from the device's time zone (no permission needed) ---------- */
+const TZ={"Asia/Seoul":[37.57,126.98],"Asia/Tokyo":[35.68,139.69],"Asia/Shanghai":[31.23,121.47],"Asia/Hong_Kong":[22.32,114.17],"Asia/Taipei":[25.03,121.56],"Asia/Singapore":[1.35,103.82],"Asia/Manila":[14.6,120.98],"Asia/Jakarta":[-6.2,106.85],"Asia/Bangkok":[13.75,100.5],"Asia/Ho_Chi_Minh":[10.82,106.63],"Asia/Saigon":[10.82,106.63],"Asia/Kuala_Lumpur":[3.14,101.69],"Asia/Kolkata":[22.57,88.36],"Asia/Calcutta":[22.57,88.36],"Asia/Dubai":[25.2,55.27],"Asia/Riyadh":[24.71,46.68],"Asia/Jerusalem":[31.77,35.21],"Europe/Istanbul":[41.01,28.98],"Europe/Moscow":[55.75,37.62],"Europe/London":[51.51,-0.13],"Europe/Dublin":[53.35,-6.26],"Europe/Paris":[48.86,2.35],"Europe/Berlin":[52.52,13.4],"Europe/Madrid":[40.42,-3.7],"Europe/Rome":[41.9,12.5],"Europe/Amsterdam":[52.37,4.9],"Europe/Brussels":[50.85,4.35],"Europe/Zurich":[47.37,8.54],"Europe/Vienna":[48.21,16.37],"Europe/Stockholm":[59.33,18.07],"Europe/Oslo":[59.91,10.75],"Europe/Copenhagen":[55.68,12.57],"Europe/Helsinki":[60.17,24.94],"Europe/Warsaw":[52.23,21.01],"Europe/Lisbon":[38.72,-9.14],"Europe/Athens":[37.98,23.73],"Africa/Cairo":[30.04,31.24],"Africa/Lagos":[6.52,3.38],"Africa/Nairobi":[-1.29,36.82],"Africa/Johannesburg":[-26.2,28.05],"America/New_York":[40.71,-74.0],"America/Toronto":[43.65,-79.38],"America/Chicago":[41.88,-87.63],"America/Denver":[39.74,-104.99],"America/Phoenix":[33.45,-112.07],"America/Los_Angeles":[34.05,-118.24],"America/Vancouver":[49.28,-123.12],"America/Anchorage":[61.22,-149.9],"Pacific/Honolulu":[21.31,-157.86],"America/Mexico_City":[19.43,-99.13],"America/Bogota":[4.71,-74.07],"America/Lima":[-12.05,-77.04],"America/Santiago":[-33.45,-70.67],"America/Sao_Paulo":[-23.55,-46.63],"America/Argentina/Buenos_Aires":[-34.6,-58.38],"America/Buenos_Aires":[-34.6,-58.38],"Australia/Sydney":[-33.87,151.21],"Australia/Melbourne":[-37.81,144.96],"Australia/Brisbane":[-27.47,153.03],"Australia/Perth":[-31.95,115.86],"Pacific/Auckland":[-36.85,174.76]};
+const ME=(()=>{let tz="UTC";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}catch(e){}
+  const city=tz.split("/").pop().replace(/_/g," ");
+  if(TZ[tz])return{tz,city,lat:TZ[tz][0],lon:TZ[tz][1],exact:true};
+  const off=-new Date().getTimezoneOffset()/60;return{tz,city,lat:25,lon:Math.max(-180,Math.min(180,off*15)),exact:false}})();
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*Math.asin(Math.sqrt(x))};
+const NEAR=GEO.reduce((b,x)=>hav(ME.lat,ME.lon,x.lat,x.lon)<hav(ME.lat,ME.lon,b.lat,b.lon)?x:b,GEO[0]);
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const F={};const fm=(tz,o)=>{const k=tz+JSON.stringify(o);return F[k]||(F[k]=new Intl.DateTimeFormat("en-GB",{timeZone:tz,...o}))};
+const hm=tz=>fm(tz,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+const hr=tz=>+fm(tz,{hour:"numeric",hourCycle:"h23"}).format(new Date());
+const mood=h=>h<5?"small hours":h<9?"morning commute":h<12?"late morning":h<14?"lunchtime":h<18?"afternoon":h<21?"evening":"night";
+const nice=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+let saved=[];try{saved=JSON.parse(localStorage.getItem("no1-saved")||"[]")}catch(e){}
+const keep=()=>{try{localStorage.setItem("no1-saved",JSON.stringify(saved))}catch(e){}};
+
+let cur=byC[location.hash.slice(1)]||NEAR,isStatic=false;
+
+/* ---------- sheet ---------- */
+const q=s=>encodeURIComponent(s);
+function renderSheet(){
+  // Compact, fixed-height card: always the same rows, each one line.
+  const x=cur,[t,a,ft]=x.s[0],s=t+" "+a,on=saved.includes(x.c);
+  $("where").innerHTML=`<b>No.1</b> · ${esc(x.n)}${x===NEAR?" · near you":""} · ${esc(nice(x.d))}`;
+  $("title").textContent=t;
+  $("artist").innerHTML=esc(a)+(ft?`<span class="feat"> · with ${esc(ft)}</span>`:"");
+  const fav=$("fav");fav.setAttribute("aria-pressed",on);fav.setAttribute("aria-label",on?"Remove from saved":"Save country");fav.querySelector("svg").setAttribute("fill",on?"currentColor":"none");
+  $("acts").innerHTML=`<a class="sp" href="https://open.spotify.com/search/${q(s)}" target="_blank" rel="noopener">Play on Spotify</a><a href="https://www.youtube.com/results?search_query=${q(s)}" target="_blank" rel="noopener">YouTube</a><a href="https://music.apple.com/search?term=${q(s)}" target="_blank" rel="noopener" aria-label="Apple Music">Apple</a><button class="ib" id="moreBtn" type="button" aria-expanded="false" aria-label="Also charting: No.2 and No.3">2·3</button>`;
+  $("moreTitle").textContent="Also charting in "+x.n;
+  $("more").innerHTML=x.s.slice(1).map((r,k)=>`<li><span class="n num">${k+2}</span><span>${esc(r[0])} <em>· ${esc(r[1])}</em></span></li>`).join("");
+  $("morePop").hidden=true;
+  tick();
+}
+$("fav").addEventListener("click",()=>{const c=cur.c;saved=saved.includes(c)?saved.filter(v=>v!==c):[...saved,c];keep();renderSheet();renderSaved()});
+$("acts").addEventListener("click",e=>{const b=e.target.closest("#moreBtn");if(!b)return;const open=$("morePop").hidden;$("morePop").hidden=!open;b.setAttribute("aria-expanded",open)});
+function tick(){
+  $("sbTime").textContent=new Intl.DateTimeFormat("en-GB",{hour:"numeric",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+  $("myClock").textContent=ME.city+" "+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+  $("time").textContent=hm(cur.tz)+(cur.c==="global"?" UTC":"");$("mood").textContent=cur.c==="global"?"":mood(hr(cur.tz));
+  document.querySelectorAll("[data-clk]").forEach(el=>el.textContent=hm(el.dataset.clk));
+}
+function select(x,fly=true){
+  cur=x;isStatic=false;renderSheet();
+  try{history.replaceState(null,"","#"+x.c)}catch(e){}
+  if(fly&&x.lat!=null&&G)G.flyTo(x);
+  if(G)G.draw();
+}
+
+/* ---------- lists ---------- */
+const item=x=>`<button class="item" type="button" data-c="${esc(x.c)}"><span class="cc">${esc(x.c==="global"?"WW":x.c.toUpperCase())}</span><span><div class="nm">${esc(x.n)}</div><div class="sg">${esc(x.s[0][0])}</div><div class="ar">${esc(x.s[0][1])}</div></span><span class="tm num" data-clk="${esc(x.tz)}"></span></button>`;
+function renderAll(){
+  const k=$("q").value.trim().toLowerCase();
+  const order=[byC.global,...GEO.slice().reverse()];
+  const l=order.filter(x=>!k||[x.n,x.c,...x.s.flat()].join(" ").toLowerCase().includes(k));
+  $("allList").innerHTML=l.length?l.map(item).join(""):`<p class="empty">No country or song matches “${esc(k)}”.</p>`;tick();
+}
+function renderSaved(){
+  const l=saved.map(c=>byC[c]).filter(Boolean);
+  $("savedList").innerHTML=l.length?l.map(item).join(""):`<p class="empty">Nothing saved yet. Tune into a country and tap the heart to keep it here.</p>`;tick();
+}
+$("q").addEventListener("input",renderAll);
+document.querySelectorAll(".list").forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest(".item");if(!b)return;show("explore");select(byC[b.dataset.c])}));
+
+/* ---------- tabs ---------- */
+function show(v){
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
+  if(v==="explore"&&G)G.resize();
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
+
+/* ---------- globe ---------- */
+let G=null;
+function decodeWorld(w){
+  if(!w)return null;
+  const sc=w.UTF8Scale||1024;
+  const dec=(s,o)=>{if(typeof s!=="string")return s;const r=[];let px=o[0],py=o[1];for(let i=0;i<s.length;i+=2){let x=s.charCodeAt(i)-64,y=s.charCodeAt(i+1)-64;x=(x>>1)^(-(x&1));y=(y>>1)^(-(y&1));x+=px;y+=py;px=x;py=y;r.push([x/sc,y/sc])}return r};
+  if(w.UTF8Encoding)for(const f of w.features){const g=f.geometry;if(!g)continue;
+    if(g.type==="Polygon")g.coordinates=g.coordinates.map((c,i)=>dec(c,g.encodeOffsets[i]));
+    else if(g.type==="MultiPolygon")g.coordinates=g.coordinates.map((p,i)=>p.map((c,j)=>dec(c,g.encodeOffsets[i][j])));}
+  w.UTF8Encoding=false;
+  w.features.forEach(f=>{const g=f.geometry;if(!g)return;const fix=r=>{const a=d3.geoArea({type:"Polygon",coordinates:[r]});return a>2*Math.PI?r.slice().reverse():r};
+    if(g.type==="Polygon")g.coordinates=g.coordinates.map(fix);else if(g.type==="MultiPolygon")g.coordinates=g.coordinates.map(p=>p.map(fix))});
+  return w;
+}
+function makeGlobe(){
+  const wrap=$("globeWrap"),cv=$("cv"),ctx=cv.getContext("2d"),ring=$("ring");
+  let land=null;try{land=decodeWorld(window.__world)}catch(e){land=null}
+  const proj=d3.geoOrthographic().clipAngle(90).precision(.6),path=d3.geoPath(proj,ctx),grat=d3.geoGraticule10();
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let W=0,H=0,cx=0,cy=0,R=0,dpr=1,rot=cur.lat!=null?[-cur.lon,-cur.lat,0]:[-ME.lon,-ME.lat,0],raf=0,hit=null,idle=0;
+  function resize(){
+    const r=wrap.getBoundingClientRect();if(!r.width)return;
+    dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;
+    const sh=$("sheet"),wide=W>=900,sH=wide?0:sh.offsetHeight+20;
+    const avail=H-sH;cx=wide?W/2+200:W/2;cy=Math.max(140,avail/2+10);
+    if(wide&&W<1100)cx=W/2+120;
+    R=Math.max(110,Math.min(wide?Math.min(W-480,H):W,avail+(wide?0:60))*.44);
+    ring.style.left=cx+"px";ring.style.top=cy+"px";draw();
+  }
+  function draw(){
+    proj.translate([cx,cy]).scale(R).rotate(rot);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const glow=ctx.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.25);glow.addColorStop(0,"rgba(198,255,61,.10)");glow.addColorStop(1,"rgba(198,255,61,0)");
+    ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,R*1.25,0,7);ctx.fill();
+    const sea=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);sea.addColorStop(0,"#222826");sea.addColorStop(1,"#141817");
+    ctx.fillStyle=sea;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+    ctx.beginPath();path(grat);ctx.strokeStyle="rgba(255,255,255,.05)";ctx.lineWidth=1;ctx.stroke();
+    if(land){ctx.beginPath();path(land);ctx.fillStyle="#2c3330";ctx.fill();ctx.strokeStyle="#3a4440";ctx.lineWidth=.6;ctx.stroke()}
+    const c=proj.invert([cx,cy]);hit=null;let best=1e9;
+    for(const x of GEO){
+      const dist=d3.geoDistance([x.lon,x.lat],c);if(dist>Math.PI/2-.02)continue;
+      const [px,py]=proj([x.lon,x.lat]);const dd=Math.hypot(px-cx,py-cy);if(dd<best){best=dd;if(dd<32)hit=x}
+      const on=x===cur&&!isStatic;
+      ctx.beginPath();ctx.arc(px,py,on?7:4.5,0,7);ctx.fillStyle=on?"#c6ff3d":"rgba(198,255,61,.78)";ctx.shadowColor="#c6ff3d";ctx.shadowBlur=on?18:8;ctx.fill();ctx.shadowBlur=0;
+      if(on||R>200){ctx.font=`${on?700:500} ${on?13:12}px Inter,sans-serif`;ctx.fillStyle=on?"#f2f5f3":"rgba(242,245,243,.55)";ctx.fillText(x.n,px+10,py+4)}
+    }
+    if(d3.geoDistance([ME.lon,ME.lat],c)<Math.PI/2-.02){
+      const [mx,my]=proj([ME.lon,ME.lat]),pulse=reduce?0:(performance.now()%2000)/2000;
+      ctx.beginPath();ctx.arc(mx,my,8+pulse*14,0,7);ctx.strokeStyle=`rgba(255,255,255,${.6*(1-pulse)})`;ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.arc(mx,my,6,0,7);ctx.fillStyle="#fff";ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle="#121414";ctx.stroke();
+      ctx.font="700 12px Inter,sans-serif";ctx.textAlign="right";ctx.fillStyle="#fff";ctx.fillText("You are here",mx-12,my-8);ctx.textAlign="left";
+    }
+    ring.classList.toggle("hit",!!hit);
+    ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.strokeStyle="rgba(255,255,255,.08)";ctx.lineWidth=1;ctx.stroke();
+  }
+  const ease=d3.easeCubicInOut;
+  if(!reduce){const pulse=()=>{if(document.querySelector("#v-explore.on")&&!drag)draw();idle=setTimeout(()=>requestAnimationFrame(pulse),60)};setTimeout(pulse,0)}
+  function flyTo(x){
+    cancelAnimationFrame(raf);let tl=-x.lon,tp=-x.lat;while(tl-rot[0]>180)tl-=360;while(tl-rot[0]<-180)tl+=360;
+    const from=rot.slice(),t0=performance.now(),dur=reduce?0:700;
+    const step=now=>{const k=dur?Math.min(1,(now-t0)/dur):1,e=ease(k);rot=[from[0]+(tl-from[0])*e,from[1]+(tp-from[1])*e,0];draw();if(k<1)raf=requestAnimationFrame(step)};
+    raf=requestAnimationFrame(step);
+  }
+  function nearest(){const c=proj.invert([cx,cy]);let b=GEO[0],bd=9;for(const x of GEO){const d=d3.geoDistance([x.lon,x.lat],c);if(d<bd){bd=d;b=x}}return b}
+  let drag=null,vx=0,vy=0;
+  wrap.addEventListener("pointerdown",e=>{cancelAnimationFrame(raf);wrap.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()};$("hint").style.opacity=0});
+  wrap.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y,k=70/R;
+    rot=[rot[0]+dx*k,Math.max(-80,Math.min(80,rot[1]-dy*k)),0];vx=dx*k;vy=-dy*k;drag.x=e.clientX;drag.y=e.clientY;draw();
+    if(hit&&hit!==cur){cur=hit;isStatic=false;renderSheet()}});
+  const end=e=>{if(!drag)return;const moved=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy),r=wrap.getBoundingClientRect();drag=null;
+    if(moved<8){let tap=null,bd=26;for(const x of GEO){if(d3.geoDistance([x.lon,x.lat],proj.invert([cx,cy]))>Math.PI/2)continue;const [px,py]=proj([x.lon,x.lat]);const d=Math.hypot(px-(e.clientX-r.left),py-(e.clientY-r.top));if(d<bd){bd=d;tap=x}}if(tap){select(tap);return}}
+    if(reduce||Math.hypot(vx,vy)<.4){select(nearest());return}
+    const spin=()=>{vx*=.92;vy*=.92;rot=[rot[0]+vx,Math.max(-80,Math.min(80,rot[1]+vy)),0];draw();if(Math.hypot(vx,vy)>.15)raf=requestAnimationFrame(spin);else select(nearest())};raf=requestAnimationFrame(spin)};
+  wrap.addEventListener("pointerup",end);wrap.addEventListener("pointercancel",end);
+  const ro=new ResizeObserver(resize);ro.observe(wrap);ro.observe($("sheet"));
+  return {draw,resize,flyTo};
+}
+
+const step=d=>{const i=GEO.indexOf(cur);select(GEO[((i<0?0:i)+d+GEO.length)%GEO.length])};
+
+/* ---------- tour mode: hop to the next country every 10 s ---------- */
+const TOUR_MS=10000;let tourOn=false,tourT0=0,tourRaf=0;
+function tourFrame(now){
+  if(!tourOn)return;
+  const el=now-tourT0;
+  if(el>=TOUR_MS){tourT0=now;step(1);}
+  const k=Math.min(1,(now-tourT0)/TOUR_MS);
+  $("progBar").style.width=(k*100)+"%";
+  $("tourLeft").textContent=Math.max(1,Math.ceil((TOUR_MS-(now-tourT0))/1000));
+  tourRaf=requestAnimationFrame(tourFrame);
+}
+function setTour(on){
+  tourOn=on;cancelAnimationFrame(tourRaf);
+  $("tour").setAttribute("aria-pressed",on);$("tour").querySelector("span").textContent=on?"Stop":"Tour";
+  $("prog").hidden=!on;$("tourTag").hidden=!on;
+  if(on){show("explore");if(GEO.indexOf(cur)<0)select(NEAR);tourT0=performance.now();tourRaf=requestAnimationFrame(tourFrame)}
+}
+$("tour").onclick=()=>setTour(!tourOn);
+$("myClock").onclick=()=>{if(tourOn)setTour(false);show("explore");select(NEAR,false);if(G)G.flyTo(ME);};
+const resetTour=()=>{if(tourOn)tourT0=performance.now()};
+$("globeWrap").addEventListener("pointerdown",()=>{if(tourOn)setTour(false)});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.v!=="explore"&&tourOn)setTour(false)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)resetTour()});
+
+$("prev").onclick=()=>{step(-1);resetTour()};$("next").onclick=()=>{step(1);resetTour()};
+document.addEventListener("keydown",e=>{if(e.target.matches("input"))return;if(e.key==="ArrowLeft"){e.preventDefault();step(-1);resetTour()}if(e.key==="ArrowRight"){e.preventDefault();step(1);resetTour()}});
+addEventListener("hashchange",()=>{const x=byC[location.hash.slice(1)];if(x&&x!==cur)select(x)});
+
+/* ---------- phone preview on desktop ---------- */
+let phonePref=null;try{phonePref=localStorage.getItem("no1-phone")}catch(e){}
+function applyPhone(){
+  const big=innerWidth>=700,on=big&&phonePref!=="off";
+  document.body.classList.toggle("phone",on);
+  $("viewToggle").textContent=on?"Full-screen view":"Phone view";
+  if(G)requestAnimationFrame(()=>G.resize());
+}
+$("viewToggle").onclick=()=>{phonePref=document.body.classList.contains("phone")?"off":"on";try{localStorage.setItem("no1-phone",phonePref)}catch(e){}applyPhone()};
+addEventListener("resize",applyPhone);
+applyPhone();
+if(window.d3){try{G=makeGlobe()}catch(e){G=null}}
+if(!G){$("hint").textContent="Globe couldn't load here · use the arrows or the Charts tab";}
+renderSheet();renderAll();renderSaved();if(G)G.resize();
+setInterval(tick,15000);
+}
+</script>
+</body>
+</html>
