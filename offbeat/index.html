@@ -890,6 +890,58 @@ button,input,textarea{font-family:inherit}
 .hic.app .appic{box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .ls .status{color:#fff}
 
+/* ===== v7 · player like a calm session screen ===== */
+.player{background:#140b08}
+.player .bg{display:none}
+.pcover{inset:-60px;filter:blur(70px) saturate(1.6) brightness(.75);transform:scale(1.3)}
+.pcover.on{opacity:.95}
+.pimg{position:absolute!important;left:0;right:0;top:0;height:64%;width:100%!important;border-radius:0!important;-webkit-mask:linear-gradient(180deg,#000 40%,rgba(0,0,0,.55) 70%,transparent 100%);mask:linear-gradient(180deg,#000 40%,rgba(0,0,0,.55) 70%,transparent 100%);transition:transform 1.2s var(--ease),filter .6s}
+.pimg>img,.pimg>svg{transform-origin:50% 40%}
+.player.playing .pimg>img,.player.playing .pimg>svg{animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1.12) translateY(-2%)}}
+.player:not(.playing) .pimg{filter:saturate(.7) brightness(.85)}
+.pshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 18%,transparent 40%,rgba(10,5,4,.55) 70%,rgba(10,5,4,.8) 100%);pointer-events:none}
+.player .inner{position:relative;z-index:1;height:100%;padding:56px 22px 34px;display:flex;flex-direction:column;color:#fff}
+.ptop{display:flex;align-items:center;justify-content:space-between;height:52px}
+.ptop .c{text-align:center}
+.rb{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;display:grid;place-items:center;flex:none;transition:transform .3s var(--spring),background .3s}
+.rb:active{transform:scale(.9)}
+.rb.lg{width:58px;height:58px;background:rgba(255,255,255,.1)}
+.rb.md{width:52px;height:52px;background:transparent}
+.rb.on{background:var(--accent);color:#0b0b0c}
+.pbody{margin-top:auto}
+.pchips{display:flex;gap:6px}
+.pchip{height:32px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13px;font-weight:500;display:flex;align-items:center}
+.ptitle{font-size:34px;font-weight:500;letter-spacing:-.035em;line-height:1.12;margin-top:14px;text-wrap:balance}
+.psub{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:16px;color:rgba(255,255,255,.78)}
+.psub #tleft{font-variant-numeric:tabular-nums;font-size:17px;color:#fff}
+.player .scrub{margin-top:16px;height:3px;background:rgba(255,255,255,.28)}
+.player .scrub i{background:var(--accent)}
+.player .scrub b{width:16px;height:16px;margin:-8px 0 0 -8px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.player .times{margin-top:10px;color:rgba(255,255,255,.6);font-size:12px}
+#tnext{max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppanels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ppanel{padding:14px;border-radius:22px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
+.ph{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
+.ph em{margin-left:auto;font-style:normal;font-size:13px;color:rgba(255,255,255,.65)}
+.ph em b{color:#fff;font-size:15px}
+.vmeter{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:12px;cursor:pointer;touch-action:none}
+.vmeter i{flex:1;border-radius:2px;background:rgba(255,255,255,.22);transition:background .2s,height .2s}
+.vmeter i.on{background:#fff}
+.ppanel .bars{height:22px;margin-top:12px;gap:2px}
+.ppanel .bars i{height:6px;border-radius:2px;background:rgba(255,255,255,.22)}
+.ppanel .bars i.on{background:var(--accent)}
+.player.playing .ppanel .bars i.on{animation:eq3 1s ease-in-out infinite;animation-delay:calc(var(--k) * -70ms)}
+@keyframes eq3{50%{height:20px}}
+.ptempo{font-size:12px;color:rgba(255,255,255,.65);margin-top:6px}.ptempo b{color:#fff}
+.ctrls2{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.bigp{background:#fff!important;color:#0b0b0c!important;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.bigp.playing{animation:none}
+.sleeplab{text-align:center;font-size:12px;color:var(--accent);height:16px;margin-top:8px}
+.mact{display:flex;align-items:center;gap:12px;width:100%;height:56px;padding:0 6px;border-top:1px solid rgba(255,255,255,.07);font-size:16px;color:#fff;text-decoration:none}
+.mact span{color:var(--accent)}
+.mact.on span{color:var(--coral)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -1330,18 +1382,35 @@ button,input,textarea{font-family:inherit}
   <!-- C1 플레이어 -->
   <div class="player playing" id="player">
     <div class="bg"></div><div class="pcover" id="pcover"></div>
+    <div class="pimg art" id="bigart" data-art="0"></div>
+    <div class="pshade"></div>
     <div class="inner">
-      <div class="ptop"><button class="ib tap" data-close aria-label="닫기" data-ic="down"></button><div class="c"><div class="callout">런던 · 오전 <span class="js-time">7:12</span></div><div class="lab muted">함께 듣는 도시</div></div><button class="ib tap" aria-label="더보기" data-ic="more"></button></div>
-      <div class="pt"><h1 class="t-large" id="ptitle">Here Comes the Sun</h1><div class="cap" style="font-size:15px" id="partist">The Beatles</div><div class="pv"><span class="chip" style="background:rgba(255,79,105,.12)"><i class="dot"></i><span id="pcity">런던 인기곡</span></span><span class="chip" id="pstate">미리듣기 30초</span><a class="amlink" id="amlink" href="https://music.apple.com/kr/" target="_blank" rel="noopener">Apple Music ↗</a></div></div>
-      <div class="bigart art" id="bigart" data-art="0"></div>
-      <div class="bpm"><span class="cap">심박 <b style="font-size:20px;color:#000" class="js-hr">64</b> bpm</span><span class="cap">곡 템포 <b style="font-size:20px;color:#000" id="tempo">보통</b></span></div>
-      <div class="bars" id="bars"></div>
-      <div class="scrub" id="scrub"><i></i><b></b></div>
-      <div class="times"><span id="tcur">1:12</span><span id="tleft">-2:04</span></div>
-      <div class="ctrls"><button class="side tap" data-ic="repeat" aria-label="반복"></button><button class="tap" data-prev data-ic="prev" data-sz="28" aria-label="이전 곡"></button><button class="play dark playing js-play" style="width:72px;height:72px" aria-label="재생"></button><button class="tap" data-next data-ic="next" data-sz="28" aria-label="다음 곡"></button><button class="side tap" data-ic="shuffle" aria-label="셔플"></button></div>
-      <div class="toast" id="ptoast">다음 곡 · Les Champs-Élysées</div>
+      <div class="ptop"><button class="rb tap" data-close aria-label="닫기" data-ic="down"></button><div class="c"><b class="callout" style="font-size:16px">지금 재생 중</b><div class="lab" style="opacity:.7" id="ptopS">런던 · 오전 7:12</div></div><button class="rb tap" id="pmore" aria-label="더보기" data-ic="more"></button></div>
+      <div class="pbody">
+        <div class="pchips"><span class="pchip" id="pcity">런던 추천곡</span><span class="pchip" id="pstate">미리듣기 30초</span></div>
+        <h1 class="ptitle" id="ptitle">Here Comes the Sun</h1>
+        <div class="psub"><span id="partist">The Beatles</span><span id="tleft">-0:30</span></div>
+        <div class="scrub" id="scrub"><i></i><b></b></div>
+        <div class="times"><span id="tcur">0:00</span><span id="tnext"><span id="ptoast">다음 곡 · Les Champs-Élysées</span></span></div>
+        <div class="ppanels">
+          <div class="ppanel" id="volp"><div class="ph"><span data-ic="volume" data-sz="20"></span>볼륨<em id="volv">80%</em></div><div class="vmeter" id="vmeter" role="slider" aria-label="볼륨" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"></div></div>
+          <div class="ppanel"><div class="ph"><span data-ic="heart" data-sz="20"></span>몸 리듬<em><b class="js-hr">64</b> bpm</em></div><div class="bars" id="bars"></div><div class="ptempo">곡 템포 <b id="tempo">보통</b></div></div>
+        </div>
+        <div class="ctrls2"><button class="rb lg tap" id="sleepT" aria-label="수면 타이머" data-ic="timer" data-sz="24"></button><button class="rb md tap" data-prev aria-label="이전 곡" data-ic="prev" data-sz="24"></button><button class="play bigp playing js-play" style="width:84px;height:84px" aria-label="재생"></button><button class="rb md tap" data-next aria-label="다음 곡" data-ic="next" data-sz="24"></button><button class="rb lg tap" id="pqueue" aria-label="재생 목록" data-ic="queue" data-sz="24"></button></div>
+        <p class="sleeplab" id="sleepL"></p>
+      </div>
     </div>
   </div>
+
+  <!-- 플레이어 더보기 -->
+  <div class="sheetwrap" id="moreSheet"><div class="scrim" data-close-sheet></div><div class="sheet white">
+    <div class="grab"></div>
+    <div class="row" style="padding:0 0 12px"><div class="art" id="moreArt" data-art="0" style="width:56px;height:56px;border-radius:10px"></div><div class="txt"><span class="hl" id="moreT">Here Comes the Sun</span><span class="cap" id="moreA">The Beatles</span></div></div>
+    <a class="mact tap" id="amlink" href="https://music.apple.com/kr/" target="_blank" rel="noopener"><span data-ic="music" data-sz="20"></span>Apple Music에서 전곡 듣기</a>
+    <button class="mact tap" id="mKok"><span data-ic="hand" data-sz="20"></span>이 곡으로 콕 찌르기</button>
+    <button class="mact tap" id="mQueue"><span data-ic="queue" data-sz="20"></span>재생 목록 보기</button>
+    <button class="mact tap" id="mLike"><span data-ic="heart" data-sz="20"></span>좋아요</button>
+  </div></div>
 
   <!-- 콕 보내기 바 -->
   <div class="sendbar" id="sendbar"><p class="cap" id="kwho">뉴욕의 깨어 있는 누군가에게 노래와 메시지가 전해져요</p><button class="btn tap" id="ksend">뉴욕으로 콕 보내기</button></div>
@@ -1621,8 +1690,8 @@ function setSong(i) {
     $('#mtitle').textContent = s.t; $('#msub').textContent = `${s.c} · 07:12 · ${s.a}`;
     $('#miniart').dataset.art = cur; paintArt(mini);
   }, 220);
-  $('#ptitle').textContent = s.t; $('#partist').textContent = s.a;
-  $('#bigart').dataset.art = cur; paintArt(player);
+  $('#ptitle').textContent = s.t; $('#partist').textContent = s.a; if ($('#ptopS')) $('#ptopS').textContent = `${s.c} · ${s.time === 'night' ? '밤' : s.time === 'dusk' ? '저녁' : s.time === 'morning' ? '아침' : '낮'} 무드`; if ($('#moreT')) { $('#moreT').textContent = s.t; $('#moreA').textContent = s.a; $('#moreArt').dataset.art = cur; }
+  $('#bigart').dataset.art = cur; paintArt(player); $('#bigart').animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' });
   $('#tempo').textContent = s.tempo + (s.tempo === '빠름' ? ' ↑' : s.tempo === '느림' ? ' ↓' : ''); $('#pcity').textContent = s.c + ' 추천곡';
   $('#amlink').href = s.url || ('https://music.apple.com/kr/search?term=' + encodeURIComponent(s.a + ' ' + s.t));
   const nx = SONGS[(cur + 1) % SONGS.length]; $('#ptoast').textContent = `다음 곡 · ${nx.t} · ${nx.c}`;
@@ -2220,6 +2289,26 @@ function startBreak(r) { breakSet = { s: r.a, e: r.b }; $('#breaksub').textConte
 $('#tsReserve').addEventListener('click', () => { const r = tsSync(); breakSet = { s: r.a, e: r.b }; $('#reservedT').textContent = `${r.a}–${r.b} 휴게를 예약했어요 · 시작되면 워치가 알려줘요`; const rv = $('#reserved'); rv.innerHTML = svg('check', 18) + rv.lastElementChild.outerHTML; rv.classList.add('on'); $('#tsReserve').textContent = '예약 바꾸기'; snack(`${r.a}에 휴게가 시작돼요`); });
 $('#tsNow').addEventListener('click', () => startBreak(tsSync()));
 onEnter.timeset = () => { fillWheel($('#ts1'), breakSet.s); fillWheel($('#ts2'), breakSet.e === '02:30' ? '02:00' : breakSet.e); setTimeout(tsSync, 80); };
+
+/* ---------- v7: player controls ---------- */
+let vol = .8;
+$('#vmeter').innerHTML = Array.from({ length: 16 }, (_, i) => `<i style="height:${6 + i}px"></i>`).join('');
+function setVol(v) { vol = Math.max(0, Math.min(1, v)); audio.volume = vol; $('#volv').textContent = Math.round(vol * 100) + '%'; $('#vmeter').setAttribute('aria-valuenow', Math.round(vol * 100)); $$('#vmeter i').forEach((b, i) => b.classList.toggle('on', i < Math.round(vol * 16))); }
+let vDrag = false; const vm = $('#vmeter');
+const vAt = e => { const r = vm.getBoundingClientRect(); setVol((e.clientX - r.left) / r.width); };
+vm.addEventListener('pointerdown', e => { vDrag = true; vm.setPointerCapture(e.pointerId); vAt(e); });
+vm.addEventListener('pointermove', e => { if (vDrag) vAt(e); });
+vm.addEventListener('pointerup', () => vDrag = false);
+vm.addEventListener('keydown', e => { if (e.key === 'ArrowRight') setVol(vol + .1); if (e.key === 'ArrowLeft') setVol(vol - .1); }); vm.tabIndex = 0;
+setVol(.8);
+const SLEEP = [0, 15, 30, 60]; let sleepI = 0, sleepT = null;
+$('#sleepT').addEventListener('click', () => { sleepI = (sleepI + 1) % SLEEP.length; const m = SLEEP[sleepI]; clearTimeout(sleepT); $('#sleepT').classList.toggle('on', !!m);
+  $('#sleepL').textContent = m ? `${m}분 뒤에 천천히 멈춰요` : ''; if (m) sleepT = setTimeout(() => { const t0 = vol; let k = 0; const f = setInterval(() => { k++; audio.volume = Math.max(0, t0 * (1 - k / 20)); if (k >= 20) { clearInterval(f); playing = false; syncPlay(); audio.volume = vol; $('#sleepT').classList.remove('on'); $('#sleepL').textContent = ''; sleepI = 0; } }, 150); }, m * 60000); });
+$('#pmore').addEventListener('click', () => { paintArt($('#moreSheet')); openSheet('moreSheet'); });
+$('#pqueue').addEventListener('click', () => { renderQueue(); openSheet('queueSheet'); });
+$('#mQueue').addEventListener('click', () => { closeSheets(); setTimeout(() => { renderQueue(); openSheet('queueSheet'); }, 300); });
+$('#mKok').addEventListener('click', () => { closeSheets(); closePlayer(); const k = KCITY[kc]; if (!k.songs.includes(cur)) k.songs.unshift(cur); ks = k.songs.indexOf(cur); selectTab('kok'); setTimeout(kokSong, 60); });
+$('#mLike').addEventListener('click', e => { const b = e.currentTarget, on = b.classList.toggle('on'); b.querySelector('span').innerHTML = svg(on ? 'heartf' : 'heart', 20); snack(on ? `「${SONGS[cur].t}」에 좋아요를 눌렀어요` : '좋아요를 취소했어요'); });
 
 /* ---------- Splash → home ---------- */
 function enter(skip) { audio.play().catch(() => {}); audio.pause(); $('#splash').classList.add('out'); if (skip) { setHome('wake'); rhythm = 'auto'; selectTab('home'); } else show('intro'); setTimeout(() => $('#splash').remove(), 800); }
