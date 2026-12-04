@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff4f6">
+<meta name="theme-color" content="#0c0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="offbeat">
 <title>offbeat</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff4f69'/%3E%3Cpath d='M13 10.9c0-.8.9-1.3 1.6-.9l8.3 5.1c.6.4.6 1.4 0 1.8l-8.3 5.1c-.7.4-1.6-.1-1.6-.9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Offbeat — tokens from Figma "Offbeat v3 · 전체 화면" */
 :root{
@@ -93,13 +93,13 @@ svg{display:block}
 @keyframes live{50%{transform:scale(1.6);opacity:.5}}
 
 /* Buttons */
-.btn{height:56px;border-radius:var(--r-full);background:var(--accent);color:#fff;font-size:16px;font-weight:700;letter-spacing:-.01em;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.btn{height:56px;border-radius:var(--r-full);background:var(--accent);color:var(--on-accent);font-size:16px;font-weight:700;letter-spacing:-.01em;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
 .btn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.45) 0,transparent 40%);opacity:0;transition:opacity .5s}
 .btn.ripple::after{opacity:1;transition:0s}
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--edge)}
 
 /* Play button with morphing icon */
-.play{position:relative;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;transition:transform .3s var(--spring),box-shadow .3s}
+.play{position:relative;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none;transition:transform .3s var(--spring),box-shadow .3s}
 .play:active{transform:scale(.88)}
 .play svg{position:absolute;transition:transform .35s var(--spring),opacity .2s}
 .play .i-pause{opacity:0;transform:scale(.4) rotate(-90deg)}
@@ -259,7 +259,7 @@ svg{display:block}
 .qrow{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:16px;border:1px solid transparent;transition:background .4s,border-color .4s}
 .qrow.cur .hl{color:var(--accent)}
 .qrow.ret{background:rgba(255,79,105,.08);border-color:rgba(255,79,105,.4)}
-.pillbtn{height:32px;padding:0 12px;border-radius:var(--r-full);background:var(--accent);color:#fff;font-size:12px;font-weight:500;white-space:nowrap}
+.pillbtn{height:32px;padding:0 12px;border-radius:var(--r-full);background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:500;white-space:nowrap}
 
 /* Community */
 .awake{position:relative;height:240px;padding:20px;overflow:hidden}
@@ -295,7 +295,7 @@ svg{display:block}
 .route .chip{opacity:0;transform:scale(.6)}
 .screen.on .route .chip{animation:popin .5s var(--spring) forwards;animation-delay:calc(var(--i) * 140ms + 400ms)}
 @keyframes popin{to{opacity:1;transform:none}}
-.route .chip.c{background:var(--accent);color:#fff}
+.route .chip.c{background:var(--accent);color:var(--on-accent)}
 .learn{display:flex;gap:6px;margin-top:14px}
 .learn i{flex:1;height:5px;border-radius:3px;background:#ebe2e6;position:relative;overflow:hidden}
 .learn i.on::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:fill .5s var(--ease) forwards;animation-delay:calc(var(--i) * 120ms + 500ms)}
@@ -314,7 +314,7 @@ svg{display:block}
 .pin{position:absolute;left:50%;top:44%;width:18px;height:18px;margin:-9px;border-radius:50%;border:3px solid #000;background:var(--accent)}
 .pin::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--accent);animation:ripple 2s ease-out infinite}
 @keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
-.pinlab{position:absolute;left:calc(50% + 20px);top:calc(44% - 15px);height:30px;padding:0 12px;border-radius:15px;background:var(--accent);color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;white-space:nowrap}
+.pinlab{position:absolute;left:calc(50% + 20px);top:calc(44% - 15px);height:30px;padding:0 12px;border-radius:15px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:500;display:flex;align-items:center;white-space:nowrap}
 .citylist .row{padding:10px 0}
 .citylist .n{width:20px;color:var(--ink-3);font-size:15px}
 .citylist .tm{font-size:26px;font-weight:600;letter-spacing:-.02em}
@@ -332,7 +332,7 @@ svg{display:block}
 /* 콕 찌르기 (poke) */
 .kok{padding-bottom:280px}
 .step{display:flex;align-items:center;gap:8px;margin:28px 0 12px}
-.step b{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;display:grid;place-items:center;flex:none}
+.step b{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:13px;display:grid;place-items:center;flex:none}
 .step .t2{font-size:18px}
 .step .done{background:#2fbf71}
 .tz{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-md);overflow:hidden;height:92px;box-shadow:var(--sh-card)}
@@ -348,7 +348,7 @@ svg{display:block}
 .city .nm{font-size:16px;font-weight:700}
 .city .tm{font-size:12px;color:var(--ink-2)}
 .city.on{border-color:var(--accent);box-shadow:0 10px 24px rgba(255,79,105,.22);transform:translateY(-3px)}
-.city .ck{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--spring)}
+.city .ck{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--spring)}
 .city.on .ck{transform:none}
 .song-pick{padding:14px}
 .song-pick .row{padding:0}
@@ -378,7 +378,7 @@ svg{display:block}
 .inbox .card{padding:16px}
 .inbox .who{display:flex;align-items:center;gap:10px}
 .inbox .say{margin:12px 0;font-size:15px}
-.newb{margin-left:auto;height:26px;padding:0 10px;border-radius:13px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.newb{margin-left:auto;height:26px;padding:0 10px;border-radius:13px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;display:grid;place-items:center}
 .tabs2{display:flex;gap:18px;border-bottom:1px solid var(--divider);margin-top:12px}
 .tabs2 button{padding:8px 0;font-size:16px;font-weight:700;color:var(--ink-3);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs2 button.on{color:#000;border-color:var(--accent)}
@@ -439,7 +439,7 @@ svg{display:block}
 .wheelbox::before{content:"";position:absolute;left:8px;right:8px;top:50px;height:50px;border-radius:12px;background:rgba(255,79,105,.1);pointer-events:none;z-index:1}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .quick button{height:44px;border-radius:var(--r-full);background:#fff;box-shadow:var(--sh-card);font-weight:500;transition:.3s}
-.quick button.on{background:var(--accent);color:#fff}
+.quick button.on{background:var(--accent);color:var(--on-accent)}
 .snack{position:absolute;left:50%;bottom:200px;z-index:80;transform:translate(-50%,20px);opacity:0;background:rgba(28,28,30,.92);color:#fff;font-size:13px;padding:10px 16px;border-radius:20px;white-space:nowrap;transition:.4s var(--ease);pointer-events:none;display:flex;gap:6px;align-items:center}
 .snack.on{opacity:1;transform:translate(-50%,0)}
 .custom{border-color:rgba(255,79,105,.5)!important;background:rgba(255,240,243,.8)!important}
@@ -467,7 +467,7 @@ svg{display:block}
 .ccard.wide{grid-column:1/-1}
 .moods{display:flex;gap:8px;flex-wrap:wrap}
 .moods button{height:38px;padding:0 14px;border-radius:19px;background:#fff;box-shadow:var(--sh-card);font-weight:500;display:flex;gap:6px;align-items:center;transition:.3s}
-.moods button.on{background:var(--accent);color:#fff}
+.moods button.on{background:var(--accent);color:var(--on-accent)}
 /* globe */
 .globe3d{position:relative;width:300px;height:300px;margin:14px auto 0;touch-action:none;cursor:grab}
 .globe3d canvas{width:100%;height:100%}
@@ -503,7 +503,7 @@ svg{display:block}
 .mini-play{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.08);display:grid;place-items:center;color:#000}
 .filt{display:flex;gap:8px;margin:12px 0}
 .filt button{height:36px;padding:0 14px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.08);font-size:14px;font-weight:500;transition:.3s}
-.filt button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.filt button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .cities{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px;margin:0 -2px}
 .cities .city{flex:0 0 104px}
 /* mood feed */
@@ -517,7 +517,7 @@ svg{display:block}
 .fcard .bgsvg{position:absolute;inset:0;width:100%;height:100%}
 .fseg{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;background:rgba(255,255,255,.2);border-radius:18px;padding:3px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .fseg button{height:30px;padding:0 12px;border-radius:15px;font-size:13px;color:#fff}
-.fseg button.on{background:#fff;color:#000}
+.fseg button.on{background:var(--surface);color:#fff}
 .fcenter{position:absolute;left:0;right:0;top:36%;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:15px;font-weight:500}
 .fcenter .bub{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;transition:background .3s,transform .3s var(--spring)}
 .fcard.playing .bub{background:var(--accent);transform:scale(1.1)}
@@ -571,12 +571,12 @@ svg{display:block}
 .day small{display:block;font-size:11px;color:var(--ink-2)}
 .day b{display:block;font-size:17px;margin:2px 0 4px}
 .day em{font-style:normal;font-size:10px;font-weight:700;display:inline-block;padding:1px 6px;border-radius:6px;background:var(--fill)}
-.day.on{background:var(--accent);color:#fff;transform:translateY(-3px)}
+.day.on{background:var(--accent);color:var(--on-accent);transform:translateY(-3px)}
 .day.on small{color:#fff}
 .code-D{color:#e08a2e}.code-E{color:#4a7bd0}.code-N{color:#8b5cc6}.code-OFF{color:var(--ink-3)}
 .shiftseg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .shiftseg button{height:46px;border-radius:23px;background:var(--fill);font-weight:700;color:var(--ink-2);transition:.3s}
-.shiftseg button.on{background:var(--accent);color:#fff}
+.shiftseg button.on{background:var(--accent);color:var(--on-accent)}
 /* home state picker */
 .statepick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
 .statepick button{flex:none;height:30px;padding:0 12px;border-radius:15px;background:rgba(255,255,255,.75);font-size:12px;font-weight:500;border:1px solid var(--edge);transition:.3s}
@@ -668,6 +668,175 @@ body{letter-spacing:-.005em}
 .reserved.on{display:flex;animation:rise .5s var(--ease)}
 .qsheet .row{padding:8px 0}
 
+/* ===== v5 · dark, lime, grotesk ===== */
+:root{--accent:#d7ff3a;--accent-2:#c8f22c;--accent-tint:rgba(215,255,58,.14);--on-accent:#0b0b0c;--coral:#ff4f69;--ink:#fff;--ink-2:rgba(235,235,245,.62);--ink-3:rgba(235,235,245,.34);--glass:rgba(255,255,255,.06);--glass-strong:rgba(28,28,30,.9);--edge:rgba(255,255,255,.08);--fill:rgba(255,255,255,.1);--divider:rgba(255,255,255,.08);--dark:#f4f4f5;--surface:#1c1c1f;--sh-card:0 12px 32px rgba(0,0,0,.35);--sh-art:0 8px 22px rgba(0,0,0,.45);--sh-accent:none;--font:"Space Grotesk","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif}
+body{font-family:var(--font);background:#e7e7ea;color:var(--ink)}
+.phone{background:#0c0c0e;box-shadow:0 30px 80px rgba(0,0,0,.35),0 0 0 10px #111,0 0 0 11px #2a2a2c}
+@media (max-width:500px){body{background:#0c0c0e}}
+.ambient{background:#0c0c0e}.blob{opacity:.16;filter:blur(60px)}
+.status{color:#fff}
+button,input,textarea{font-family:inherit}
+/* titles */
+.bigt{display:flex;justify-content:space-between;align-items:center;margin:6px 0 18px}
+.bigt h1,.bigh{font-family:"Space Grotesk",var(--font);font-size:50px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff}
+.ib2{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:transparent}
+.ib{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.08);color:#fff}
+.avatar{background:linear-gradient(135deg,var(--accent),#7af0c0)!important;color:#0b0b0c;font-weight:700;font-size:16px}
+.t-large{font-size:26px;color:#fff}.t2{color:#fff;font-family:"Space Grotesk",var(--font);font-weight:600}
+.chip{background:rgba(255,255,255,.08);color:#fff}
+.chip.glassy{background:rgba(255,255,255,.08)}
+.dot{background:var(--coral)}
+.glass{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.07);box-shadow:none;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.muted,.cap,.more{color:var(--ink-2)}
+.accent{color:var(--accent)}
+.badge{background:rgba(215,255,58,.12);color:var(--accent)}
+/* on-accent text */
+.btn,.play,.chip.c,.pillbtn,.seg button.on,.segs button.on,.quick button.on,.moods button.on,.mchips button.on,.filt button.on,.shiftseg button.on,.day.on,.day.on small,.newb,.step b,.city .ck,.pickrow.on .radio,.opt.on .radio,.cbox.on i,.route .chip.c,.fitchip{color:var(--on-accent)}
+.btn{font-weight:600;letter-spacing:-.01em}
+.btn::after{background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.6) 0,transparent 40%)}
+.fitchip{background:var(--accent-tint);color:var(--accent)}
+.mark{background:var(--coral);color:#fff}
+.play.dark{background:#fff;color:#0b0b0c}
+.play.playing.pulse{animation:ring2 2.4s ease-out infinite}
+@keyframes ring2{0%{box-shadow:0 0 0 0 rgba(215,255,58,.45)}70%,100%{box-shadow:0 0 0 12px rgba(215,255,58,0)}}
+.outline{background:transparent;border:1.5px solid rgba(255,255,255,.28);color:#fff}
+/* hero gone: new home head + deck */
+.hero{display:none}
+.homehead .nowline{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.now{margin:24px 24px 0}
+.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 6px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.dcard{position:relative;flex:none;width:calc(100% - 48px);height:452px;border-radius:30px;overflow:hidden;background:var(--g);scroll-snap-align:center;transition:transform .25s,opacity .25s;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.dimg{position:absolute!important;inset:10px;width:auto!important;height:auto!important;border-radius:24px!important;-webkit-mask:radial-gradient(120% 95% at 50% 38%,#000 58%,transparent 84%);mask:radial-gradient(120% 95% at 50% 38%,#000 58%,transparent 84%)}
+.dchips{position:absolute;left:18px;top:18px;display:flex;gap:6px;z-index:1}
+.dchips span{height:30px;padding:0 12px;border-radius:15px;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center}
+.dpanel{position:absolute;left:14px;right:14px;bottom:14px;border-radius:24px;padding:16px;background:rgba(36,36,44,.42);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.dtop{display:flex;align-items:center;gap:10px}
+.dav{width:36px!important;height:36px!important;border-radius:50%!important;border:2px solid rgba(255,255,255,.7)}
+.dtop b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtop small{font-size:12px;opacity:.75}
+.match{display:flex;align-items:flex-end;gap:2px;font-size:12px;font-weight:600;white-space:nowrap}
+.match i{width:3px;border-radius:1px;background:#4cd964;margin-right:1px}.match i:nth-child(1){height:6px}.match i:nth-child(2){height:9px}.match i:nth-child(3){height:12px;margin-right:5px}
+.dpanel p{font-size:14px;line-height:1.45;opacity:.85;margin:10px 0 14px}
+.dbtn{width:100%;height:50px;border-radius:25px;background:#fff;color:#0b0b0c;font-size:16px;font-weight:600}
+.deckdots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.deckdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:width .35s var(--spring),background .3s}
+.deckdots i.on{width:18px;background:#fff}
+#statepick button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);color:var(--ink-2)}
+#statepick button.on{background:#fff;color:#0b0b0c}
+/* outline pills like the reference */
+.mchips button,.filt button,.moods button,.fchips button,.quick button,.ghostbtn,.sugg button,.rchip{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff;box-shadow:none}
+.mchips button.on,.filt button.on,.moods button.on,.fchips button.on,.quick button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.fchips{display:flex;gap:8px}
+.fchips button{height:40px;padding:0 18px;border-radius:20px;font-size:15px;font-weight:500;transition:.3s}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dtile{position:relative;height:176px;border-radius:24px;overflow:hidden;color:#fff;display:grid;place-items:center}
+.dtile .art{position:absolute;inset:0;width:100%;height:100%;border-radius:0;transition:transform .6s var(--ease)}
+.dtile:hover .art{transform:scale(1.06)}
+.dtile::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.32)}
+.dtile b{position:relative;z-index:1;font-size:18px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.mapfab{position:sticky;bottom:176px;z-index:5;margin:-70px auto 20px;display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:23px;background:rgba(60,60,64,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;font-size:15px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.searchbar label{background:#1f1f22;border:1px solid rgba(255,255,255,.08);box-shadow:none}
+.searchbar input,.msearch input{color:#fff}
+.mkmix{background:#1c1c1f;color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.06)}
+/* map */
+.mapscreen{padding-bottom:220px}
+.msearch{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:26px;background:#222225;color:var(--ink-2)}
+.msearch input{flex:1;border:0;outline:0;background:none;font-size:16px}
+.mapwrap{position:relative;height:520px;margin-top:6px;touch-action:none;cursor:grab;overflow:hidden}
+.mapwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.pins{position:absolute;inset:0;pointer-events:none}
+.mpin{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;padding:0;transition:opacity .3s}
+.mpin .art{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.mpin em{position:absolute;right:-8px;top:-6px;min-width:22px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#0b0b0c;font-size:10px;font-weight:700;font-style:normal;display:grid;place-items:center}
+.mapctl{position:absolute;right:16px;top:20px;display:flex;flex-direction:column;gap:12px}
+.mapctl button{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;display:grid;place-items:center}
+.rotbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;border-radius:23px;background:rgba(40,40,44,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-weight:600}
+.rotbar button{font-size:22px;color:#fff;width:28px}
+.rotbar span{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.gtip{position:absolute;left:16px;right:78px;top:auto;bottom:76px;display:flex;align-items:center;gap:10px;padding:10px;border-radius:18px;background:rgba(30,30,34,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;opacity:0;transform:translateY(8px);transition:.35s var(--ease);font-size:12px;box-shadow:none}
+.gtip.on{opacity:1;transform:none}
+.gtip b{display:block;font-size:14px}.gtip span{opacity:.7}
+.gtip button{height:34px;padding:0 14px;border-radius:17px;background:var(--accent);color:#0b0b0c;font-weight:600;font-size:13px}
+.gdot{background:var(--accent);box-shadow:0 0 8px 2px rgba(215,255,58,.6)}
+/* tab bar: text pills */
+.tabbg{display:none}
+.tabbar{height:84px;padding:6px 10px 26px;background:linear-gradient(180deg,rgba(12,12,14,0),#0c0c0e 38%)}
+.tabs{display:flex;justify-content:space-between;align-items:center;height:52px}
+.tab{flex-direction:row;justify-content:center;align-items:center;gap:6px;height:42px;padding:0 13px;border-radius:21px;color:rgba(255,255,255,.78);font-size:14px;font-weight:500;line-height:1;position:relative;z-index:2}
+.tab .ic{display:none}
+.tab.on{color:#fff}
+.tav{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7af0c0);color:#0b0b0c;font-size:11px;font-weight:700;display:grid;place-items:center}
+.puck{top:11px;height:42px;width:60px;margin:0;border-radius:21px;background:rgba(255,255,255,.14);box-shadow:none;transition:left .45s var(--spring),width .45s var(--spring);z-index:1}
+.puck .pi{display:none}
+.dock{background:none}
+.mini{margin:0 14px 6px;background:rgba(30,30,33,.92);border:1px solid rgba(255,255,255,.07);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.mini .play,.mini .qbtn,.mini .next{color:#fff}
+.prog i{background:var(--accent)}
+/* surfaces */
+.sheetwrap .sheet,.sheetwrap .sheet.white{background:#161618;color:#fff}
+.sheetwrap .scrim{background:rgba(0,0,0,.6)}
+.grab{background:rgba(255,255,255,.2)}
+.wheel{background:#202023;box-shadow:none}.wheel div.sel{color:var(--accent)}
+.wheelbox::before{background:rgba(215,255,58,.1)}
+.ios{background:#3a3a3d}.ios.on{background:var(--accent)}
+.toggle{background:#3a3a3d}.toggle.on{background:var(--accent)}
+.msg{background:#1c1c1f;color:#fff;box-shadow:none}
+.msg:focus{border-color:var(--accent)}
+.fpost{background:#18181b;box-shadow:none}
+.popwrap .pop{background:#1a1a1d;color:#fff}
+.pophand{background:radial-gradient(circle,var(--accent) 0 46%,rgba(215,255,58,.16) 47% 100%);color:#0b0b0c}
+.done-ov{background:rgba(10,10,12,.88)}
+.pokee{background:var(--accent);color:#0b0b0c}.pokee::before,.pokee::after{border-color:var(--accent)}
+.day{background:#1c1c1f;box-shadow:none}.day.on{background:var(--accent)}
+.opt,.city{background:#18181b;border-color:rgba(255,255,255,.08);box-shadow:none}
+.opt.on,.city.on{border-color:var(--accent);box-shadow:0 10px 24px rgba(215,255,58,.12)}
+.pickrow.on{background:rgba(215,255,58,.08);border-color:rgba(215,255,58,.45)}
+.radio{border-color:rgba(255,255,255,.3)}
+.qrow.ret{background:rgba(215,255,58,.08);border-color:rgba(215,255,58,.4)}
+.custom{border-color:rgba(215,255,58,.5)!important;background:rgba(215,255,58,.06)!important}
+.alert{border:1px solid rgba(255,79,105,.5)!important;background:rgba(255,79,105,.1)!important}
+.sendbar{background:linear-gradient(180deg,rgba(12,12,14,0),#0c0c0e 35%)}
+.preview{background:#222226}
+.tz .night{background:linear-gradient(160deg,#1d1b3a,#3a3170)}
+.bars i{background:rgba(255,255,255,.14)}.bars i.on{background:var(--accent)}
+.scrub{background:rgba(255,255,255,.14)}.scrub i,.scrub b{background:#fff}
+.player{background:#0c0c0e}.player .bg{opacity:.18}.pcover.on{opacity:.5}
+.ctrls{color:#fff}.toast{background:rgba(40,40,44,.8);color:#fff;box-shadow:none}
+.chart .trk{background:rgba(255,255,255,.07)}.chart .val{background:#6f63b0}.chart .col.today .val{background:var(--accent)}.chart .col.today span{color:#fff}
+.learn i{background:rgba(255,255,255,.1)}.learn i.on::after{background:var(--accent)}
+.progress4 i{background:rgba(255,255,255,.12)}.progress4 i.on::after{background:var(--accent)}
+.installring circle:first-child{stroke:rgba(255,255,255,.1)}#instArc{stroke:var(--accent)}
+.chk .bx{border-color:rgba(255,255,255,.25)}.chk.done .bx{background:var(--accent);border-color:var(--accent);color:#0b0b0c}.chk.doing .bx{border-color:var(--accent)}
+.found{background:#18181b}
+.watchstage .rg{border-color:rgba(215,255,58,.35)}
+.wring{border-color:rgba(215,255,58,.2);border-top-color:var(--accent)}
+.ubar{background:rgba(255,255,255,.1)}.ubar i{background:linear-gradient(90deg,#a8f03a,var(--accent))}
+.reserved{background:rgba(215,255,58,.1);color:var(--accent)}
+.arc{stroke:url(#arcg)}
+.ticks line{stroke:rgba(255,255,255,.14)}
+.knob circle:first-child{fill:#0c0c0e}
+.tabs2 button.on,.ftabs button.on{color:#fff;border-color:var(--accent)}
+.newb{background:var(--accent)}
+.legend b{color:#fff}
+.awake .count,.num{color:#fff}
+.fprog i,.fdots i.on{background:var(--accent)}
+.fdots i{background:rgba(255,255,255,.2)}
+.dist{background:transparent}
+.routemap{background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px)}
+.mood{box-shadow:none}
+.gtile .gt{box-shadow:none}
+.album .art{box-shadow:var(--sh-art)}
+.mix .mc{box-shadow:none}
+.cities .city .tm{color:var(--ink-2)}
+.snack{background:#f4f4f5;color:#0b0b0c}
+.splash .glow{background:radial-gradient(circle,rgba(255,79,105,.45),rgba(255,79,105,0) 65%)}
+.splash .display{color:#fff}
+/* lock screen keeps light iOS look */
+.lock{--ink:#000;--ink-2:rgba(60,60,67,.62);--ink-3:rgba(60,60,67,.3)}
+.lock .notif{color:#000}
+.lock .btn{background:var(--coral);color:#fff}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -685,6 +854,12 @@ body{letter-spacing:-.005em}
 
     <!-- B1 홈 · 막 깨어남 -->
     <section class="screen" data-s="home">
+      <div class="pad homehead">
+        <div class="bigt" data-r><h1>Now</h1><div style="display:flex;gap:8px"><button class="ib2 tap" data-go="lock" aria-label="알림" data-ic="bell"></button><button class="ib2 tap" data-go="search" aria-label="디스커버" data-ic="sliders"></button></div></div>
+        <div class="nowline" data-r><span class="chip"><i class="dot live"></i><span id="hchip2">런던 · 오전 7:12</span></span><span class="lab muted">몸의 상태 · <b id="hstate2" style="color:var(--accent)">막 깨어남</b></span></div>
+      </div>
+      <div class="deck" id="deck" data-r></div>
+      <div class="deckdots" id="deckdots"></div>
       <div class="hero">
         <div class="sky"></div><div class="sun"></div><div class="cloud"></div>
         <svg class="skyline" viewBox="0 0 390 120" preserveAspectRatio="none">
@@ -762,6 +937,7 @@ body{letter-spacing:-.005em}
     <!-- C3s 휴게 시작 전 · 휴게 시간 설정 -->
     <section class="screen" data-s="timeset">
       <div class="pad stack">
+        <div class="bigt" data-r><h1>Break</h1><button class="ib2 tap" data-tab="my" aria-label="근무 패턴" data-ic="sliders"></button></div>
         <div data-r style="margin-top:8px"><span class="chip"><i class="dot live"></i>야간 근무 중 · 22:00–07:00</span>
           <h1 class="t-large" style="margin-top:14px">휴게 시간을<br>먼저 정해 둘까요?</h1>
           <p class="cap" style="margin-top:6px">휴게가 시작되면 워치가 손목을 톡 두드리고, 하이라이트가 바로 재생돼요.</p></div>
@@ -784,6 +960,7 @@ body{letter-spacing:-.005em}
     <!-- C3 타임 플레이 -->
     <section class="screen" data-s="time">
       <div class="pad stack">
+        <div class="bigt" data-r><h1>Break</h1><span class="chip"><i class="dot live"></i>휴게 중</span></div>
         <div data-r style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px">
           <div><h1 class="t-large">휴게 시간이 시작됐어요</h1><p class="cap" id="tsub">새벽 1:30 · 워치가 휴게를 감지했어요</p></div>
           </div>
@@ -792,10 +969,10 @@ body{letter-spacing:-.005em}
         <div class="glass timer" data-r style="--i:2;border-radius:var(--r-lg)">
           <div style="display:flex;justify-content:space-between;align-items:center"><span class="callout">좋아하는 곡 하이라이트</span><span class="chip js-tcount">8곡 · 30분</span></div>
           <div class="ringwrap">
-            <svg viewBox="0 0 220 220"><defs><linearGradient id="arcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa48c"/><stop offset="1" stop-color="#ff3b5c"/></linearGradient></defs>
+            <svg viewBox="0 0 220 220"><defs><linearGradient id="arcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8f03a"/><stop offset="1" stop-color="#d7ff3a"/></linearGradient></defs>
               <g class="ticks" id="ticks"></g>
               <circle class="arc" id="arc" cx="110" cy="110" r="92" transform="rotate(-90 110 110)"/>
-              <g class="knob" id="knob" style="transform-origin:110px 110px"><circle cx="110" cy="18" r="9" fill="#fff" stroke="#ff3b5c" stroke-width="3"/><circle cx="110" cy="18" r="4" fill="#1c1c1e"/></g></svg>
+              <g class="knob" id="knob" style="transform-origin:110px 110px"><circle cx="110" cy="18" r="9" fill="#0c0c0e" stroke="#d7ff3a" stroke-width="3"/><circle cx="110" cy="18" r="4" fill="#d7ff3a"/></g></svg>
             <div class="rtime"><b id="rt">30:00</b><span class="cap" id="rtl">남음</span></div>
           </div>
           <button class="play js-tplay" aria-label="타이머 재생"></button>
@@ -808,7 +985,8 @@ body{letter-spacing:-.005em}
     <!-- D1 커뮤니티 -->
     <section class="screen" data-s="comm">
       <div class="pad stack">
-        <div data-r style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="chip"><i class="dot live"></i>야간 전용 · 밤부터 아침까지</span><button class="chip tap" id="kokentry" style="background:var(--accent);color:#fff;height:36px;padding:0 14px;font-size:14px">콕 찌르기 →</button></div>
+        <div class="bigt" data-r><h1>Awake</h1><button class="ib2 tap" data-go="globe" aria-label="지도" data-ic="globe"></button></div>
+        <div data-r style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="chip"><i class="dot live"></i>야간 전용 · 밤부터 아침까지</span><button class="chip tap" id="kokentry" style="background:var(--accent);color:var(--on-accent);height:36px;padding:0 14px;font-size:14px">콕 찌르기 →</button></div>
         <div class="glass awake js-flies" data-r style="--i:1" data-n="10">
           <div style="display:flex;justify-content:space-between"><span class="cap" style="font-size:14px">지금 깨어 있는 사람</span><button class="lab accent tap" data-go="globe">지구본으로 보기 ›</button></div>
           <div class="count"><span class="js-count" data-to="1095" data-comma>0</span><span class="hl" style="margin-left:6px">명</span></div>
@@ -845,7 +1023,8 @@ body{letter-spacing:-.005em}
     <section class="screen push kok" data-s="kok" data-parent="comm" data-nomini>
       <div class="pad">
         <div class="topbar" style="margin-top:6px"><button class="ib tap" data-back aria-label="뒤로" data-ic="back"></button><button class="chip tap" data-go="inbox"><i class="dot live"></i>받은 콕 3</button></div>
-        <h1 class="t-large" style="margin-top:16px" data-r>지금 나와 시차가<br>반대인 곳에 노래 보내기</h1>
+        <div class="bigt" data-r style="margin-top:8px"><h1>Poke</h1></div>
+        <h1 class="t-large" data-r>지금 나와 시차가<br>반대인 곳에 노래 보내기</h1>
         <p class="cap" data-r style="--i:1">서울 새벽 3:10 기준 · 상대는 누군지 모르는 깨어 있는 한 사람이에요</p>
         <div class="tz" data-r style="--i:2;margin-top:16px">
           <div class="night"><span class="lab">나 · 서울</span><b>03:10</b><span class="lab">밤 · 야간 근무 중</span><span class="ico" data-ic="moon" data-sz="20"></span></div>
@@ -871,7 +1050,7 @@ body{letter-spacing:-.005em}
     <!-- D4 받은 콕 -->
     <section class="screen push inbox" data-s="inbox" data-parent="kok">
       <div class="pad">
-        <div class="topbar" style="margin-top:6px"><button class="ib tap" data-back aria-label="뒤로" data-ic="back"></button><span class="chip" style="background:var(--accent);color:#fff">3개 · 새 콕 1</span></div>
+        <div class="topbar" style="margin-top:6px"><button class="ib tap" data-back aria-label="뒤로" data-ic="back"></button><span class="chip" style="background:var(--accent);color:var(--on-accent)">3개 · 새 콕 1</span></div>
         <h1 class="t-large" style="margin-top:16px" data-r>받은 콕</h1>
         <div class="tabs2" data-r style="--i:1"><button class="on">전체</button><button>새 콕</button></div>
         <div class="stack" style="margin-top:16px" id="inbox"></div>
@@ -929,11 +1108,15 @@ body{letter-spacing:-.005em}
     <!-- F1 검색 -->
     <section class="screen push" data-s="search" data-parent="home">
       <div class="pad stack">
+        <div class="bigt" data-r><h1>Discover</h1><button class="ib2 tap" data-back aria-label="닫기" data-ic="close"></button></div>
         <div class="searchbar" data-r><label><span data-ic="search" data-sz="20" style="color:var(--ink-2)"></span><input id="q" placeholder="곡, 아티스트, 도시 검색" autocomplete="off"></label><button class="callout tap" data-back>취소</button></div>
         <div id="qres"></div>
+        <div class="fchips" id="dfilt" data-r><button class="on" data-df="sit">상황</button><button data-df="time">시간대</button><button data-df="city">도시</button></div>
+        <div class="dgrid" id="dgrid" data-r style="--i:1"></div>
+        <button class="mapfab tap" data-go="globe"><span data-ic="globe" data-sz="18"></span>지도에서 보기</button>
         <button class="mkmix tap" data-r data-snack="지금 몸의 시각으로 나만의 믹스를 만들었어요">나만의 믹스 만들기 ›</button>
-        <div data-r style="--i:1" id="recentBox"><div class="sec"><h2 class="t2">최근 검색어</h2><button class="lab muted tap" id="clearRecent">전체 삭제</button></div><div class="rchips" id="recent"></div></div>
-        <div data-r style="--i:2"><div class="sec" style="margin-bottom:4px"><h2 class="t2">도시로 찾기</h2></div><p class="cap" style="margin-bottom:12px">서울 새벽 3:10 기준 현지 시각</p>
+        <div data-r style="--i:1;display:none" id="recentBox"><div class="sec"><h2 class="t2">최근 검색어</h2><button class="lab muted tap" id="clearRecent">전체 삭제</button></div><div class="rchips" id="recent"></div></div>
+        <div data-r style="--i:2;display:none"><div class="sec" style="margin-bottom:4px"><h2 class="t2">도시로 찾기</h2></div><p class="cap" style="margin-bottom:12px">서울 새벽 3:10 기준 현지 시각</p>
           <div class="citygrid">
             <button class="ccard tap" data-song="4" style="background:linear-gradient(135deg,#7d6bd0,#4e3e9a)"><div class="art" data-art="4"></div><b>서울</b><span>새벽 3:10</span></button>
             <button class="ccard tap" data-song="0" style="background:linear-gradient(135deg,#ff8a8a,#ff4f69)"><div class="art" data-art="0"></div><b>런던</b><span>오후 6:10</span></button>
@@ -955,7 +1138,7 @@ body{letter-spacing:-.005em}
         <div class="glass routemap" data-r style="--i:1">
           <svg viewBox="0 0 342 170" width="100%" height="100%"><path class="dash" d="M70 126 C 110 40, 220 30, 270 66" fill="none" stroke="#ff8aa0" stroke-width="2.5"/><path class="draw" d="M70 126 C 140 150, 250 120, 270 66" fill="none" stroke="#9a85c4" stroke-width="2.5"/>
             <circle cx="70" cy="126" r="7" fill="#9a85c4" stroke="#fff" stroke-width="3"/><circle cx="270" cy="66" r="8" fill="var(--accent)" stroke="#fff" stroke-width="3"><animate attributeName="r" values="8;10;8" dur="1.6s" repeatCount="indefinite"/></circle></svg>
-          <span class="chip" style="position:absolute;left:44px;top:136px;background:#fff">뉴욕</span><span class="chip" style="position:absolute;left:236px;top:24px;background:var(--accent);color:#fff">런던</span>
+          <span class="chip" style="position:absolute;left:44px;top:136px;background:var(--surface)">뉴욕</span><span class="chip" style="position:absolute;left:236px;top:24px;background:var(--accent);color:var(--on-accent)">런던</span>
         </div>
         <div class="tiles" data-r style="--i:2"><div class="glass tile"><span class="cap">들은 곡</span><span><span class="num js-count" data-to="19">0</span> <span class="cap">곡</span></span></div><div class="glass tile"><span class="cap">잠들기까지</span><span><span class="num js-count" data-to="22">0</span> <span class="cap">분</span></span></div></div>
         <div class="glass" data-r style="--i:3;padding:6px 18px">
@@ -975,20 +1158,26 @@ body{letter-spacing:-.005em}
         <div class="notif" data-r style="--i:1"><div class="app"><span class="mark" data-ic="play" data-sz="12"></span>오프비트<span class="lab muted" style="margin-left:auto">지금</span></div>
           <div style="display:flex;gap:12px;margin-top:10px"><div style="flex:1"><div class="hl" style="font-weight:700">당신의 몸은 지금 아침 7시</div><div class="cap" style="margin-top:2px">런던도 아침 7시예요.<br>출근길 노래로 깨어나요.</div></div><div class="art" data-art="0" style="width:56px;height:56px;border-radius:12px"></div></div>
           <button class="btn tap" style="margin-top:12px;height:48px" id="lockPlay">런던의 아침 듣기</button></div>
-        <div class="notif" data-r style="--i:2;display:flex;align-items:center;gap:10px;padding:12px 14px"><span class="badge s" style="background:var(--accent);color:#fff" data-ic="watch" data-sz="16"></span><span class="callout">워치가 오후 4:00 기상을 감지했어요</span></div>
+        <div class="notif" data-r style="--i:2;display:flex;align-items:center;gap:10px;padding:12px 14px"><span class="badge s" style="background:var(--accent);color:var(--on-accent)" data-ic="watch" data-sz="16"></span><span class="callout">워치가 오후 4:00 기상을 감지했어요</span></div>
       </div>
       <button class="lockhint" data-back>위로 밀어서 열기 · 탭하면 앱으로</button>
     </section>
 
     <!-- D5 지구본 -->
-    <section class="screen push" data-s="globe" data-parent="comm">
+    <section class="screen push mapscreen" data-s="globe" data-parent="comm">
       <div class="pad">
-        <div class="topbar" style="margin-top:6px"><button class="ib tap" data-back aria-label="뒤로" data-ic="back"></button></div>
-        <h1 class="t-large" style="margin-top:12px" data-r>지금 깨어 있는 사람</h1>
-        <p class="cap" data-r style="--i:1">1,095명 · 서울 새벽 3:10 기준</p>
-        <div class="globe3d" data-r style="--i:2" id="globe"><canvas width="600" height="600"></canvas><div class="gtip" id="gtip"><b>서울 · 새벽 3:10</b>412명 깨어 있어요<br><button class="accent tap" style="font-size:12px" data-region="0">자세히 ›</button></div></div>
-        <p class="lab" style="text-align:center;color:var(--ink-3);margin-top:4px">드래그해서 돌려보고, 빛을 눌러 도시를 확인해요</p>
-        <div class="sec" style="margin-top:24px"><h2 class="t2">도시별로 보기</h2><span class="lab muted">사람 많은 순</span></div>
+        <div class="bigt" data-r><h1>Map</h1><button class="ib2 tap" data-back aria-label="닫기" data-ic="close"></button></div>
+        <label class="msearch" data-r><span data-ic="search" data-sz="20"></span><input id="mapq" placeholder="도시 검색..." autocomplete="off"></label>
+      </div>
+      <div class="mapwrap" id="globe">
+        <canvas width="780" height="1040"></canvas>
+        <div class="pins" id="pins"></div>
+        <div class="mapctl"><button class="tap" id="mreset" aria-label="서울로 돌아가기" data-ic="compass" data-sz="20"></button><button class="tap" id="mzin" aria-label="확대" data-ic="plus2" data-sz="20"></button><button class="tap" id="mzout" aria-label="축소" data-ic="minus" data-sz="20"></button></div>
+        <div class="gtip" id="gtip"></div>
+        <div class="rotbar"><button class="tap" id="rl" aria-label="왼쪽으로 돌리기">«</button><span id="rdeg">360°</span><button class="tap" id="rr" aria-label="오른쪽으로 돌리기">»</button></div>
+      </div>
+      <div class="pad" style="margin-top:22px">
+        <div class="sec"><h2 class="t2">지금 깨어 있는 1,095명</h2><span class="lab muted">사람 많은 순</span></div>
         <div class="glass list clist" id="clist"></div>
       </div>
     </section>
@@ -1005,7 +1194,7 @@ body{letter-spacing:-.005em}
         <div class="retpulse" data-r><i></i><i></i><b data-ic="watch" data-sz="36"></b></div>
         <h1 class="t-large" style="margin-top:20px" data-r style="--i:1">복귀할 시간이에요</h1>
         <p class="cap" style="font-size:15px;margin-top:8px" data-r style="--i:2">손목 진동으로 알려드렸어요.<br><span id="retsum">30분 동안 하이라이트 8곡을 들었어요.</span></p>
-        <div style="display:flex;gap:8px;justify-content:center;margin-top:16px" data-r style="--i:3"><span class="chip">템포 보통 → 빠름</span><button class="chip tap" style="background:#fff;border:1px solid rgba(0,0,0,.1)" data-song="9">끝까지 재생</button></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:16px" data-r style="--i:3"><span class="chip">템포 보통 → 빠름</span><button class="chip tap" style="background:var(--surface);border:1px solid rgba(0,0,0,.1)" data-song="9">끝까지 재생</button></div>
         <div style="display:flex;flex-direction:column;gap:12px;margin-top:48px" data-r style="--i:4"><button class="btn tap" id="backToWork">업무로 돌아가기</button><button class="outline tap" data-snack="하이라이트 8곡을 저장했어요">이 하이라이트 저장하기</button></div>
       </div>
     </section>
@@ -1044,7 +1233,7 @@ body{letter-spacing:-.005em}
     <!-- E3 마이 -->
     <section class="screen" data-s="my">
       <div class="pad stack">
-        <div data-r style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><h1 class="t-large">마이</h1><span class="ib" style="background:#ecebee;color:var(--ink-3)" data-ic="user"></span></div>
+        <div data-r style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><h1 class="bigh">Me</h1><span class="ib avatar">B</span></div>
         <div class="glass" data-r style="--i:1;padding:20px">
           <div style="display:flex;justify-content:space-between;align-items:center"><span class="hl" style="font-weight:700">이번 주 바이오 리듬</span>
             <div class="segs" id="bioseg"><span class="pill"></span><button class="on" data-k="sleep">수면</button><button data-k="hr">심박</button><button data-k="hrv">HRV</button></div></div>
@@ -1099,7 +1288,7 @@ body{letter-spacing:-.005em}
       <p class="cap" style="margin-top:8px">몸의 시각을 계산하고 피로 구간을 알려주기 위해 수면과 심박 데이터를 읽어요. 데이터는 기기 밖으로 나가지 않아요.</p></div>
     <button class="callout accent tap" style="margin-top:18px" id="hAll">모두 켜기</button>
     <p class="lab muted" style="margin:10px 0 8px">‘오프비트’가 읽을 수 있도록 허용:</p>
-    <div style="background:#fff;border-radius:16px" id="hToggles"><div class="toggleRow"><span>수면</span><button class="ios" aria-label="수면"></button></div><div class="toggleRow"><span>심박수</span><button class="ios" aria-label="심박수"></button></div><div class="toggleRow"><span>심박 변이(HRV)</span><button class="ios" aria-label="HRV"></button></div><div class="toggleRow"><span>활동 에너지</span><button class="ios" aria-label="활동 에너지"></button></div></div>
+    <div style="background:var(--surface);border-radius:16px" id="hToggles"><div class="toggleRow"><span>수면</span><button class="ios" aria-label="수면"></button></div><div class="toggleRow"><span>심박수</span><button class="ios" aria-label="심박수"></button></div><div class="toggleRow"><span>심박 변이(HRV)</span><button class="ios" aria-label="HRV"></button></div><div class="toggleRow"><span>활동 에너지</span><button class="ios" aria-label="활동 에너지"></button></div></div>
     <p class="lab muted" style="margin-top:12px">나중에 설정 › 건강 › 데이터 접근 및 기기에서 바꿀 수 있어요.</p>
   </div></div>
 
@@ -1228,6 +1417,10 @@ const IC = {
   queue: L('M4 6h11M4 11h11M4 16h7M17 13v7l4-3.5z'),
   dots: F('M12 7a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 12 7zm0 6.6a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2zm0 6.6a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z'),
   comment: L('M5 18.5V6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5v8a1.5 1.5 0 0 1-1.5 1.5H9z'),
+  sliders: L('M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5'),
+  compass: L('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z'),
+  plus2: L('M12 5v14M5 12h14'),
+  minus: L('M5 12h14'),
   check: L('M5 12.5l4.5 4.5L19 7.5'),
   watch: L('M8 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM9 6l.5-3h5l.5 3M9 18l.5 3h5l.5-3')
 };
@@ -1409,8 +1602,8 @@ $('#scrub').addEventListener('pointerdown', e => { const r = e.currentTarget.get
 setInterval(() => { const hr = $('.js-hr'); hr.textContent = 62 + Math.round(Math.random() * 4); }, 2600);
 
 /* ---------- Tabs with springy bump ---------- */
-const TABS = [['home', '홈', 'home'], ['time', '타임 플레이', 'timer'], ['kok', '콕 찌르기', 'hand'], ['comm', '커뮤니티', 'users'], ['my', '마이', 'user']];
-$('#tabs').innerHTML = TABS.map(([id, lab, ic]) => `<button class="tab" data-t="${id}"><span class="ic">${svg(ic)}</span><span>${lab}</span></button>`).join('');
+const TABS = [['home', '홈', 'home'], ['time', '타임', 'timer'], ['kok', '콕찌르기', 'hand'], ['comm', '커뮤니티', 'users'], ['my', '마이', 'user']];
+$('#tabs').innerHTML = TABS.map(([id, lab, ic]) => `<button class="tab" data-t="${id}">${id === 'my' ? '<span class="tav">B</span>' : ''}<span>${lab}</span></button>`).join('');
 $('#puck').innerHTML = TABS.map(([id, , ic]) => `<span class="pi" data-p="${id}">${svg(ic)}</span>`).join('');
 $$('.tab').forEach(t => t.addEventListener('click', () => selectTab(t.dataset.t)));
 let bumpX = 39, bumpTarget = 39, activeTab = 'home', lastTab = 'home';
@@ -1424,8 +1617,7 @@ function markTab(id) {
   const idx = TABS.findIndex(t => t[0] === id); const w = $('#tabs').offsetWidth / 5; if (idx < 0) return;
   $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === id));
   $$('.pi').forEach(p => p.classList.toggle('on', p.dataset.p === id));
-  $('#puck').style.left = (w * idx + w / 2) + 'px';
-  bumpTarget = (390 / 5) * idx + 39;
+  const tb = $(`.tab[data-t="${id}"]`); if (tb) { const pk = $('#puck'); pk.style.left = tb.offsetLeft + 'px'; pk.style.width = tb.offsetWidth + 'px'; }
 }
 
 /* ---------- Screens ---------- */
@@ -1594,6 +1786,22 @@ function closeSheets() { $$('.sheetwrap.on,.popwrap.on').forEach(x => x.classLis
 document.addEventListener('click', e => { if (e.target.closest('[data-close-sheet]') || e.target.closest('[data-close-pop]')) closeSheets(); });
 const songRow = (i, extra = '') => { const s = SONGS[i]; return `<div class="row tap" data-song="${i}"><div class="art" data-art="${i}" style="width:48px;height:48px"></div><div class="txt"><span class="hl">${s.t}</span><span class="cap">${s.a} · ${s.c}${extra}</span></div><button class="play js-play" style="width:36px;height:36px" data-song="${i}" aria-label="재생">${svg('play', 16).replace('<svg', '<svg class="i-play"')}${svg('pause', 16).replace('<svg', '<svg class="i-pause"')}</button></div>`; };
 
+/* ---------- v5: home deck ---------- */
+const DECK = {
+  first: [['런던', '07:12', '처음 듣기', 0, 92, '몸의 시각을 아직 몰라도 괜찮아요. 런던의 아침부터 들어보세요.'], ['서울', '03:10', '밤샘', 16, 88, '지금 서울에서 깨어 있는 사람들이 고른 새벽 곡.'], ['도쿄', '03:10', '시티팝', 17, 85, '창밖이 조용할 때 듣는 도쿄의 한밤.']],
+  wake: [['런던', '07:12', '출근길', 0, 97, '몸도 런던도 아침 7시. 막 깨어난 리듬에 맞춘 출근길 곡이에요.'], ['서울', '07:12', '모닝', 15, 91, '눈 뜨자마자 가볍게, 서울의 아침 템포.'], ['파리', '07:12', '커피', 1, 86, '크루아상 한 입, 파리의 아침 산책.'], ['뉴욕', '07:12', '러시아워', 9, 82, '조금 더 빠르게 깨어나고 싶다면.']],
+  tired: [['뉴욕', '11:04', '각성', 9, 96, '근무 4시간째, HRV가 낮아요. 템포를 올려 깨워 줄게요.'], ['뉴욕', '11:04', '펑크', 10, 93, '어깨가 저절로 들썩이는 오전 11시.'], ['인천', '11:04', '신스팝', 5, 88, '형광등 아래서도 신나게.'], ['뉴욕', '11:04', '힙합', 14, 84, '뉴욕 한복판의 에너지.']],
+  wrap: [['런던', '20:02', '퇴근길', 11, 95, '런던의 저녁 노을처럼 템포를 천천히 내려요.'], ['서울', '20:02', '밤편지', 4, 92, '오늘 하루 수고했어요. 잠들기 전 한 곡.'], ['파리', '20:02', '피아노', 12, 89, '불을 끄고 듣기 좋은 파리의 밤.'], ['런던', '20:02', '노랑', 18, 85, '하루를 노랗게 마무리하는 런던의 밤.']] };
+const FRAMES = ['linear-gradient(140deg,#d7ff3a,#f4ff9a 40%,#a8f03a)', 'linear-gradient(140deg,#ff9ad5,#ffd1ea 45%,#ff6fb5)', 'linear-gradient(140deg,#8fd3ff,#d4efff 45%,#5aa8ff)', 'linear-gradient(140deg,#ffb35c,#ffe0b0 45%,#ff8a3d)', 'linear-gradient(140deg,#b89cff,#e2d6ff 45%,#8a6bff)'];
+function renderDeck(k) { const d = DECK[k]; if (!$('#deck')) return;
+  $('#deck').innerHTML = d.map(([c, tm, tag, si, match, desc], n) => { const sg = SONGS[si]; return `<article class="dcard" style="--g:${FRAMES[n % FRAMES.length]}"><div class="dimg art" data-art="${si}"></div><div class="dchips"><span>${c}</span><span>${tm}</span><span>${tag}</span></div>
+    <div class="dpanel"><div class="dtop"><span class="dav art" data-art="${si}"></span><div style="flex:1;min-width:0"><b>${sg.t}</b><small>${sg.a}</small></div><span class="match"><i></i><i></i><i></i>${match}% 리듬 매치</span></div><p>${desc}</p><button class="dbtn tap" data-song="${si}">지금 듣기</button></div></article>`; }).join('');
+  $('#deckdots').innerHTML = d.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join(''); paintArt($('#deck')); $('#deck').scrollLeft = 0; deckFx(); }
+function deckFx() { const dk = $('#deck'); if (!dk) return; const mid = dk.scrollLeft + dk.clientWidth / 2; let best = 0, bd = 1e9;
+  $$('.dcard', dk).forEach((c, i) => { const cm = c.offsetLeft + c.offsetWidth / 2, dd = Math.abs(cm - mid); if (dd < bd) { bd = dd; best = i; } const k = Math.min(1, dd / c.offsetWidth); c.style.transform = `scale(${1 - k * .07})`; c.style.opacity = 1 - k * .35; });
+  $$('#deckdots i').forEach((x, i) => x.classList.toggle('on', i === best)); }
+$('#deck').addEventListener('scroll', () => requestAnimationFrame(deckFx), { passive: true });
+
 /* ---------- Home states (B0–B3) ---------- */
 let rhythm = false, HS = 'first';
 const HOME = {
@@ -1607,7 +1815,7 @@ $('#statepick').addEventListener('click', e => { const b = e.target.closest('[da
 const nowCard = {
   first: () => `<button class="glass tap" data-go="rhythm" style="width:100%;text-align:left;display:flex;align-items:center;gap:14px"><span class="badge" data-ic="calendar"></span><div style="flex:1"><div class="hl">내 리듬부터 설정해요</div><div class="cap">마이 · 근무 패턴에서 2분이면 끝나요</div></div><span style="color:var(--ink-3)" data-ic="chevron"></span></button>`,
   wake: () => `<div class="glass tap" data-song="0"><div class="row" style="padding:0"><div class="art" data-art="0" style="width:56px;height:56px;border-radius:var(--r-sm)"></div><div class="txt"><span class="lab accent">지금 추천</span><span class="hl">런던의 아침 출근길</span><span class="cap">Here Comes the Sun 외 11곡 · 템포 보통</span></div><button class="play pulse js-play" style="width:44px;height:44px" data-song="0" aria-label="재생"></button></div></div>`,
-  tired: () => `<div class="glass alert"><div style="display:flex;gap:12px;align-items:center"><span class="badge" style="background:var(--accent);color:#fff" data-ic="bolt"></span><div style="flex:1"><div class="hl" style="font-weight:700">피로가 몰리는 구간이에요</div><div class="cap">근무 4시간째 · HRV가 평소보다 낮아요</div></div></div><div class="glass tap" data-song="9" style="margin-top:12px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;border-radius:16px"><span class="callout" style="flex:1">뉴욕의 오전 각성 플레이리스트</span><button class="play pulse js-play" style="width:36px;height:36px" data-song="9" aria-label="재생"></button></div></div>`,
+  tired: () => `<div class="glass alert"><div style="display:flex;gap:12px;align-items:center"><span class="badge" style="background:var(--accent);color:var(--on-accent)" data-ic="bolt"></span><div style="flex:1"><div class="hl" style="font-weight:700">피로가 몰리는 구간이에요</div><div class="cap">근무 4시간째 · HRV가 평소보다 낮아요</div></div></div><div class="glass tap" data-song="9" style="margin-top:12px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;border-radius:16px"><span class="callout" style="flex:1">뉴욕의 오전 각성 플레이리스트</span><button class="play pulse js-play" style="width:36px;height:36px" data-song="9" aria-label="재생"></button></div></div>`,
   wrap: () => `<div class="glass tap" data-song="11"><div class="row" style="padding:0"><div class="art" data-art="11" style="width:56px;height:56px;border-radius:var(--r-sm)"></div><div class="txt"><span class="hl">런던의 저녁, 템포 내리기</span><span class="cap">빠름 → 느림 · 25분 재생</span></div><button class="play pulse js-play" style="width:44px;height:44px" data-song="11" aria-label="재생"></button></div><div class="tempobar">${[22, 20, 19, 18, 16, 15, 14, 12, 11, 10, 9, 8, 7, 7, 6, 6].map((h, i) => `<i style="height:${h}px;opacity:${i < 7 ? .95 : .25}"></i>`).join('')}</div><p class="lab muted" style="margin-top:8px">곡이 넘어갈수록 템포가 천천히 내려가요 · 수면 모드까지 18분</p></div>`
 };
 const bodyCard = {
@@ -1625,7 +1833,7 @@ function deco(root) { $$('[data-ic]', root).forEach(el => { if (!el.querySelecto
   $$('.play', root).forEach(b => { if (b.querySelector('.i-play')) return; const sz = Math.round(parseFloat(b.style.width) * .45) || 18; b.innerHTML = svg('play', sz).replace('<svg', '<svg class="i-play"') + svg('pause', sz).replace('<svg', '<svg class="i-pause"'); });
   paintArt(root); }
 function setHome(k, anim) {
-  HS = k; const h = HOME[k];
+  HS = k; const h = HOME[k]; renderDeck(k); if ($('#hstate2')) { $('#hstate2').textContent = h.label; $('#hchip2').textContent = `${h.city} · ${h.ap === 'AM' ? '오전' : '오후'} ${h.h}:${String(h.m).padStart(2, '0')}`; }
   $$('#statepick button').forEach(b => b.classList.toggle('on', b.dataset.hs === k));
   $('#hchip').textContent = `${h.city} · ${h.ap === 'AM' ? '오전' : '오후'} ${h.h}:${String(h.m).padStart(2, '0')}`;
   $('#hh').textContent = h.h; mm = h.m; const ms = String(h.m).padStart(2, '0'); $('#m1').textContent = ms[0]; $('#m2').textContent = ms[1];
@@ -1679,6 +1887,14 @@ $('#q').addEventListener('input', doSearch);
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && $('#q').value.trim()) { RECENT.unshift($('#q').value.trim()); RECENT = [...new Set(RECENT)].slice(0, 6); renderRecent(); } });
 onEnter.search = () => { renderRecent(); renderHot(); setTimeout(() => $('#q').focus({ preventScroll: true }), 450); };
 
+/* ---------- v5: discover grid ---------- */
+const DG = { sit: [['커피 브레이크', 15], ['출근길', 0], ['야간 근무', 5], ['새벽 산책', 16], ['첫차 기다리며', 19], ['휴게 시간', 17]],
+  time: [['새벽 3시', 4], ['아침 7시', 0], ['점심 1시', 2], ['퇴근길 6시', 11], ['밤 10시', 13], ['잠들기 전', 12]],
+  city: [['서울', 15], ['런던', 18], ['뉴욕', 14], ['파리', 13], ['도쿄', 17], ['부산', 20]] };
+function renderDG(k) { $('#dgrid').innerHTML = DG[k].map(([l, si], n) => `<button class="dtile tap" data-song="${si}" style="animation:rise .5s var(--ease) ${n * 50}ms both"><div class="art" data-art="${si}"></div><b>${l}</b></button>`).join(''); paintArt($('#dgrid')); }
+$('#dfilt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#dfilt button').forEach(x => x.classList.toggle('on', x === b)); renderDG(b.dataset.df); });
+renderDG('sit');
+
 /* ---------- Lock screen E1 ---------- */
 $('#lockbg').innerHTML = artSVG(0).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;opacity:.55"');
 $('#lockPlay').addEventListener('click', () => { setSong(0); playing = true; syncPlay(); setHome(rhythm ? 'wake' : HS); selectTab('home'); });
@@ -1692,33 +1908,52 @@ const GC = [
   { c: '상파울루', t: '오후 3:10', n: 38, lat: -23.5, lon: -46.6, songs: [8, 1, 0] }];
 const JOBS = { 서울: '간호 180 · 물류 120 · 편의점 64 · 대리운전 48', 부산: '대리운전 48 · 물류 36 · 간호 22 · 편의점 18' };
 $('#clist').innerHTML = GC.map((g, i) => `<div class="row tap" data-region="${i}"><span class="gdot"></span><div class="txt"><span class="hl">${g.c}</span><span class="cap">현지 ${g.t}</span></div><b class="callout">${g.n}명</b><span style="color:var(--ink-3)">${svg('chevron', 20)}</span></div>`).join('');
-let rotY = -2.2, rotX = .35, vY = .004, drag = null, gRAF;
+let rotY = -2.2, rotX = .5, vY = .0025, drag = null, gRAF, zoomR = 250, zoomT = 250, LAND = null;
+/* coastline: world-atlas land-110m (Natural Earth) from jsDelivr, decoded here (TopoJSON) */
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r => r.json()).then(t => {
+  const [sx, sy] = t.transform.scale, [tx, ty] = t.transform.translate;
+  const arcs = t.arcs.map(a => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty]; }); });
+  const ring = ids => { const pts = []; ids.forEach(i => { const a = i < 0 ? arcs[~i].slice().reverse() : arcs[i]; pts.push(...(pts.length ? a.slice(1) : a)); }); return pts; };
+  const polys = []; t.objects.land.geometries.forEach(g => { if (g.type === 'Polygon') polys.push(g.arcs.map(ring)); else if (g.type === 'MultiPolygon') g.arcs.forEach(pp => polys.push(pp.map(ring))); });
+  LAND = polys; }).catch(() => { LAND = false; });
+const CLOUDS = Array.from({ length: 26 }, (_, i) => ({ lat: (Math.sin(i * 12.9) * 60), lon: (i * 137.5) % 360 - 180, r: 18 + (i * 7) % 26 }));
+function gproj(lat, lon, R, cx, cy) { const la = lat * Math.PI / 180, lo = lon * Math.PI / 180 + rotY; const x = Math.cos(la) * Math.sin(lo), y = Math.sin(la), z = Math.cos(la) * Math.cos(lo);
+  const y2 = y * Math.cos(rotX) - z * Math.sin(rotX), z2 = y * Math.sin(rotX) + z * Math.cos(rotX); return { x: cx + x * R, y: cy - y2 * R, z: z2 }; }
 function drawGlobe() {
-  const cv = $('#globe canvas'), ctx = cv.getContext('2d'), W = 600, R = 250, cx = 300, cy = 300;
-  ctx.clearRect(0, 0, W, W);
-  const g = ctx.createRadialGradient(cx - 80, cy - 90, 30, cx, cy, R); g.addColorStop(0, '#c9c1ee'); g.addColorStop(.6, '#8f82c9'); g.addColorStop(1, '#5d4f9a');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1.5;
-  for (let lat = -60; lat <= 60; lat += 30) { ctx.beginPath(); for (let lon = 0; lon <= 360; lon += 6) { const p = proj(lat, lon); if (p.z > 0) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); } ctx.stroke(); }
-  for (let lon = 0; lon < 360; lon += 30) { ctx.beginPath(); let first = true; for (let lat = -90; lat <= 90; lat += 6) { const p = proj(lat, lon); if (p.z > 0 && !first) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); first = p.z <= 0; } ctx.stroke(); }
+  const cv = $('#globe canvas'); if (!cv) return; const ctx = cv.getContext('2d'), W = 780, H = 1040, S = 2; zoomR += (zoomT - zoomR) * .15; const R = zoomR * S, cx = W / 2, cy = 560;
+  ctx.clearRect(0, 0, W, H);
+  const atm = ctx.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.12); atm.addColorStop(0, 'rgba(120,170,255,.45)'); atm.addColorStop(1, 'rgba(120,170,255,0)'); ctx.fillStyle = atm; ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, 7); ctx.fill();
+  const oc = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); oc.addColorStop(0, '#1d3557'); oc.addColorStop(.7, '#0b1a30'); oc.addColorStop(1, '#050b16');
+  ctx.fillStyle = oc; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
+  if (LAND) { ctx.beginPath(); LAND.forEach(poly => poly.forEach(rg => { let started = false; rg.forEach(([lon, lat]) => { const p = gproj(lat, lon, R, cx, cy); let x = p.x, y = p.y; if (p.z < 0) { const dx = x - cx, dy = y - cy, l = Math.hypot(dx, dy) || 1; x = cx + dx / l * R; y = cy + dy / l * R; } if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y); }); ctx.closePath(); }));
+    const lg = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R); lg.addColorStop(0, '#5f7a52'); lg.addColorStop(.5, '#3b5238'); lg.addColorStop(1, '#25331f'); ctx.fillStyle = lg; ctx.fill('evenodd'); }
+  else { ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2; for (let lat = -60; lat <= 60; lat += 30) { ctx.beginPath(); for (let lon = 0; lon <= 360; lon += 6) { const p = gproj(lat, lon, R, cx, cy); if (p.z > 0) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); } ctx.stroke(); } }
+  CLOUDS.forEach(c => { const p = gproj(c.lat, c.lon + performance.now() / 900, R, cx, cy); if (p.z <= .05) return; const r = c.r * S * (zoomR / 250) * (.5 + p.z * .5); const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); g.addColorStop(0, `rgba(255,255,255,${.28 * p.z})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill(); });
+  const sh = ctx.createRadialGradient(cx - R * .45, cy - R * .5, R * .2, cx, cy, R * 1.05); sh.addColorStop(0, 'rgba(255,255,255,.12)'); sh.addColorStop(.55, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.65)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
   const t = performance.now() / 600;
-  GC.forEach((c, i) => { const p = proj(c.lat, c.lon); if (p.z <= 0) return; const r = 6 + Math.sqrt(c.n) * .9, a = .6 + Math.sin(t + i) * .25;
-    const gg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 2.6); gg.addColorStop(0, `rgba(255,240,150,${a})`); gg.addColorStop(1, 'rgba(255,240,150,0)');
-    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.6, 0, 7); ctx.fill(); ctx.fillStyle = '#f4e78a'; ctx.beginPath(); ctx.arc(p.x, p.y, r * .55, 0, 7); ctx.fill(); c.px = p; });
-  const shine = ctx.createRadialGradient(cx - 90, cy - 110, 10, cx - 60, cy - 60, R); shine.addColorStop(0, 'rgba(255,255,255,.35)'); shine.addColorStop(.5, 'rgba(255,255,255,0)');
-  ctx.fillStyle = shine; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-  function proj(lat, lon) { const la = lat * Math.PI / 180, lo = lon * Math.PI / 180 + rotY; let x = Math.cos(la) * Math.sin(lo), y = Math.sin(la), z = Math.cos(la) * Math.cos(lo);
-    const y2 = y * Math.cos(rotX) - z * Math.sin(rotX), z2 = y * Math.sin(rotX) + z * Math.cos(rotX); return { x: cx + x * R, y: cy - y2 * R, z: z2 }; }
+  GC.forEach((c, i) => { const p = gproj(c.lat, c.lon, R, cx, cy); c.px = p; const pin = $(`#pins [data-pin="${i}"]`); if (!pin) return;
+    const off = { 0: [-14, -8], 2: [-28, 10], 1: [10, 12] }[i] || [0, 0]; pin.style.transform = `translate(${p.x / S + off[0] - 19}px,${p.y / S + off[1] - 19}px) scale(${.7 + Math.max(0, p.z) * .35})`; pin.style.opacity = p.z > .08 ? 1 : 0; pin.style.pointerEvents = p.z > .08 ? 'auto' : 'none'; });
+  let deg = Math.round(((-rotY * 180 / Math.PI) % 360 + 360) % 360); $('#rdeg').textContent = (deg || 360) + '°';
 }
+$('#pins').innerHTML = GC.map((g, i) => `<button class="mpin tap" data-pin="${i}" aria-label="${g.c}"><span class="art" data-art="${g.songs[0]}"></span><em>${g.n}</em></button>`).join('');
 function globeLoop() { if (!drag) rotY += vY; drawGlobe(); gRAF = requestAnimationFrame(globeLoop); }
 const gEl = $('#globe');
-gEl.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; gEl.setPointerCapture(e.pointerId); });
-gEl.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); rotY += dx * .008; rotX = Math.max(-.9, Math.min(.9, rotX + dy * .006)); vY = dx * .0015 || vY; drag.x = e.clientX; drag.y = e.clientY; });
-gEl.addEventListener('pointerup', e => { const d = drag; drag = null; if (d && d.moved < 6) { const r = gEl.getBoundingClientRect(), x = (e.clientX - r.left) * 600 / r.width, y = (e.clientY - r.top) * 600 / r.height;
-  const hit = GC.findIndex(c => c.px && Math.hypot(c.px.x - x, c.px.y - y) < 34); if (hit >= 0) showTip(hit); } if (Math.abs(vY) < .002) vY = .004; });
-function showTip(i) { const g = GC[i], tip = $('#gtip'); tip.innerHTML = `<b>${g.c} · ${g.t}</b>${g.n}명 깨어 있어요<br><button class="accent tap" style="font-size:12px" data-region="${i}">자세히 ›</button>`;
-  if (g.px) { tip.style.left = Math.min(62, g.px.x / 6 + 4) + '%'; tip.style.top = Math.max(2, g.px.y / 6 - 20) + '%'; } tip.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 300 }); }
-onEnter.globe = () => { cancelAnimationFrame(gRAF); globeLoop(); };
+function faceCity(i, smooth = true) { const g = GC[i]; const ty = -g.lon * Math.PI / 180, tx = Math.max(-.9, Math.min(.9, g.lat * Math.PI / 180 * .9)); const y0 = rotY, x0 = rotX; let dy = ((ty - y0) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; const t0 = performance.now(); vY = 0;
+  (function step(n) { const k = Math.min(1, (n - t0) / (smooth ? 700 : 1)), e = 1 - Math.pow(1 - k, 3); rotY = y0 + dy * e; rotX = x0 + (tx - x0) * e; if (k < 1) requestAnimationFrame(step); else setTimeout(() => vY = .0025, 2500); })(t0); }
+gEl.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; drag = { x: e.clientX, y: e.clientY }; gEl.setPointerCapture(e.pointerId); });
+gEl.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; rotY += dx * .006 * 250 / zoomR; rotX = Math.max(-1.1, Math.min(1.1, rotX + dy * .005)); vY = 0; drag.x = e.clientX; drag.y = e.clientY; });
+gEl.addEventListener('pointerup', () => { drag = null; setTimeout(() => { if (!drag) vY = .0025; }, 1800); });
+$('#pins').addEventListener('click', e => { const b = e.target.closest('[data-pin]'); if (!b) return; e.stopPropagation(); const i = +b.dataset.pin; faceCity(i); showTip(i); });
+function showTip(i) { const g = GC[i], tip = $('#gtip'); tip.innerHTML = `<span class="art" data-art="${g.songs[0]}" style="width:40px;height:40px;border-radius:10px"></span><div style="flex:1"><b>${g.c} · ${g.t}</b><span>${g.n}명 깨어 있어요</span></div><button class="tap" data-region="${i}">자세히</button>`; paintArt(tip); tip.classList.add('on'); }
+$('#mzin').addEventListener('click', () => zoomT = Math.min(420, zoomT + 50));
+$('#mzout').addEventListener('click', () => zoomT = Math.max(150, zoomT - 50));
+$('#mreset').addEventListener('click', () => { zoomT = 250; faceCity(0); showTip(0); });
+$('#rl').addEventListener('click', () => { vY = 0; const y0 = rotY, t0 = performance.now(); (function st(n) { const k = Math.min(1, (n - t0) / 500); rotY = y0 - .52 * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(st); })(t0); });
+$('#rr').addEventListener('click', () => { vY = 0; const y0 = rotY, t0 = performance.now(); (function st(n) { const k = Math.min(1, (n - t0) / 500); rotY = y0 + .52 * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(st); })(t0); });
+$('#mapq').addEventListener('input', e => { const q = e.target.value.trim(); const i = GC.findIndex(g => q && g.c.includes(q)); if (i >= 0) { faceCity(i); showTip(i); } });
+onEnter.globe = () => { cancelAnimationFrame(gRAF); paintArt($('#pins')); faceCity(0, false); showTip(0); globeLoop(); };
 
 /* ---------- Region sheet D2 ---------- */
 let rgIdx = 1;
@@ -1745,7 +1980,7 @@ function renderKCities() { $('#cities').innerHTML = KCITY.map((k, i) => `<button
 let pickSel = 0, pickF = 'rec';
 const PICK = { rec: () => KCITY[kc].songs.concat([1, 6, 12]).filter((v, i, a) => a.indexOf(v) === i), recent: () => [0, 11, 4, 3], often: () => [4, 3, 6, 5, 7] };
 function renderPick() { const q = $('#pickQ').value.trim().toLowerCase(); let list = q ? SONGS.map((s, i) => i).filter(i => (SONGS[i].t + SONGS[i].a).toLowerCase().includes(q)) : PICK[pickF]();
-  $('#pickList').innerHTML = list.map(i => { const s = SONGS[i]; return `<div class="pickrow tap${i === pickSel ? ' on' : ''}" data-pick="${i}"><div class="art" data-art="${i}" style="width:52px;height:52px;border-radius:12px"></div><div style="flex:1;min-width:0"><div class="hl">${s.t}</div><div class="cap">${s.a} · ${s.c} · 템포 ${s.tempo}</div></div><button class="mini-play js-play play" data-song="${i}" style="width:34px;height:34px;background:#fff;color:#000" aria-label="미리듣기"></button><span class="radio">${svg('check', 14)}</span></div>`; }).join('') || '<p class="cap">검색 결과가 없어요</p>';
+  $('#pickList').innerHTML = list.map(i => { const s = SONGS[i]; return `<div class="pickrow tap${i === pickSel ? ' on' : ''}" data-pick="${i}"><div class="art" data-art="${i}" style="width:52px;height:52px;border-radius:12px"></div><div style="flex:1;min-width:0"><div class="hl">${s.t}</div><div class="cap">${s.a} · ${s.c} · 템포 ${s.tempo}</div></div><button class="mini-play js-play play" data-song="${i}" style="width:34px;height:34px;background:var(--surface);color:#fff" aria-label="미리듣기"></button><span class="radio">${svg('check', 14)}</span></div>`; }).join('') || '<p class="cap">검색 결과가 없어요</p>';
   deco($('#pickList')); syncPlay(); }
 $('#pickList').addEventListener('click', e => { if (e.target.closest('.js-play')) return; const r = e.target.closest('[data-pick]'); if (!r) return; e.stopPropagation(); pickSel = +r.dataset.pick; $$('#pickList .pickrow').forEach(x => x.classList.toggle('on', x === r)); }, true);
 $('#pickFilt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pickF = b.dataset.f; $$('#pickFilt button').forEach(x => x.classList.toggle('on', x === b)); renderPick(); });
@@ -1786,7 +2021,7 @@ fw.addEventListener('pointerdown', e => { fy = e.clientY; });
 fw.addEventListener('pointerup', e => { if (fy == null) return; const d = fy - e.clientY; fy = null; if (Math.abs(d) > 50) feedNext(d > 0 ? 1 : -1); });
 fw.addEventListener('wheel', e => { if (Math.abs(e.deltaY) < 30 || fw.dataset.lock) return; fw.dataset.lock = 1; feedNext(e.deltaY > 0 ? 1 : -1); setTimeout(() => delete fw.dataset.lock, 700); }, { passive: true });
 $('#fsound').addEventListener('click', () => { fMuted = !fMuted; $('#fsound').innerHTML = svg(fMuted ? 'mute' : 'volume'); if (fMuted) { playing = false; syncPlay(); } });
-onEnter.feed = () => { renderFeed(0); if (!coachSeen) { coachSeen = true; fw.insertAdjacentHTML('beforeend', `<div class="coach" id="coach"><div class="swipehint"><b></b></div><h2 class="t2" style="color:#fff;margin-top:10px">위로 밀어서 다음 곡 보기</h2><p style="font-size:14px;opacity:.85">탭하면 미리듣기, 위로 밀면 다른 도시의 곡이 나와요</p><button class="chip tap" style="background:#fff;margin-top:6px" id="coachOk">알겠어요</button></div>`); $('#coachOk').addEventListener('click', ev => { ev.stopPropagation(); $('#coach').classList.add('gone'); setTimeout(() => $('#coach') && $('#coach').remove(), 400); }); } };
+onEnter.feed = () => { renderFeed(0); if (!coachSeen) { coachSeen = true; fw.insertAdjacentHTML('beforeend', `<div class="coach" id="coach"><div class="swipehint"><b></b></div><h2 class="t2" style="color:#fff;margin-top:10px">위로 밀어서 다음 곡 보기</h2><p style="font-size:14px;opacity:.85">탭하면 미리듣기, 위로 밀면 다른 도시의 곡이 나와요</p><button class="chip tap" style="background:var(--surface);margin-top:6px" id="coachOk">알겠어요</button></div>`); $('#coachOk').addEventListener('click', ev => { ev.stopPropagation(); $('#coach').classList.add('gone'); setTimeout(() => $('#coach') && $('#coach').remove(), 400); }); } };
 (function feedProg() { const it = $('.fcard:last-child .fprog i'); if (it) it.style.width = (audio.src && !isNaN(audio.duration) && $('[data-s=feed]').classList.contains('on') ? audio.currentTime / audio.duration * 100 : 0) + '%';
   const c = $('.fcard:last-child'); if (c) { const it2 = FEED[fTag].items[fIdx], on = cur === it2.song && playing; c.classList.toggle('playing', on); const t = $('.ftxt', c); if (t) t.textContent = on ? `미리듣기 중 · 0:${String(Math.floor(audio.currentTime || 0)).padStart(2, '0')}` : '탭해서 미리듣기'; const b = $('.bub', c); if (b && b.dataset.on !== String(on)) { b.dataset.on = on; b.innerHTML = on ? '<span class="eqi"><i></i><i></i><i></i><i></i></span>' : svg(fMuted ? 'mute' : 'volume', 24); } }
   requestAnimationFrame(feedProg); })();
