@@ -720,7 +720,7 @@ button,input,textarea{font-family:inherit}
 .dpanel p{font-size:14px;line-height:1.45;opacity:.85;margin:10px 0 14px}
 .dbtn{width:100%;height:50px;border-radius:25px;background:#fff;color:#0b0b0c;font-size:16px;font-weight:600}
 .deckdots{display:flex;justify-content:center;gap:6px;margin-top:12px}
-.deckdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:width .35s var(--spring),background .3s}
+.deckdots{padding:6px 0}.deckdots i{cursor:pointer;width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:width .35s var(--spring),background .3s}
 .deckdots i.on{width:18px;background:#fff}
 #statepick button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);color:var(--ink-2)}
 #statepick button.on{background:#fff;color:#0b0b0c}
@@ -2442,7 +2442,7 @@ $('#days').addEventListener('click', e => { const b = e.target.closest('.day'); 
 $('#shiftseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; WEEK[dSel][2] = b.dataset.c; renderDays(); const em = $(`#days .day[data-d="${dSel}"] em`); em.animate([{ transform: 'scale(1.6)' }, { transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
 onEnter.shift = renderDays;
 onEnter.daylog = () => countUp($('[data-s=daylog]'));
-document.addEventListener('scroll', e => { const t = e.target; if (t && t.scrollLeft) t.scrollLeft = 0; }, true);
+document.addEventListener('scroll', e => { const t = e.target; if (t && t.scrollLeft && t.classList && (t.classList.contains('screen') || t.classList.contains('sheet'))) t.scrollLeft = 0; }, true);
 $('#shiftSave').addEventListener('click', () => { rhythm = 'manual'; renderRhythm(); setHome('wake'); snack('이번 주 근무를 저장했어요'); selectTab('home'); });
 const _myEnter = onEnter.my; onEnter.my = () => { renderRhythm(); _myEnter(); };
 
@@ -2565,6 +2565,37 @@ $('#pkMore').addEventListener('click', () => openSheet('pkSheet'));
 $('#pkList').addEventListener('click', () => { closeSheets(); show('inbox'); });
 $('#pkClose').addEventListener('click', () => { closeSheets(); show('kok'); });
 onEnter.pokes = () => { paintArt($('#witems')); wIdx = -1; wpos = -1.5; wvel = 0; cancelAnimationFrame(wRAF); wheelLoop(); setTimeout(() => wheelGo(2), 60); };
+
+/* ---------- v11: every horizontal row is swipeable — touch, mouse drag, trackpad, keys ---------- */
+const HSEL = '.deck,.carousel,.gtiles,.mchips,.hlrow,.cities,.statepick,.dgrid-x';
+function snapTarget(el) { const kids = [...el.children].filter(c => c.offsetWidth); if (!kids.length) return null;
+  const align = getComputedStyle(kids[0]).scrollSnapAlign; const center = /center/.test(align);
+  const ref = el.scrollLeft + (center ? el.clientWidth / 2 : parseFloat(getComputedStyle(el).paddingLeft) || 0);
+  let best = kids[0], bd = 1e9; kids.forEach(c => { const p = center ? c.offsetLeft + c.offsetWidth / 2 : c.offsetLeft; const d = Math.abs(p - ref); if (d < bd) { bd = d; best = c; } });
+  return { kids, best, center }; }
+function scrollToKid(el, c, center) { const pl = parseFloat(getComputedStyle(el).paddingLeft) || 0; const x = center ? c.offsetLeft + c.offsetWidth / 2 - el.clientWidth / 2 : c.offsetLeft - pl; el.scrollTo({ left: Math.max(0, x), behavior: 'smooth' }); }
+function hDrag(el) { if (el.dataset.hd) return; el.dataset.hd = 1; el.style.cursor = 'grab';
+  let st = null, raf = 0, block = false;
+  el.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button !== 0) return; cancelAnimationFrame(raf); const t0 = snapTarget(el); st = { x: e.clientX, sl: el.scrollLeft, lx: e.clientX, lt: performance.now(), v: 0, moved: 0, i0: t0 ? t0.kids.indexOf(t0.best) : 0 }; });
+  window.addEventListener('pointermove', e => { if (!st) return; const dx = e.clientX - st.x; st.moved = Math.max(st.moved, Math.abs(dx)); if (st.moved > 4) { el.style.scrollSnapType = 'none'; el.style.scrollBehavior = 'auto'; el.style.cursor = 'grabbing'; document.body.style.userSelect = 'none'; }
+    el.scrollLeft = st.sl - dx; const now = performance.now(); st.v = (e.clientX - st.lx) / Math.max(1, now - st.lt); st.lx = e.clientX; st.lt = now; });
+  window.addEventListener('pointerup', () => { if (!st) return; const s0 = st; st = null; el.style.cursor = 'grab'; document.body.style.userSelect = '';
+    if (s0.moved <= 4) { el.style.scrollSnapType = ''; return; }
+    block = true; setTimeout(() => block = false, 60);
+    let v = -s0.v * 16; const t = snapTarget(el);
+    // fling: jump by one item per fast flick, else settle on the nearest
+    if (t) { let i = t.kids.indexOf(t.best); if (Math.abs(s0.v) > .35 && i === s0.i0) i = Math.max(0, Math.min(t.kids.length - 1, i + (s0.v < 0 ? 1 : -1)));
+      const target = t.kids[i]; scrollToKid(el, target, t.center); setTimeout(() => el.style.scrollSnapType = '', 500); }
+    else { (function glide() { if (Math.abs(v) < .5) { el.style.scrollSnapType = ''; return; } el.scrollLeft += v; v *= .92; raf = requestAnimationFrame(glide); })(); } });
+  el.addEventListener('click', e => { if (block) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  el.addEventListener('dragstart', e => e.preventDefault());
+  el.tabIndex = el.tabIndex >= 0 ? el.tabIndex : 0;
+  el.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); const t = snapTarget(el); if (!t) return; let i = t.kids.indexOf(t.best) + (e.key === 'ArrowRight' ? 1 : -1); i = Math.max(0, Math.min(t.kids.length - 1, i)); scrollToKid(el, t.kids[i], t.center); }); }
+function bindHDrag(root = document) { $$(HSEL, root).forEach(hDrag); }
+bindHDrag(); new MutationObserver(() => bindHDrag()).observe($('#screens'), { childList: true, subtree: true });
+/* deck: tap the peeking card to bring it in, tap a dot to jump */
+$('#deck').addEventListener('click', e => { if (e.target.closest('button')) return; const c = e.target.closest('.dcard'); if (!c) return; const t = snapTarget($('#deck')); if (t && c !== t.best) { e.stopPropagation(); scrollToKid($('#deck'), c, true); } }, true);
+$('#deckdots').addEventListener('click', e => { const d = e.target.closest('i'); if (!d) return; const i = [...$('#deckdots').children].indexOf(d); const c = $$('#deck .dcard')[i]; if (c) scrollToKid($('#deck'), c, true); });
 
 /* ---------- Splash → home ---------- */
 function enter(skip) { audio.play().catch(() => {}); audio.pause(); $('#splash').classList.add('out'); if (skip) { setHome('wake'); rhythm = 'auto'; selectTab('home'); } else show('intro'); setTimeout(() => $('#splash').remove(), 800); }
