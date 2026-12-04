@@ -182,7 +182,7 @@ svg{display:block}
 .tabbar{position:relative;height:96px;padding-bottom:14px}
 .tabbg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tabbg path{fill:#ffffff;stroke:var(--edge);filter:drop-shadow(0 -4px 16px rgba(0,0,0,.05))}
-.tabs{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:100%}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);height:100%}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding-bottom:16px;color:var(--ink-2);font-size:12px;line-height:16px;transition:color .3s}
 .tab .ic{transition:transform .45s var(--spring),opacity .25s}
 .tab.on{color:var(--accent)}
@@ -317,6 +317,70 @@ svg{display:block}
 .citylist .n{width:20px;color:var(--ink-3);font-size:15px}
 .citylist .tm{font-size:26px;font-weight:600;letter-spacing:-.02em}
 
+/* Generated artwork fills its box */
+.art{position:relative;overflow:hidden}
+.art>svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* Preview chip / apple link in player */
+.pv{display:inline-flex;gap:6px;align-items:center;margin-top:10px}
+.amlink{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--r-full);background:#000;color:#fff;font-size:12px;font-weight:500;text-decoration:none}
+.loading .bigart{filter:saturate(.6)}
+.ptoast{transition:opacity .3s}
+
+/* 콕 찌르기 (poke) */
+.kok{padding-bottom:150px}
+.step{display:flex;align-items:center;gap:8px;margin:28px 0 12px}
+.step b{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;display:grid;place-items:center;flex:none}
+.step .t2{font-size:18px}
+.step .done{background:#2fbf71}
+.tz{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-md);overflow:hidden;height:92px;box-shadow:var(--sh-card)}
+.tz>div{position:relative;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;transition:background .6s}
+.tz .day{background:linear-gradient(160deg,#58a6ff,#9fd0ff);color:#fff}
+.tz .night{background:linear-gradient(160deg,#2a2550,#4b3f7d);color:#fff}
+.tz b{font-size:26px;font-weight:300;letter-spacing:-.02em}
+.tz .lab{opacity:.9}
+.tz .ico{position:absolute;right:12px;top:10px}
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.city{position:relative;border-radius:18px;padding:10px 10px 12px;background:var(--glass);border:2px solid var(--edge);text-align:left;box-shadow:var(--sh-card);transition:border-color .3s,transform .35s var(--spring),box-shadow .3s}
+.city .sc{height:58px;border-radius:12px;margin-bottom:8px}
+.city .nm{font-size:16px;font-weight:700}
+.city .tm{font-size:12px;color:var(--ink-2)}
+.city.on{border-color:var(--accent);box-shadow:0 10px 24px rgba(255,79,105,.22);transform:translateY(-3px)}
+.city .ck{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--spring)}
+.city.on .ck{transform:none}
+.song-pick{padding:14px}
+.song-pick .row{padding:0}
+.song-pick .art{width:64px;height:64px;border-radius:14px}
+.fitchip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:var(--r-full);background:var(--accent-tint);color:var(--accent);font-size:12px;font-weight:500}
+.ghostbtn{height:32px;padding:0 12px;border-radius:var(--r-full);background:#fff;border:1px solid rgba(0,0,0,.1);font-size:12px;font-weight:500}
+.msg{width:100%;min-height:84px;resize:none;border:2px solid transparent;border-radius:var(--r-md);padding:14px 16px;font:inherit;font-size:16px;line-height:1.5;background:rgba(255,255,255,.8);box-shadow:var(--sh-card);outline:none;transition:border-color .25s}
+.msg:focus{border-color:var(--accent)}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sugg button{height:32px;padding:0 12px;border-radius:var(--r-full);background:var(--fill);font-size:13px}
+.preview{margin-top:10px;padding:12px;border-radius:22px;background:rgba(28,28,30,.82);color:#fff;display:flex;gap:10px;align-items:flex-start;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.preview .art{width:40px;height:40px;border-radius:10px}
+.preview .from{font-size:12px;opacity:.7}
+.preview .say{font-size:14px;line-height:1.4;margin-top:2px;word-break:keep-all}
+.sendbar{position:absolute;left:0;right:0;bottom:0;padding:16px 24px 28px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 35%);z-index:35;transform:translateY(110%);transition:transform .5s var(--ease)}
+.sendbar.on{transform:none}
+.sendbar .cap{text-align:center;margin-bottom:10px}
+.done-ov{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .4s;text-align:center;padding:0 32px}
+.done-ov.on{opacity:1;pointer-events:auto}
+.pokee{position:relative;width:120px;height:120px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:30px;font-weight:700;transform:scale(0)}
+.done-ov.on .pokee{animation:pokein .7s var(--spring) forwards}
+.pokee::before,.pokee::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--accent);opacity:0}
+.done-ov.on .pokee::before{animation:wave 1.6s ease-out .5s infinite}
+.done-ov.on .pokee::after{animation:wave 1.6s ease-out 1.1s infinite}
+@keyframes pokein{0%{transform:scale(0)}60%{transform:scale(1.15)}75%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes wave{from{transform:scale(1);opacity:.8}to{transform:scale(2);opacity:0}}
+.inbox .card{padding:16px}
+.inbox .who{display:flex;align-items:center;gap:10px}
+.inbox .say{margin:12px 0;font-size:15px}
+.newb{margin-left:auto;height:26px;padding:0 10px;border-radius:13px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.tabs2{display:flex;gap:18px;border-bottom:1px solid var(--divider);margin-top:12px}
+.tabs2 button{padding:8px 0;font-size:16px;font-weight:700;color:var(--ink-3);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs2 button.on{color:#000;border-color:var(--accent)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -354,8 +418,8 @@ svg{display:block}
       </div>
       <div class="now glass card tap" data-r style="--i:0">
         <div class="row" style="padding:0">
-          <div class="art coral" style="width:56px;height:56px;border-radius:var(--r-sm)"></div>
-          <div class="txt"><span class="lab accent">지금 추천</span><span class="hl">런던의 아침 출근길</span><span class="cap">내 취향 발라드 12곡 · 템포 ↑</span></div>
+          <div class="art" data-art="0" style="width:56px;height:56px;border-radius:var(--r-sm)"></div>
+          <div class="txt"><span class="lab accent">지금 추천</span><span class="hl">런던의 아침 출근길</span><span class="cap">Here Comes the Sun 외 11곡 · 템포 보통</span></div>
           <button class="play pulse js-play" style="width:44px;height:44px" data-song="0" aria-label="재생"></button>
         </div>
       </div>
@@ -432,7 +496,7 @@ svg{display:block}
     <!-- D1 커뮤니티 -->
     <section class="screen" data-s="comm">
       <div class="pad stack">
-        <div data-r style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="chip"><i class="dot live"></i>야간 전용 · 밤부터 아침까지</span><button class="callout tap">콕 찌르기 →</button></div>
+        <div data-r style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="chip"><i class="dot live"></i>야간 전용 · 밤부터 아침까지</span><button class="chip tap" data-go="kok" style="background:var(--accent);color:#fff;height:36px;padding:0 14px;font-size:14px">콕 찌르기 →</button></div>
         <div class="glass awake js-flies" data-r style="--i:1" data-n="10">
           <div style="display:flex;justify-content:space-between"><span class="cap" style="font-size:14px">지금 깨어 있는 사람</span><span class="lab accent">지구본으로 보기 ›</span></div>
           <div class="count"><span class="js-count" data-to="1095" data-comma>0</span><span class="hl" style="margin-left:6px">명</span></div>
@@ -442,9 +506,9 @@ svg{display:block}
         <div data-r style="--i:2">
           <div class="sec"><h2 class="t2">깨어 있는 사람들이 듣는 곡</h2><span class="more">피드 보기 ›</span></div>
           <div class="carousel">
-            <div class="mood m1 tap js-flies" data-n="4"><span class="pl" data-ic="play" data-sz="14"></span><b class="hl" style="font-weight:700">#새벽 재즈</b><span class="lab" style="opacity:.85">부산 · 21명이 듣는 중</span></div>
-            <div class="mood m2 tap js-flies" data-n="4"><span class="pl" data-ic="play" data-sz="14"></span><b class="hl" style="font-weight:700">#야간 근무</b><span class="lab" style="opacity:.85">서울 · 48명이 듣는 중</span></div>
-            <div class="mood m3 tap js-flies" data-n="4"><span class="pl" data-ic="play" data-sz="14"></span><b class="hl" style="font-weight:700">#첫차</b><span class="lab" style="opacity:.85">인천 · 17명이 듣는 중</span></div>
+            <div class="mood m1 tap js-flies" data-n="4" data-song="7"><span class="pl" data-ic="play" data-sz="14"></span><b class="hl" style="font-weight:700">#새벽 재즈</b><span class="lab" style="opacity:.85">부산 · 21명이 듣는 중</span></div>
+            <div class="mood m2 tap js-flies" data-n="4" data-song="5"><span class="pl" data-ic="play" data-sz="14"></span><b class="hl" style="font-weight:700">#야간 근무</b><span class="lab" style="opacity:.85">서울 · 48명이 듣는 중</span></div>
+            <div class="mood m3 tap js-flies" data-n="4" data-song="4"><span class="pl" data-ic="play" data-sz="14"></span><b class="hl" style="font-weight:700">#첫차</b><span class="lab" style="opacity:.85">인천 · 17명이 듣는 중</span></div>
           </div>
         </div>
         <div data-r style="--i:3">
@@ -456,8 +520,45 @@ svg{display:block}
         </div>
         <div data-r style="--i:4">
           <div class="sec"><h2 class="t2">오늘 밤 함께 들은 곡</h2><span class="lab accent" style="font-size:14px">아침에 저장</span></div>
-          <div class="glass card tap"><div class="row" style="padding:0"><div class="art lilac" style="width:48px;height:48px"></div><div class="txt"><span class="hl">Night Shift Radio</span><span class="cap">Port Lights · 부산, 인천과 함께</span></div><span class="pillbtn" style="width:28px;height:28px;padding:0;display:grid;place-items:center;border-radius:50%">3</span></div></div>
+          <div class="glass card tap" data-song="5"><div class="row" style="padding:0"><div class="art" data-art="5" style="width:48px;height:48px"></div><div class="txt"><span class="hl">Midnight City</span><span class="cap">M83 · 부산, 인천과 함께</span></div><span class="pillbtn" style="width:28px;height:28px;padding:0;display:grid;place-items:center;border-radius:50%">3</span></div></div>
         </div>
+      </div>
+    </section>
+
+    <!-- D3 콕 찌르기 -->
+    <section class="screen push kok" data-s="kok" data-parent="comm" data-nodock>
+      <div class="pad">
+        <div class="topbar" style="margin-top:6px"><button class="ib tap" data-back aria-label="뒤로" data-ic="back"></button><button class="chip tap" data-go="inbox"><i class="dot live"></i>받은 콕 3</button></div>
+        <h1 class="t-large" style="margin-top:16px" data-r>지금 나와 시차가<br>반대인 곳에 노래 보내기</h1>
+        <p class="cap" data-r style="--i:1">서울 새벽 3:10 기준 · 상대는 누군지 모르는 깨어 있는 한 사람이에요</p>
+        <div class="tz" data-r style="--i:2;margin-top:16px">
+          <div class="night"><span class="lab">나 · 서울</span><b>03:10</b><span class="lab">밤 · 야간 근무 중</span><span class="ico" data-ic="moon" data-sz="20"></span></div>
+          <div class="day" id="tzday"><span class="lab" id="tzc">상대 · 뉴욕</span><b id="tzt">13:10</b><span class="lab" id="tzs">낮 · 점심 먹고 졸릴 때</span><span class="ico" data-ic="sun" data-sz="20"></span></div>
+        </div>
+        <div class="step" data-r style="--i:3"><b>1</b><h2 class="t2">어디로 보낼까요</h2></div>
+        <div class="cities" id="cities" data-r style="--i:3"></div>
+        <div class="step" data-r style="--i:4"><b>2</b><h2 class="t2">함께 보낼 노래</h2></div>
+        <div class="glass song-pick" data-r style="--i:4">
+          <div class="row"><div class="art" id="kart" data-art="2"></div><div class="txt"><span class="hl" id="ktitle">Englishman In New York</span><span class="cap" id="kartist">Sting</span></div><button class="play js-play" id="kplay" data-song="2" style="width:44px;height:44px" aria-label="미리듣기"></button></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px"><span class="fitchip" id="kfit"><span data-ic="sun" data-sz="14"></span><span>뉴욕 오후 1:10에 어울리는 곡</span></span><button class="ghostbtn tap" id="kother">다른 곡 ›</button></div>
+        </div>
+        <div class="step" data-r style="--i:5"><b>3</b><h2 class="t2">한마디 남기기</h2></div>
+        <div data-r style="--i:5">
+          <div style="position:relative"><textarea class="msg" id="kmsg" maxlength="40" rows="2">밤샘 중인 서울에서, 좋은 오후 보내요</textarea><span class="lab" id="kcnt" style="position:absolute;right:14px;bottom:12px;color:var(--ink-3)">19/40</span></div>
+          <div class="sugg" id="ksugg"><button class="tap">좋은 오후 보내요 ☀️</button><button class="tap">점심 맛있게 먹었어요?</button><button class="tap">오늘도 수고했어요</button></div>
+        </div>
+        <div class="step" data-r style="--i:6"><b data-ic="eye" data-sz="14"></b><h2 class="t2">상대에게 이렇게 도착해요</h2></div>
+        <div class="preview" data-r style="--i:6"><div class="art" id="pvart" data-art="2"></div><div style="flex:1;min-width:0"><div class="from">offbeat · 서울에서 온 콕</div><div class="say" id="pvsay">“밤샘 중인 서울에서, 좋은 오후 보내요”</div><div class="from" id="pvsong" style="margin-top:4px">♪ Englishman In New York · Sting</div></div></div>
+      </div>
+    </section>
+
+    <!-- D4 받은 콕 -->
+    <section class="screen push inbox" data-s="inbox" data-parent="kok">
+      <div class="pad">
+        <div class="topbar" style="margin-top:6px"><button class="ib tap" data-back aria-label="뒤로" data-ic="back"></button><span class="chip" style="background:var(--accent);color:#fff">3개 · 새 콕 1</span></div>
+        <h1 class="t-large" style="margin-top:16px" data-r>받은 콕</h1>
+        <div class="tabs2" data-r style="--i:1"><button class="on">전체</button><button>새 콕</button></div>
+        <div class="stack" style="margin-top:16px" id="inbox"></div>
       </div>
     </section>
 
@@ -494,22 +595,26 @@ svg{display:block}
     <div class="bg"></div>
     <div class="inner">
       <div class="ptop"><button class="ib tap" data-close aria-label="닫기" data-ic="down"></button><div class="c"><div class="callout">런던 · 오전 <span class="js-time">7:12</span></div><div class="lab muted">함께 듣는 도시</div></div><button class="ib tap" aria-label="더보기" data-ic="more"></button></div>
-      <div class="pt"><h1 class="t-large" id="ptitle">Morning Platform</h1><div class="cap" style="font-size:15px" id="partist">Hale Avenue</div><span class="chip" style="margin-top:10px;background:rgba(255,79,105,.12)"><i class="dot"></i>런던 인기곡</span></div>
-      <div class="bigart art coral" id="bigart"></div>
-      <div class="bpm"><span class="cap">심박 <b style="font-size:20px;color:#000" class="js-hr">64</b> bpm</span><span class="cap">곡 템포 <b style="font-size:20px;color:#000" id="tempo">78</b> BPM ↑</span></div>
+      <div class="pt"><h1 class="t-large" id="ptitle">Here Comes the Sun</h1><div class="cap" style="font-size:15px" id="partist">The Beatles</div><div class="pv"><span class="chip" style="background:rgba(255,79,105,.12)"><i class="dot"></i><span id="pcity">런던 인기곡</span></span><span class="chip" id="pstate">미리듣기 30초</span><a class="amlink" id="amlink" href="https://music.apple.com/kr/" target="_blank" rel="noopener">Apple Music ↗</a></div></div>
+      <div class="bigart art" id="bigart" data-art="0"></div>
+      <div class="bpm"><span class="cap">심박 <b style="font-size:20px;color:#000" class="js-hr">64</b> bpm</span><span class="cap">곡 템포 <b style="font-size:20px;color:#000" id="tempo">보통</b></span></div>
       <div class="bars" id="bars"></div>
       <div class="scrub" id="scrub"><i></i><b></b></div>
       <div class="times"><span id="tcur">1:12</span><span id="tleft">-2:04</span></div>
       <div class="ctrls"><button class="side tap" data-ic="repeat" aria-label="반복"></button><button class="tap" data-prev data-ic="prev" data-sz="28" aria-label="이전 곡"></button><button class="play dark playing js-play" style="width:72px;height:72px" aria-label="재생"></button><button class="tap" data-next data-ic="next" data-sz="28" aria-label="다음 곡"></button><button class="side tap" data-ic="shuffle" aria-label="셔플"></button></div>
-      <div class="toast" id="ptoast">다음 곡 · 84 BPM · 템포가 조금 올라가요 ↑</div>
+      <div class="toast" id="ptoast">다음 곡 · Les Champs-Élysées</div>
     </div>
   </div>
+
+  <!-- 콕 보내기 바 -->
+  <div class="sendbar" id="sendbar"><p class="cap" id="kwho">뉴욕의 깨어 있는 누군가에게 노래와 메시지가 전해져요</p><button class="btn tap" id="ksend">뉴욕으로 콕 보내기</button></div>
+  <div class="done-ov" id="done"><div class="pokee">콕!</div><h2 class="t2" style="margin-top:18px" id="donet">뉴욕에 콕을 보냈어요</h2><p class="cap" id="dones">점심 먹고 졸릴 시간, Englishman In New York이 도착했어요.</p><button class="btn tap" id="doneok" style="margin-top:18px;max-width:280px">확인</button><button class="more tap" data-go="inbox" id="doneinbox" style="height:40px">받은 콕 보기</button></div>
 
   <!-- Dock -->
   <div class="dock hide" id="dock">
     <div class="mini tap" id="mini">
-      <div class="art coral" id="miniart"></div>
-      <div class="txt"><span class="callout" id="mtitle">Morning Platform</span><span class="lab muted" id="msub">런던 · 07:12 · Hale Avenue</span></div>
+      <div class="art" id="miniart" data-art="0"></div>
+      <div class="txt"><span class="callout" id="mtitle">Here Comes the Sun</span><span class="lab muted" id="msub">런던 · 07:12 · The Beatles</span></div>
       <button class="play playing js-play" style="width:36px;height:36px" aria-label="재생"></button>
       <button class="next tap" data-next aria-label="다음 곡" data-ic="next" data-sz="20"></button>
       <div class="prog"><i id="mprog"></i></div>
@@ -561,6 +666,10 @@ const IC = {
   close: L('M6 6l12 12M18 6 6 18'), more: F('M6 13.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z'),
   repeat: L('M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4'),
   shuffle: L('M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5'),
+  sun: L('M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'),
+  moon: L('M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'),
+  eye: L('M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'),
+  check: L('M5 12.5l4.5 4.5L19 7.5'),
   watch: L('M8 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM9 6l.5-3h5l.5 3M9 18l.5 3h5l.5-3')
 };
 const svg = (n, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
@@ -568,19 +677,94 @@ $$('[data-ic]').forEach(el => el.insertAdjacentHTML('afterbegin', svg(el.dataset
 $$('.play').forEach(b => { const s = Math.round(b.offsetWidth * .45) || 18; b.innerHTML = svg('play', s).replace('<svg', '<svg class="i-play"') + svg('pause', s).replace('<svg', '<svg class="i-pause"'); });
 
 /* ---------- Data ---------- */
+/* 노래 — 도시와 시간에 어울리게 고른 실제 곡. 소리는 Apple(iTunes) 30초 미리듣기 */
 const SONGS = [
-  { t: 'Morning Platform', a: 'Hale Avenue', c: '런던', tone: 'coral', bpm: 78, pa: '#ffc3c0' },
-  { t: 'Half Past Seven', a: 'Mira Lune', c: '파리', tone: 'lilac', bpm: 84, pa: '#e3d3fb' },
-  { t: 'Northbound', a: 'Kite Arcade', c: '뉴욕', tone: 'amber', bpm: 92, pa: '#fbe3a8' },
-  { t: 'Harbor Lamps', a: 'Seoline', c: '부산', tone: 'amber', bpm: 70, pa: '#fbe3a8' },
-  { t: 'Quiet Engine', a: 'Northbound', c: '서울', tone: 'sage', bpm: 66, pa: '#d6ecc8' },
-  { t: 'Night Shift Radio', a: 'Port Lights', c: '인천', tone: 'night', bpm: 72, pa: '#d8d0f0' }
+  { t: 'Here Comes the Sun', a: 'The Beatles', c: '런던', tone: 'coral', tempo: '보통', beat: .78, pa: '#ffd6b8', scene: 'london', time: 'morning' },
+  { t: 'Les Champs-Élysées', a: 'Joe Dassin', c: '파리', tone: 'lilac', tempo: '보통', beat: .72, pa: '#ffe0d0', scene: 'paris', time: 'day' },
+  { t: 'Englishman In New York', a: 'Sting', c: '뉴욕', tone: 'amber', tempo: '보통', beat: .6, pa: '#cfe4ff', scene: 'nyc', time: 'day' },
+  { t: '부산에 가면', a: '최백호', c: '부산', tone: 'amber', tempo: '느림', beat: .95, pa: '#d9d0f0', scene: 'busan', time: 'dusk' },
+  { t: '밤편지', a: '아이유', c: '서울', tone: 'night', tempo: '느림', beat: .95, pa: '#d8d0f0', scene: 'seoul', time: 'night' },
+  { t: 'Midnight City', a: 'M83', c: '인천', tone: 'night', tempo: '빠름', beat: .57, pa: '#e0c8f5', scene: 'incheon', time: 'night' },
+  { t: 'Plastic Love', a: 'Mariya Takeuchi', c: '도쿄', tone: 'coral', tempo: '보통', beat: .6, pa: '#ffd0e0', scene: 'tokyo', time: 'night' },
+  { t: 'Fly Me to the Moon', a: 'Frank Sinatra', c: '부산', tone: 'night', tempo: '보통', beat: .5, pa: '#d6d8f5', scene: 'moon', time: 'night' },
+  { t: 'The Girl from Ipanema', a: 'Stan Getz & João Gilberto', c: '상파울루', tone: 'sage', tempo: '느림', beat: .8, pa: '#cdeedd', scene: 'sea', time: 'day' }
 ];
-let cur = 0, playing = true, pos = 72, dur = 196;
+
+/* Original illustrated artwork per song: the song's city at its hour */
+const SKY = { morning: ['#ffb38a', '#ffe3c2', '#ffd1b0'], day: ['#5aa9f2', '#bfe1ff', '#e8f4ff'], dusk: ['#5d4a9c', '#f08aa0', '#ffc49a'], night: ['#141838', '#2d2a66', '#5b3f86'] };
+function rnd(seed) { let x = seed * 9301 + 49297; return () => ((x = (x * 9301 + 49297) % 233280) / 233280); }
+function artSVG(i) {
+  const s = SONGS[i], k = SKY[s.time], night = s.time === 'night', r = rnd(i + 3), id = 'g' + i + Math.floor(Math.random() * 1e6);
+  const ink = night ? '#0c0e22' : s.time === 'dusk' ? '#3a2a5e' : s.time === 'morning' ? '#7a4f5a' : '#2f4a6b';
+  const ink2 = night ? '#22234a' : s.time === 'dusk' ? '#6a4a7e' : s.time === 'morning' ? '#c98a86' : '#7aa2c8';
+  let g = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${k[0]}"/><stop offset=".6" stop-color="${k[1]}"/><stop offset="1" stop-color="${k[2]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${id})"/>`;
+  if (night) for (let j = 0; j < 14; j++) g += `<circle cx="${(r() * 100).toFixed(1)}" cy="${(r() * 50).toFixed(1)}" r="${(r() * .7 + .3).toFixed(2)}" fill="#fff" opacity="${(r() * .6 + .3).toFixed(2)}"/>`;
+  const bx = 30 + r() * 45, by = night ? 22 : s.time === 'morning' ? 52 : s.time === 'dusk' ? 50 : 24;
+  g += night ? `<circle cx="${bx}" cy="${by}" r="${s.scene === 'moon' ? 18 : 8}" fill="#fff4d6"/><circle cx="${bx + (s.scene === 'moon' ? 7 : 3)}" cy="${by - 3}" r="${s.scene === 'moon' ? 16 : 7}" fill="${k[0]}" opacity="${s.scene === 'moon' ? 0 : .95}"/>`
+    : `<circle cx="${bx}" cy="${by}" r="13" fill="${s.time === 'day' ? '#fff8d8' : '#fff2c4'}" opacity=".95"/>`;
+  const sea = ['busan', 'sea', 'moon'].includes(s.scene);
+  // far layer
+  let far = '', x = 0; while (x < 100) { const w = 5 + r() * 9, h = 18 + r() * 22; far += `<rect x="${x.toFixed(1)}" y="${(sea ? 66 : 74) - h}" width="${w.toFixed(1)}" height="${h + 40}" fill="${ink2}"/>`; x += w + .6; }
+  if (s.scene === 'sea' || s.scene === 'moon') far = `<path d="M0 62 Q20 44 38 58 T72 52 T100 60 V100 H0Z" fill="${ink2}"/>`;
+  if (s.scene === 'busan') far += `<path d="M0 58 Q25 38 50 56 T100 50 V70 H0Z" fill="${ink2}"/>`;
+  g += far;
+  // landmark + near layer
+  const L = { london: `<rect x="66" y="30" width="7" height="50" fill="${ink}"/><path d="M66 30 L69.5 20 L73 30Z" fill="${ink}"/><circle cx="69.5" cy="38" r="2.2" fill="${k[2]}"/>`,
+    paris: `<path d="M62 82 L69 22 L76 82 Z M65 62 H73" fill="${ink}" stroke="${ink}" stroke-width="1"/><path d="M66.5 82 Q69 68 71.5 82" fill="${k[2]}"/>`,
+    nyc: `<rect x="60" y="34" width="12" height="50" fill="${ink}"/><rect x="63" y="26" width="6" height="10" fill="${ink}"/><rect x="65.5" y="14" width="1" height="13" fill="${ink}"/>`,
+    seoul: `<path d="M50 70 Q58 40 66 70Z" fill="${ink}"/><rect x="57.4" y="26" width="1.6" height="30" fill="${ink}"/><rect x="55.5" y="30" width="5.4" height="4" rx="1" fill="${ink}"/><circle cx="58.2" cy="32" r=".8" fill="#ffb27a"/>`,
+    tokyo: `<path d="M64 82 L69 24 L74 82Z" fill="#e2445c"/><path d="M65.5 52 H72.5 M66.5 40 H71.5" stroke="#fff" stroke-width="1.2"/>`,
+    incheon: `<path d="M0 72 Q50 52 100 72" fill="none" stroke="${ink}" stroke-width="1.4"/><rect x="30" y="50" width="2" height="24" fill="${ink}"/><rect x="68" y="50" width="2" height="24" fill="${ink}"/><path d="M31 51 L10 70 M31 51 L52 70 M69 51 L48 70 M69 51 L90 70" stroke="${ink}" stroke-width=".6"/>`,
+    busan: `<path d="M20 70 L22 50 L24 70Z" fill="${ink}"/><rect x="21.3" y="44" width="1.4" height="8" fill="${ink}"/>`, sea: '', moon: '' }[s.scene];
+  g += L || '';
+  if (sea) {
+    g += `<rect x="0" y="70" width="100" height="30" fill="${night ? '#1a2350' : s.time === 'dusk' ? '#7a5a9e' : '#3d8fd8'}"/>`;
+    for (let j = 0; j < 5; j++) g += `<rect x="${(r() * 70 + 10).toFixed(1)}" y="${(74 + j * 4).toFixed(1)}" width="${(r() * 16 + 6).toFixed(1)}" height=".8" rx=".4" fill="#fff" opacity="${night ? .5 : .6}"/>`;
+    g += `<rect x="${bx - 4}" y="72" width="8" height="1" fill="#fff4d6" opacity=".8"/>`;
+  } else {
+    let near = ''; x = -2; while (x < 100) { const w = 7 + r() * 11, h = 8 + r() * 14; near += `<rect x="${x.toFixed(1)}" y="${86 - h}" width="${w.toFixed(1)}" height="${h + 20}" fill="${ink}"/>`;
+      if (night || s.time === 'dusk') for (let j = 0; j < 3; j++) if (r() > .4) near += `<rect x="${(x + 1.5 + r() * (w - 4)).toFixed(1)}" y="${(88 - h + r() * h * .7).toFixed(1)}" width="1.4" height="1.4" fill="${s.scene === 'incheon' || s.scene === 'tokyo' ? (r() > .5 ? '#ff7ab6' : '#7ad8ff') : '#ffd98a'}"/>`;
+      x += w + 1; }
+    g += near;
+  }
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+const ART = {};
+function paintArt(root = document) { $$('[data-art]', root).forEach(el => { const i = +el.dataset.art; if (el.dataset.painted === String(i)) return; el.innerHTML = ART[i] || (ART[i] = artSVG(i)); el.dataset.painted = i; }); }
+
+/* Apple(iTunes) 30-second previews, looked up by JSONP */
+const audio = new Audio(); audio.preload = 'auto';
+function lookup(s) {
+  if (s.q) return s.q;
+  return s.q = new Promise(res => {
+    const cb = 'it' + Math.random().toString(36).slice(2), sc = document.createElement('script');
+    const done = v => { delete window[cb]; sc.remove(); res(v); };
+    const t = setTimeout(() => done(null), 7000);
+    window[cb] = d => { clearTimeout(t); const norm = x => (x || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+      const want = norm(s.t), list = (d && d.results) || [];
+      const hit = list.find(x => x.previewUrl && norm(x.trackName).includes(want.slice(0, 8))) || list.find(x => x.previewUrl);
+      if (hit) { s.preview = hit.previewUrl; s.url = hit.trackViewUrl; }
+      done(hit || null); };
+    sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent(s.a + ' ' + s.t)}&entity=song&limit=8&country=KR&callback=${cb}`;
+    sc.onerror = () => { clearTimeout(t); done(null); };
+    document.head.appendChild(sc);
+  });
+}
+SONGS.forEach(lookup);
+function playAudio() {
+  const s = SONGS[cur];
+  if (!s.preview) { $('#pstate').textContent = '미리듣기 불러오는 중'; lookup(s).then(() => { if (SONGS[cur] === s && playing && s.preview) playAudio(); else if (!s.preview) $('#pstate').textContent = '미리듣기 없음'; }); return; }
+  if (audio.src !== s.preview) { audio.src = s.preview; }
+  $('#pstate').textContent = '미리듣기 30초';
+  audio.play().catch(() => { playing = false; syncPlay(); });
+}
+audio.addEventListener('ended', () => { setSong(cur + 1); playing = true; syncPlay(); });
+
+let cur = 0, playing = false, pos = 0, dur = 30;
 
 $('.js-songlist').innerHTML = SONGS.slice(0, 3).map((s, i) =>
-  `<div class="row tap" data-song="${i}"><div class="art ${s.tone}" style="width:48px;height:48px"></div><div class="txt"><span class="hl">${s.t}</span><span class="cap">${s.a} · ${s.c}</span></div><button class="play js-play" style="width:36px;height:36px" data-song="${i}" aria-label="재생">${svg('play', 16).replace('<svg', '<svg class="i-play"')}${svg('pause', 16).replace('<svg', '<svg class="i-pause"')}</button></div>`).join('');
-$('.js-albums').innerHTML = [0, 1, 3, 4, 5].map(i => { const s = SONGS[i]; return `<div class="album tap" data-song="${i}"><div class="art ${s.tone}"></div><span class="callout">${s.t}</span><span class="lab muted">${s.a}</span></div>`; }).join('');
+  `<div class="row tap" data-song="${i}"><div class="art" data-art="${i}" style="width:48px;height:48px"></div><div class="txt"><span class="hl">${s.t}</span><span class="cap">${s.a} · ${s.c}</span></div><button class="play js-play" style="width:36px;height:36px" data-song="${i}" aria-label="재생">${svg('play', 16).replace('<svg', '<svg class="i-play"')}${svg('pause', 16).replace('<svg', '<svg class="i-pause"')}</button></div>`).join('');
+$('.js-albums').innerHTML = [4, 3, 6, 5, 7, 8].map(i => { const s = SONGS[i]; return `<div class="album tap" data-song="${i}"><div class="art" data-art="${i}"></div><span class="callout">${s.t}</span><span class="lab muted">${s.a}</span></div>`; }).join('');
 
 /* ---------- Player state ---------- */
 const player = $('#player'), mini = $('#mini');
@@ -592,21 +776,24 @@ function syncPlay() {
   });
   $$('.js-songlist .row').forEach(r => r.classList.toggle('sel', +r.dataset.song === cur));
   player.classList.toggle('playing', playing);
+  if (playing) playAudio(); else audio.pause();
 }
-function setSong(i, dir = 1) {
+function setSong(i) {
   cur = (i + SONGS.length) % SONGS.length; const s = SONGS[cur];
   mini.classList.remove('skip'); void mini.offsetWidth; mini.classList.add('skip');
   setTimeout(() => {
     $('#mtitle').textContent = s.t; $('#msub').textContent = `${s.c} · 07:12 · ${s.a}`;
-    $('#miniart').className = 'art ' + s.tone;
+    $('#miniart').dataset.art = cur; paintArt(mini);
   }, 220);
   $('#ptitle').textContent = s.t; $('#partist').textContent = s.a;
-  $('#bigart').className = 'bigart art ' + s.tone;
-  $('#tempo').textContent = s.bpm;
+  $('#bigart').dataset.art = cur; paintArt(player);
+  $('#tempo').textContent = s.tempo; $('#pcity').textContent = s.c + ' 추천곡';
+  $('#amlink').href = s.url || ('https://music.apple.com/kr/search?term=' + encodeURIComponent(s.a + ' ' + s.t));
+  const nx = SONGS[(cur + 1) % SONGS.length]; $('#ptoast').textContent = `다음 곡 · ${nx.t} · ${nx.c}`;
   player.style.setProperty('--pa', s.pa);
-  player.style.setProperty('--beat', (60 / s.bpm).toFixed(3) + 's');
+  player.style.setProperty('--beat', s.beat + 's');
   $('#phone').dataset.art = s.tone;
-  pos = 0; syncPlay();
+  audio.pause(); audio.removeAttribute('src'); pos = 0;
 }
 document.addEventListener('click', e => {
   const pb = e.target.closest('.js-play');
@@ -623,18 +810,19 @@ document.addEventListener('click', e => {
   if (e.target.closest('#mini')) { openPlayer(); return; }
   if (e.target.closest('[data-close]')) { closePlayer(); return; }
   const go = e.target.closest('[data-go]'); if (go) { show(go.dataset.go, true); return; }
-  if (e.target.closest('[data-back]')) { show('home'); return; }
+  const bk = e.target.closest('button[data-back]'); if (bk) { const sc = bk.closest('.screen'); show(sc.dataset.parent || 'home'); return; }
   const tb = e.target.closest('[data-tab]'); if (tb) { selectTab(tb.dataset.tab); return; }
 });
 function openPlayer() { player.classList.add('open'); $('#dock').classList.add('hide'); }
-function closePlayer() { player.classList.remove('open'); $('#dock').classList.remove('hide'); if (activeTab === 'play') selectTab(lastTab); }
+function closePlayer() { player.classList.remove('open'); const on = $('.screen.on'); $('#dock').classList.toggle('hide', !!(on && on.hasAttribute('data-nodock'))); }
 
 /* Tempo bars + scrubber */
 $('#bars').innerHTML = Array.from({ length: 22 }, (_, k) => `<i style="--k:${k}"></i>`).join('');
 let last = performance.now();
 function tick(now) {
   const dt = (now - last) / 1000; last = now;
-  if (playing) { pos += dt; if (pos >= dur) { setSong(cur + 1); } }
+  if (audio.src && !isNaN(audio.duration)) { pos = audio.currentTime; dur = audio.duration || 30; }
+  else if (playing && !SONGS[cur].preview) { pos = Math.min(dur, pos + dt); }
   const p = pos / dur;
   $('#mprog').style.width = (p * 100) + '%';
   $('#scrub i').style.width = (p * 100) + '%'; $('#scrub b').style.left = (p * 100) + '%';
@@ -643,40 +831,41 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-$('#scrub').addEventListener('pointerdown', e => { const r = e.currentTarget.getBoundingClientRect(); pos = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * dur; });
+$('#scrub').addEventListener('pointerdown', e => { const r = e.currentTarget.getBoundingClientRect(); pos = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * dur; if (audio.src && !isNaN(audio.duration)) audio.currentTime = pos; });
 setInterval(() => { const hr = $('.js-hr'); hr.textContent = 62 + Math.round(Math.random() * 4); }, 2600);
 
 /* ---------- Tabs with springy bump ---------- */
-const TABS = [['home', '홈', 'home'], ['play', '플레이', 'music'], ['time', '타임 플레이', 'timer'], ['comm', '커뮤니티', 'users'], ['my', '마이', 'user']];
+const TABS = [['home', '홈', 'home'], ['time', '타임 플레이', 'timer'], ['comm', '커뮤니티', 'users'], ['my', '마이', 'user']];
 $('#tabs').innerHTML = TABS.map(([id, lab, ic]) => `<button class="tab" data-t="${id}"><span class="ic">${svg(ic)}</span><span>${lab}</span></button>`).join('');
 $('#puck').innerHTML = TABS.map(([id, , ic]) => `<span class="pi" data-p="${id}">${svg(ic)}</span>`).join('');
 $$('.tab').forEach(t => t.addEventListener('click', () => selectTab(t.dataset.t)));
-let bumpX = 39, bumpTarget = 39, activeTab = 'home', lastTab = 'home';
+let bumpX = 48.75, bumpTarget = 48.75, activeTab = 'home', lastTab = 'home';
 function bumpPath(cx) {
   const w = 390, r = 36, top = 6;
   return `M0 ${top + 18}Q0 ${top} 18 ${top}H${cx - r - 18}C${cx - r + 2} ${top} ${cx - r + 4} ${top - 22} ${cx} ${top - 22}C${cx + r - 4} ${top - 22} ${cx + r - 2} ${top} ${cx + r + 18} ${top}H${w - 18}Q${w} ${top} ${w} ${top + 18}V96H0Z`;
 }
 (function anim() { bumpX += (bumpTarget - bumpX) * (reduce ? 1 : .16); $('#bump').setAttribute('d', bumpPath(bumpX)); requestAnimationFrame(anim); })();
 function selectTab(id) {
-  const idx = TABS.findIndex(t => t[0] === id); const w = $('#tabs').offsetWidth / 5;
+  const idx = TABS.findIndex(t => t[0] === id); const w = $('#tabs').offsetWidth / 4;
   $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === id));
   $$('.pi').forEach(p => p.classList.toggle('on', p.dataset.p === id));
   $('#puck').style.left = (w * idx + w / 2) + 'px';
-  bumpTarget = (390 / 5) * idx + 39;
-  if (id !== 'play') lastTab = id;
-  activeTab = id;
-  if (id === 'play') { openPlayer(); return; }
+  bumpTarget = (390 / 4) * idx + 390 / 8;
+  lastTab = activeTab = id;
   show(id);
 }
 
 /* ---------- Screens ---------- */
-function show(id, push) {
+function show(id) {
+  let target;
   $$('.screen').forEach(s => {
-    const on = s.dataset.s === id;
+    const on = s.dataset.s === id; if (on) target = s;
     if (on && !s.classList.contains('on')) { s.scrollTop = 0; $$('[data-r]', s).forEach(r => { r.style.animation = 'none'; void r.offsetWidth; r.style.animation = ''; }); }
     s.classList.toggle('on', on);
   });
-  $('#status').classList.toggle('light', false);
+  const nodock = target && target.hasAttribute('data-nodock');
+  $('#dock').classList.toggle('hide', !!nodock || player.classList.contains('open'));
+  $('#sendbar').classList.toggle('on', id === 'kok');
   onEnter[id] && onEnter[id]();
 }
 const onEnter = {
@@ -744,8 +933,9 @@ $('.js-tplay').classList.add('playing');
 $('.js-tplay').addEventListener('click', e => { e.stopPropagation(); trun = !trun; e.currentTarget.classList.toggle('playing', trun); });
 setInterval(() => { if (trun && left > 0) { left--; drawRing(); } }, 1000);
 function buildQueue() {
-  const q = [[4, '하이라이트 0:48', 'cur'], [1, '하이라이트 1:05', ''], [2, '하이라이트 0:52', ''], [5, '마지막 곡 · 1:10', 'ret']];
-  $('#queue').innerHTML = q.map(([i, sub, k], n) => { const s = SONGS[i]; return `<div class="qrow ${k}" style="animation:rise .6s var(--ease) ${n * 70}ms both"><div class="art ${s.tone}" style="width:44px;height:44px"></div><div style="flex:1;min-width:0"><div class="hl">${s.t}</div><div class="cap">${sub}</div></div>${k === 'cur' ? '<span class="lab accent">재생 중</span>' : k === 'ret' ? '<span class="pillbtn" style="display:grid;place-items:center">복귀 준비 ↑</span>' : ''}</div>`; }).join('');
+  const q = [[6, '하이라이트 0:30', 'cur'], [1, '하이라이트 0:30', ''], [2, '하이라이트 0:30', ''], [5, '마지막 곡 · 복귀 전', 'ret']];
+  $('#queue').innerHTML = q.map(([i, sub, k], n) => { const s = SONGS[i]; return `<div class="qrow ${k} tap" data-song="${i}" style="animation:rise .6s var(--ease) ${n * 70}ms both"><div class="art" data-art="${i}" style="width:44px;height:44px"></div><div style="flex:1;min-width:0"><div class="hl">${s.t}</div><div class="cap">${sub}</div></div>${k === 'cur' ? '<span class="lab accent">재생 중</span>' : k === 'ret' ? '<span class="pillbtn" style="display:grid;place-items:center">복귀 준비 ↑</span>' : ''}</div>`; }).join('');
+  paintArt($('#queue'));
 }
 buildQueue(); drawRing();
 
@@ -761,11 +951,68 @@ setInterval(() => {
 /* Ripple on primary buttons */
 $$('.btn').forEach(b => b.addEventListener('pointerdown', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px'); b.classList.add('ripple'); setTimeout(() => b.classList.remove('ripple'), 30); }));
 
+/* ---------- 콕 찌르기 ---------- */
+const KCITY = [
+  { c: '뉴욕', tm: '13:10', lab: '오후 1:10', mood: '낮 · 점심 먹고 졸릴 때', songs: [2, 1, 0], sky: ['#58a6ff', '#9fd0ff'] },
+  { c: '상파울루', tm: '15:10', lab: '오후 3:10', mood: '낮 · 오후 햇살', songs: [8, 1, 0], sky: ['#3fb6d9', '#a6e7f0'] },
+  { c: '런던', tm: '18:10', lab: '오후 6:10', mood: '저녁 · 퇴근길', songs: [0, 3, 6], sky: ['#ff9a7a', '#ffc9a0'] }
+];
+let kc = 0, ks = 0;
+$('#cities').innerHTML = KCITY.map((k, i) => `<button class="city tap${i ? '' : ' on'}" data-k="${i}"><span class="ck">${svg('check', 14)}</span><div class="sc" style="background:linear-gradient(160deg,${k.sky[0]},${k.sky[1]})"></div><div class="nm">${k.c}</div><div class="tm">${k.lab}</div></button>`).join('');
+function kokSong() {
+  const k = KCITY[kc], i = k.songs[ks % k.songs.length], s = SONGS[i];
+  $('#kart').dataset.art = i; $('#pvart').dataset.art = i; paintArt($('[data-s=kok]'));
+  $('#ktitle').textContent = s.t; $('#kartist').textContent = s.a + ' · ' + s.c;
+  $('#kplay').dataset.song = i; syncPlay();
+  $('#kfit span:last-child').textContent = `${k.c} ${k.lab}에 어울리는 곡`;
+  $('#pvsong').textContent = `♪ ${s.t} · ${s.a}`;
+}
+function kokCity(i) {
+  kc = i; ks = 0; const k = KCITY[i];
+  $$('#cities .city').forEach(b => b.classList.toggle('on', +b.dataset.k === i));
+  $('#tzc').textContent = '상대 · ' + k.c; $('#tzt').textContent = k.tm; $('#tzs').textContent = k.mood;
+  $('#tzday').style.background = `linear-gradient(160deg,${k.sky[0]},${k.sky[1]})`;
+  $('#ksend').textContent = `${k.c}으로 콕 보내기`.replace('런던으로', '런던으로').replace('상파울루으로', '상파울루로').replace('뉴욕으로', '뉴욕으로');
+  $('#kwho').textContent = `${k.c}의 깨어 있는 누군가에게 노래와 메시지가 전해져요`;
+  kokSong();
+}
+$('#cities').addEventListener('click', e => { const b = e.target.closest('.city'); if (b) kokCity(+b.dataset.k); });
+$('#kother').addEventListener('click', () => { ks++; kokSong(); const a = $('#kart'); a.animate([{ transform: 'rotate(-6deg) scale(.9)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
+const kmsg = $('#kmsg');
+function kokMsg() { $('#kcnt').textContent = `${kmsg.value.length}/40`; $('#pvsay').textContent = kmsg.value.trim() ? `“${kmsg.value.trim()}”` : '(노래만 보내요)'; }
+kmsg.addEventListener('input', kokMsg);
+$('#ksugg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; kmsg.value = b.textContent; kokMsg(); });
+$('#ksend').addEventListener('click', () => {
+  const k = KCITY[kc], s = SONGS[k.songs[ks % k.songs.length]];
+  $('#donet').textContent = `${k.c}에 콕을 보냈어요`;
+  $('#dones').textContent = `${k.lab}, ${k.c}의 누군가에게 「${s.t}」가 도착했어요.`;
+  INBOX.unshift({ c: k.c, when: '방금 보냄', say: kmsg.value.trim() || '노래만 보내요', song: k.songs[ks % k.songs.length], sent: true });
+  $('#done').classList.add('on');
+});
+$('#doneok').addEventListener('click', () => { $('#done').classList.remove('on'); show('comm'); });
+$('#doneinbox').addEventListener('click', () => $('#done').classList.remove('on'));
+
+/* 받은 콕 */
+const INBOX = [
+  { c: '뉴욕', when: '오후 2:04에 보냄', say: '점심 먹고 졸릴 때 들어요. 힘내요!', song: 2, isNew: true },
+  { c: '런던', when: '오후 7:30에 보냄', say: '퇴근길에 생각나서 보내요', song: 0 },
+  { c: '상파울루', when: '오후 4:12에 보냄', say: '여긴 해가 좋아요 ☀️', song: 8 }
+];
+function renderInbox() {
+  $('#inbox').innerHTML = INBOX.map((m, n) => { const s = SONGS[m.song]; return `<div class="glass card" style="animation:rise .6s var(--ease) ${n * 80 + 150}ms both">
+    <div class="who"><span class="badge s" style="${m.isNew || m.sent ? '' : 'background:var(--fill);color:var(--ink-2)'}">${svg('globe', 18)}</span><div><div class="hl">${m.sent ? '내가 ' + m.c + '에' : m.c}</div><div class="cap">${m.when}</div></div>${m.isNew ? '<span class="newb">NEW</span>' : m.sent ? '<span class="newb" style="background:#2fbf71">보냄</span>' : ''}</div>
+    <p class="say">${m.say.replace(/[<>&]/g, '')}</p>
+    <div class="row tap" data-song="${m.song}" style="padding:0"><div class="art" data-art="${m.song}" style="width:56px;height:56px;border-radius:12px"></div><div class="txt"><span class="hl">${s.t}</span><span class="cap">${s.a}</span></div><button class="play js-play" data-song="${m.song}" style="width:44px;height:44px">${svg('play', 20).replace('<svg', '<svg class="i-play"')}${svg('pause', 20).replace('<svg', '<svg class="i-pause"')}</button></div></div>`; }).join('');
+  paintArt($('#inbox')); syncPlay();
+}
+onEnter.inbox = renderInbox;
+onEnter.kok = () => kokCity(kc);
+
 /* ---------- Splash → home ---------- */
-function enter() { $('#splash').classList.add('out'); $('#dock').classList.remove('hide'); selectTab('home'); setTimeout(() => $('#splash').remove(), 800); }
+function enter() { audio.play().catch(() => {}); audio.pause(); $('#splash').classList.add('out'); $('#dock').classList.remove('hide'); selectTab('home'); setTimeout(() => $('#splash').remove(), 800); }
 $('#start').addEventListener('click', enter);
 if (location.hash === '#home') enter();
-setSong(0); syncPlay();
+paintArt(); setSong(0); syncPlay();
 })();
 </script>
 </body>
