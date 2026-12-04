@@ -837,6 +837,59 @@ button,input,textarea{font-family:inherit}
 .lock .notif{color:#000}
 .lock .btn{background:var(--coral);color:#fff}
 
+/* ===== v6 · lock screen + dynamic island ===== */
+.ls{background:#000;padding:0!important;overflow:hidden;color:#fff}
+.lswall{position:absolute;inset:0;width:100%;height:100%}
+.appic{width:40px;height:40px;border-radius:12px;background:var(--accent);flex:none;position:relative;display:grid;place-items:center}
+.appic::before{content:"";width:46%;height:46%;border-radius:50%;background:#0b0b0c}
+.appic::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:7px solid var(--accent);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;transform:translate(-35%,-50%)}
+.appic.sm{width:22px;height:22px;border-radius:50%}.appic.sm::before{width:60%;height:60%}.appic.sm::after{border-left-width:4px;border-top-width:2.6px;border-bottom-width:2.6px}
+.appic.xl{width:62px;height:62px;border-radius:16px}.appic.xl::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}
+.phone:has(.island.open) .status{opacity:0}
+.status{transition:opacity .3s}
+.island{position:absolute;left:50%;top:11px;z-index:45;width:168px;height:37px;margin-left:-84px;border-radius:19px;background:#000;overflow:hidden;cursor:pointer;transition:width .55s var(--spring),height .55s var(--spring),margin-left .55s var(--spring),border-radius .55s var(--spring),top .55s var(--spring);box-shadow:0 0 0 1px rgba(255,255,255,.04)}
+.isl-c{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 14px 0 8px;font-size:13px;transition:opacity .25s}
+.isl-c b{margin-left:auto;font-weight:600}
+.isl-wave{display:flex;gap:2px;align-items:center;height:14px}
+.isl-wave i{width:2.5px;height:6px;border-radius:2px;background:var(--accent);animation:eq2 .9s ease-in-out infinite}
+.isl-wave i:nth-child(2){animation-delay:-.3s}.isl-wave i:nth-child(3){animation-delay:-.6s}
+.isl-x{position:absolute;left:0;right:0;top:0;padding:18px 18px 18px;opacity:0;transition:opacity .25s;pointer-events:none}
+.island.open{width:358px;height:184px;margin-left:-179px;border-radius:44px;top:8px;cursor:default}
+.island.open .isl-c{opacity:0;pointer-events:none}
+.island.open .isl-x{opacity:1;pointer-events:auto;transition-delay:.15s}
+.isl-row{display:flex;align-items:center;gap:12px}
+.isl-row .appic{width:48px;height:48px;border-radius:50%}
+.isl-t{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.isl-s{display:block;font-size:12px;color:rgba(255,255,255,.6)}
+.isl-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:16px 4px 14px;overflow:hidden}
+.isl-bar i{display:block;height:100%;border-radius:3px;background:#fff;transition:width 1s linear}
+.isl-btns{display:flex;gap:10px;align-items:center}
+.isl-ic{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;flex:none}
+.isl-go{flex:1;height:48px;border-radius:24px;background:#fff;color:#000;font-size:15px;font-weight:600}
+.ls-mode{position:absolute;inset:0;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.ls-mode.off{opacity:0;pointer-events:none;transform:scale(1.04)}
+#lsLock.off{transform:translateY(-40px)}
+.ls-clock{position:absolute;left:0;right:0;top:110px;text-align:center}
+.ls-clock b{display:block;font-family:"Space Grotesk",var(--font);font-size:96px;font-weight:300;letter-spacing:-.04em;line-height:1}
+.ls-clock span{display:block;font-size:20px;font-weight:500;margin-top:10px}
+.ls-notifs{position:absolute;left:12px;right:12px;bottom:118px;display:flex;flex-direction:column;gap:8px}
+.lsn{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;background:rgba(245,245,245,.72);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);color:#000;text-align:left;width:100%;animation:notifIn .7s var(--spring) both}
+.lsn .appic{width:38px;height:38px;border-radius:10px}
+.lsn b{font-size:15px;font-weight:600}
+.lsn p{font-size:14px;line-height:1.3;color:rgba(0,0,0,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsn small{font-size:12px;color:rgba(0,0,0,.45);white-space:nowrap}
+.lsn .art{width:38px;height:38px;border-radius:8px;flex:none}
+@keyframes notifIn{from{opacity:0;transform:translateY(40px) scale(.94)}}
+.lsn.gone{animation:notifOut .4s var(--ease) forwards}
+@keyframes notifOut{to{opacity:0;transform:translateX(-110%)}}
+.ls-round{position:absolute;bottom:44px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;display:grid;place-items:center}
+.ls-unlock{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.75);height:36px;padding:0 14px;animation:float2 2.2s ease-in-out infinite}
+.ls-dock{position:absolute;left:14px;right:14px;bottom:30px;height:96px;border-radius:34px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);display:flex;justify-content:space-around;align-items:center;padding:0 10px}
+.hic{width:62px;height:62px;border-radius:16px;background:linear-gradient(160deg,var(--a),var(--b));color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.hic.app{background:none;box-shadow:none}
+.hic.app .appic{box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.ls .status{color:#fff}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -937,7 +990,7 @@ button,input,textarea{font-family:inherit}
     <!-- C3s 휴게 시작 전 · 휴게 시간 설정 -->
     <section class="screen" data-s="timeset">
       <div class="pad stack">
-        <div class="bigt" data-r><h1>Break</h1><button class="ib2 tap" data-tab="my" aria-label="근무 패턴" data-ic="sliders"></button></div>
+        <div class="bigt" data-r><h1>Break</h1><button class="ib2 tap" data-go="lock" aria-label="잠금화면 알림 미리보기" data-ic="bell"></button></div>
         <div data-r style="margin-top:8px"><span class="chip"><i class="dot live"></i>야간 근무 중 · 22:00–07:00</span>
           <h1 class="t-large" style="margin-top:14px">휴게 시간을<br>먼저 정해 둘까요?</h1>
           <p class="cap" style="margin-top:6px">휴게가 시작되면 워치가 손목을 톡 두드리고, 하이라이트가 바로 재생돼요.</p></div>
@@ -1150,17 +1203,33 @@ button,input,textarea{font-family:inherit}
       </div>
     </section>
 
-    <!-- E1 잠금화면 -->
-    <section class="screen full lock" data-s="lock" data-nodock data-parent="home">
-      <div class="lbg" id="lockbg"></div>
-      <div class="ltime"><span class="callout">11월 27일 목요일</span><b>16:02</b></div>
-      <div style="position:relative;margin-top:40px">
-        <div class="notif" data-r style="--i:1"><div class="app"><span class="mark" data-ic="play" data-sz="12"></span>오프비트<span class="lab muted" style="margin-left:auto">지금</span></div>
-          <div style="display:flex;gap:12px;margin-top:10px"><div style="flex:1"><div class="hl" style="font-weight:700">당신의 몸은 지금 아침 7시</div><div class="cap" style="margin-top:2px">런던도 아침 7시예요.<br>출근길 노래로 깨어나요.</div></div><div class="art" data-art="0" style="width:56px;height:56px;border-radius:12px"></div></div>
-          <button class="btn tap" style="margin-top:12px;height:48px" id="lockPlay">런던의 아침 듣기</button></div>
-        <div class="notif" data-r style="--i:2;display:flex;align-items:center;gap:10px;padding:12px 14px"><span class="badge s" style="background:var(--accent);color:var(--on-accent)" data-ic="watch" data-sz="16"></span><span class="callout">워치가 오후 4:00 기상을 감지했어요</span></div>
+    <!-- E1 잠금화면 · 다이내믹 아일랜드 · 라이브 액티비티 -->
+    <section class="screen full ls" data-s="lock" data-nodock data-parent="home">
+      <canvas class="lswall" id="lswall" width="780" height="1688"></canvas>
+      <div class="island" id="island" role="button" aria-label="오프비트 라이브 액티비티">
+        <div class="isl-c"><span class="appic sm"></span><span class="isl-wave"><i></i><i></i><i></i></span><b id="islMin">42분</b></div>
+        <div class="isl-x">
+          <div class="isl-row"><span class="appic"></span><div style="flex:1;min-width:0"><b class="isl-t" id="laTitle">휴게 시간</b><span class="isl-s" id="laSub">곧 시작되는 휴게</span></div><div style="text-align:right"><b class="isl-t" id="laMin">42분</b><span class="isl-s">휴게까지</span></div></div>
+          <div class="isl-bar"><i id="laBar"></i></div>
+          <div class="isl-btns"><button class="isl-ic tap" id="laWatch" aria-label="워치로 보내기" data-ic="watch" data-sz="20"></button><button class="isl-go tap" id="laGo">자세히 보기</button><button class="isl-ic tap" id="laClose" aria-label="닫기" data-ic="close" data-sz="20"></button></div>
+        </div>
       </div>
-      <button class="lockhint" data-back>위로 밀어서 열기 · 탭하면 앱으로</button>
+      <div class="ls-mode" id="lsLock">
+        <div class="ls-clock"><b id="lsTime">0:48</b><span id="lsDate">12월 5일 금요일</span></div>
+        <div class="ls-notifs" id="lsNotifs"></div>
+        <button class="ls-round tap" style="left:28px" aria-label="손전등" data-ic="bolt" data-sz="20"></button>
+        <button class="ls-round tap" style="right:28px" aria-label="카메라" data-ic="camera" data-sz="20"></button>
+        <button class="ls-unlock tap" id="lsUnlock">위로 밀어서 홈 화면 보기</button>
+      </div>
+      <div class="ls-mode off" id="lsHome">
+        <div class="ls-dock">
+          <button class="hic tap" style="--a:#5ee07a;--b:#2fbf55" aria-label="메시지" data-ic="comment" data-sz="30"></button>
+          <button class="hic tap" style="--a:#ff8a5c;--b:#ff5c8a" aria-label="음악" data-ic="music" data-sz="30"></button>
+          <button class="hic tap" style="--a:#6ab8ff;--b:#3a7bff" aria-label="날씨" data-ic="sun" data-sz="30"></button>
+          <button class="hic app tap" id="openApp" aria-label="offbeat 열기"><span class="appic xl"></span></button>
+        </div>
+        <button class="ls-unlock tap" id="lsLockBack" style="bottom:150px">잠금화면으로</button>
+      </div>
     </section>
 
     <!-- D5 지구본 -->
@@ -1631,7 +1700,7 @@ function show(id) {
   const nodock = target && target.hasAttribute('data-nodock');
   $('#dock').classList.toggle('hide', !!nodock || player.classList.contains('open'));
   $('#dock').classList.toggle('nomini', !!(target && target.hasAttribute('data-nomini')));
-  $('#status').classList.remove('light');
+  $('#status').classList.remove('light'); if (id !== 'lock' && typeof laTimer !== 'undefined') { clearInterval(laTimer); }
   if (id !== 'globe') cancelAnimationFrame(gRAF);
   const tabFor = { home: 'home', cities: 'home', search: 'home', daylog: 'home', time: 'time', timeset: 'time', ret: 'time', comm: 'comm', kok: 'kok', inbox: 'kok', globe: 'comm', feed: 'comm', my: 'my', rhythm: 'my', shift: 'my' }[id];
   if (tabFor) markTab(tabFor);
@@ -1896,9 +1965,42 @@ $('#dfilt').addEventListener('click', e => { const b = e.target.closest('button'
 renderDG('sit');
 
 /* ---------- Lock screen E1 ---------- */
-$('#lockbg').innerHTML = artSVG(0).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;opacity:.55"');
-$('#lockPlay').addEventListener('click', () => { setSong(0); playing = true; syncPlay(); setHome(rhythm ? 'wake' : HS); selectTab('home'); });
-onEnter.lock = () => $('#status').classList.add('light');
+/* wallpaper: stars over the curve of the earth */
+(function wall() { const c = $('#lswall'), x = c.getContext('2d'), W = 780, H = 1688;
+  x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 420; i++) { const y = Math.random() * H * .62, a = Math.random() * .8 * (1 - y / (H * .7)); x.fillStyle = `rgba(255,255,255,${a})`; x.fillRect(Math.random() * W, y, Math.random() < .1 ? 2.4 : 1.3, Math.random() < .1 ? 2.4 : 1.3); }
+  const hy = H * .6, R = W * 3.2, cx = W / 2, cy = hy + R;
+  const glow = x.createLinearGradient(0, hy - 260, 0, hy + 20); glow.addColorStop(0, 'rgba(10,40,90,0)'); glow.addColorStop(.7, 'rgba(30,110,220,.55)'); glow.addColorStop(1, 'rgba(160,210,255,.95)');
+  x.fillStyle = glow; x.fillRect(0, hy - 260, W, 280);
+  x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.clip();
+  const g = x.createLinearGradient(0, hy, 0, H); g.addColorStop(0, '#eef3f8'); g.addColorStop(.12, '#d9dde2'); g.addColorStop(.35, '#9a9aa3'); g.addColorStop(.7, '#7d6e6e'); g.addColorStop(1, '#5e5252');
+  x.fillStyle = g; x.fillRect(0, hy - 10, W, H);
+  for (let i = 0; i < 260; i++) { const yy = hy + Math.pow(Math.random(), 1.6) * (H - hy), sc = .25 + (yy - hy) / (H - hy) * 1.4, rw = (40 + Math.random() * 140) * sc, rh = rw * (.12 + Math.random() * .2);
+    x.fillStyle = Math.random() < .55 ? `rgba(255,255,255,${.25 + Math.random() * .35})` : `rgba(${60 + Math.random() * 40},${60 + Math.random() * 40},${80 + Math.random() * 40},${.25 + Math.random() * .3})`;
+    x.beginPath(); x.ellipse(Math.random() * W, yy, rw, rh, (Math.random() - .5) * .5, 0, 7); x.fill(); }
+  x.restore();
+  const haze = x.createLinearGradient(0, hy - 8, 0, hy + 90); haze.addColorStop(0, 'rgba(255,255,255,.9)'); haze.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = haze; x.fillRect(0, hy - 8, W, 100); })();
+const LSN = [
+  { k: 'body', art: 0, t: '당신의 몸은 지금 아침 7시', p: '런던도 아침 7시예요. 출근길 노래로 깨어나요.', when: '지금' },
+  { k: 'kok', art: 2, t: '뉴욕에서 콕이 도착했어요', p: '“점심 먹고 졸릴 때 들어요. 힘내요!” · Englishman In New York', when: '2분 전' },
+  { k: 'break', t: '곧 휴게 시간이에요', p: '01:30부터 30분 · 하이라이트 8곡이 준비됐어요', when: '19분 전' }];
+let laTimer = null, laLeft = 42 * 60, laTotal = 60 * 60;
+function renderLS() { const now = new Date(); $('#lsDate').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일`;
+  $('#lsNotifs').innerHTML = ''; LSN.forEach((n, i) => setTimeout(() => { if (!$('[data-s=lock]').classList.contains('on')) return;
+    $('#lsNotifs').insertAdjacentHTML('beforeend', `<button class="lsn tap" data-lsn="${n.k}">${n.art != null ? `<span class="art" data-art="${n.art}"></span>` : '<span class="appic"></span>'}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${n.t}</b><small>${n.when}</small></div><p>${n.p}</p></div></button>`); paintArt($('#lsNotifs')); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }, 700 + i * 1100)); }
+function laTick() { const m = Math.max(0, Math.ceil(laLeft / 60)); $('#islMin').textContent = m + '분'; $('#laMin').textContent = m + '분'; $('#lsTime').textContent = `0:${String(48 + Math.floor((42 * 60 - laLeft) / 60)).padStart(2, '0')}`;
+  $('#laBar').style.width = (100 - laLeft / laTotal * 100) + '%'; if (laLeft <= 0) { $('#laTitle').textContent = '휴게 시작!'; $('#laSub').textContent = '하이라이트가 재생돼요'; } }
+$('#island').addEventListener('click', e => { if (e.target.closest('button')) return; $('#island').classList.add('open'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (er) {} });
+$('#laClose').addEventListener('click', e => { e.stopPropagation(); $('#island').classList.remove('open'); });
+$('#laWatch').addEventListener('click', e => { e.stopPropagation(); snack('워치로 휴게 알림을 보냈어요'); });
+$('#laGo').addEventListener('click', e => { e.stopPropagation(); $('#island').classList.remove('open'); selectTab('time'); });
+$('#lsNotifs').addEventListener('click', e => { const b = e.target.closest('[data-lsn]'); if (!b) return; const k = b.dataset.lsn; b.classList.add('gone');
+  setTimeout(() => { if (k === 'body') { setSong(0); playing = true; syncPlay(); setHome('wake'); selectTab('home'); } else if (k === 'kok') { selectTab('kok'); setTimeout(() => show('inbox'), 50); } else selectTab('time'); }, 300); });
+$('#lsUnlock').addEventListener('click', () => { $('#lsLock').classList.add('off'); $('#lsHome').classList.remove('off'); setTimeout(() => $('#island').classList.add('open'), 500); });
+$('#lsLockBack').addEventListener('click', () => { $('#lsHome').classList.add('off'); $('#lsLock').classList.remove('off'); $('#island').classList.remove('open'); });
+$('#openApp').addEventListener('click', () => { $('#island').classList.remove('open'); selectTab('home'); });
+onEnter.lock = () => { $('#lsHome').classList.add('off'); $('#lsLock').classList.remove('off'); $('#island').classList.remove('open'); laLeft = 42 * 60; laTick(); renderLS(); clearInterval(laTimer); laTimer = setInterval(() => { laLeft = Math.max(0, laLeft - 6); laTick(); }, 1000);
+  setTimeout(() => { if ($('[data-s=lock]').classList.contains('on')) $('#island').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' }); }, 4200); };
 
 /* ---------- Globe D5 ---------- */
 const GC = [
