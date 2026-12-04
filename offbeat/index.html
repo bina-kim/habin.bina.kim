@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>offbeat — 브랜드 로고</title>
+<meta name="theme-color" content="#ffcdd4">
+<link rel="icon" type="image/svg+xml" href="assets/offbeat-app-icon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#ff4f69;--ink:#141416;--soft:rgba(60,60,67,.72);--glass:rgba(255,255,255,.62);--edge:rgba(255,255,255,.9);--r:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(60% 45% at 20% 20%,#ffcdd4 0,transparent 70%),radial-gradient(55% 40% at 90% 80%,#e9e4ff 0,transparent 70%),radial-gradient(50% 35% at 0 100%,#e3f2ff 0,transparent 70%),#fff;background-attachment:fixed}
+main{max-width:960px;margin:0 auto;padding:72px 24px 96px}
+.hero{text-align:center;padding:48px 0 64px}
+.hero img{width:min(520px,86%);height:auto}
+.hero p{margin:24px 0 0;color:var(--soft);font-size:17px;line-height:1.6}
+h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:56px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--glass);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:1px solid var(--edge);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.06);padding:20px}
+.stage{height:180px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff}
+.stage.dark{background:var(--ink)}
+.stage img{max-width:78%;max-height:110px}
+.stage img.icon{height:128px;max-height:none}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px;font-weight:500}
+.meta a{color:var(--accent);text-decoration:none;font-size:13px}
+.story{font-size:15px;line-height:1.7}
+.story b{color:var(--accent);font-weight:500}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw div{flex:1;min-width:140px;border-radius:16px;height:96px;padding:12px;display:flex;align-items:flex-end;font-size:13px;font-weight:500}
+ul.rules{padding-left:18px;line-height:1.8;font-size:15px;margin:0}
+footer{margin-top:64px;color:var(--soft);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+ <section class="hero">
+  <img src="assets/offbeat-wordmark.svg" alt="offbeat">
+  <p>엇박으로 사는 당신에게, 지금 같은 박자의 도시를.</p>
+ </section>
+
+ <div class="card story">
+  <h2 style="margin-top:0">로고 이야기</h2>
+  워드마크의 첫 글자 <b>o</b>는 코랄색 원이 되어 기준선 위로 살짝 떠 있습니다. 모두가 같은 박자로 사는 줄 위에서 반 박자 어긋나 있는 사람 — 교대 근무자, 밤에 깨어 있는 사람 — 을 뜻합니다. 떠 있는 원은 재생 버튼이자 해(혹은 달)이고, 아래 선은 남들의 하루입니다. 심볼은 이 관계만 남긴 형태입니다.
+ </div>
+
+ <h2>로고 세트</h2>
+ <div class="grid">
+  <div class="card"><div class="stage"><img src="assets/offbeat-wordmark.svg" alt="워드마크"></div><div class="meta">워드마크 <a href="assets/offbeat-wordmark.svg" download>SVG ↓</a></div></div>
+  <div class="card"><div class="stage dark"><img src="assets/offbeat-wordmark-white.svg" alt="워드마크 흰색"></div><div class="meta">워드마크 · 어두운 배경 <a href="assets/offbeat-wordmark-white.svg" download>SVG ↓</a></div></div>
+  <div class="card"><div class="stage"><img src="assets/offbeat-symbol.svg" alt="심볼"></div><div class="meta">심볼 <a href="assets/offbeat-symbol.svg" download>SVG ↓</a></div></div>
+  <div class="card"><div class="stage" style="background:transparent"><img class="icon" src="assets/offbeat-app-icon.svg" alt="앱 아이콘"></div><div class="meta">앱 아이콘 <a href="assets/offbeat-app-icon-1024.png" download>PNG 1024 ↓</a></div></div>
+  <div class="card"><div class="stage" style="background:transparent"><img class="icon" src="assets/offbeat-app-icon-night.svg" alt="앱 아이콘 야간"></div><div class="meta">앱 아이콘 · 야간 <a href="assets/offbeat-app-icon-night.svg" download>SVG ↓</a></div></div>
+ </div>
+
+ <h2>색</h2>
+ <div class="sw">
+  <div style="background:#ff4f69;color:#fff">Coral #FF4F69</div>
+  <div style="background:#141416;color:#fff">Ink #141416</div>
+  <div style="background:#ffcdd4">Blush #FFCDD4</div>
+  <div style="background:#e9e4ff">Lilac #E9E4FF</div>
+  <div style="background:#e3f2ff">Sky #E3F2FF</div>
+ </div>
+
+ <h2>사용 규칙</h2>
+ <div class="card"><ul class="rules">
+  <li>떠 있는 원은 항상 코랄, 글자·선은 잉크(밝은 배경) 또는 흰색(어두운 배경).</li>
+  <li>원은 기준선에 닿게 내리지 않습니다 — 어긋남이 이 로고의 전부입니다.</li>
+  <li>워드마크는 소문자만. 글꼴은 Noto Sans KR Medium을 아웃라인한 것입니다.</li>
+  <li>최소 크기: 워드마크 높이 20px, 심볼 너비 24px. 주변 여백은 원 지름 이상.</li>
+  <li>그라데이션·그림자·외곽선을 로고에 더하지 않습니다(앱 아이콘 배경 제외).</li>
+ </ul></div>
+
+ <footer>offbeat · 2026-2 인터페이스디자인</footer>
+</main>
+</body>
+</html>
