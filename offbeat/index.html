@@ -1112,6 +1112,26 @@ body{background:#e6e6ef;color:var(--ink)}
 .sp-p{position:absolute;left:28px;right:28px;bottom:128px;font-size:14px;color:#8e8e97;animation:rise .8s var(--ease) 1.7s both}
 .sp-btn{position:absolute;left:28px;right:28px;bottom:40px;width:auto;animation:rise .8s var(--ease) 1.9s both}
 
+/* ===== v10 · splash copy, explore-style pokes ===== */
+.sp-h{font-family:"Noto Sans KR",var(--font);font-size:44px;font-weight:700;letter-spacing:-.05em;line-height:1.16;bottom:176px}
+.sp-p{bottom:118px;line-height:1.5;max-width:300px}
+.pdial{height:calc(100% - 64px)!important;min-height:0;margin-top:0;-webkit-mask:linear-gradient(180deg,transparent 0,#000 16%,#000 82%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 16%,#000 82%,transparent 100%)}
+.wcenter{left:18px;right:16px;height:124px;margin-top:-72px;border-radius:62px;padding:0 14px 0 150px;background:#fff;border:0;box-shadow:0 16px 40px rgba(70,70,120,.12),0 1px 2px rgba(70,70,120,.06);-webkit-backdrop-filter:none;backdrop-filter:none}
+.wc-txt b{font-size:19px;font-weight:700;letter-spacing:-.03em;color:#111;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+.wc-txt span{font-size:15px;color:#7d7d86;margin-top:1px}
+.wc-txt em{display:block;font-style:normal;font-size:12px;color:#a3a3ad;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wplay{height:44px;padding:0 20px;border-radius:22px;background:#fff;color:#111;border:1px solid rgba(17,17,19,.07);box-shadow:0 6px 16px rgba(70,70,120,.14),inset 0 1px 0 #fff;font-size:15px;font-weight:600}
+.wplay.on{background:#111;color:#fff;border-color:#111}
+.wplay{position:relative;z-index:200}.wc-txt{position:relative;z-index:150}.wlab{pointer-events:none}
+.wcov{width:124px;height:124px;box-shadow:0 14px 30px rgba(30,30,60,.22),0 0 0 5px #fff}
+.wcov::after{display:none}
+.witem{transform-origin:62px 62px;gap:18px}
+.wlab b{font-family:"Space Grotesk",var(--font);font-size:22px;font-weight:700;letter-spacing:-.03em;color:#111}
+.wlab span{font-size:15px;color:#a6a6af}
+.pkacts{position:absolute;left:0;right:0;bottom:158px;display:flex;justify-content:center;gap:8px;z-index:5}
+.pkacts button{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.9);color:#111;font-size:14px;font-weight:600;box-shadow:0 8px 20px rgba(70,70,120,.12);display:flex;align-items:center;gap:6px}
+#wLike.on{color:var(--coral)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -1325,14 +1345,12 @@ body{background:#e6e6ef;color:var(--ink)}
     <!-- 받은 콕 · 다이얼 -->
     <section class="screen full withdock" data-s="pokes" data-nomini data-parent="kok" style="overflow:hidden">
       <div class="pad">
-        <div class="bigt" data-r><h1>Pokes</h1><div style="display:flex;gap:4px"><button class="ib2 tap" data-go="inbox" aria-label="목록으로 보기" data-ic="queue"></button><button class="ib2 tap" data-back aria-label="닫기" data-ic="close"></button></div></div>
-        <p class="cap" data-r style="margin-top:-8px">시차 반대편에서 받은 콕 <b style="color:#111" id="pkCount">12</b>곡 · 위아래로 돌려서 들어보세요</p>
+        <div class="bigt" data-r style="margin-bottom:0"><h1>Pokes</h1><div style="display:flex;gap:2px"><button class="ib2 tap" id="wLike" aria-label="좋아요"></button><button class="ib2 tap" id="wReply" aria-label="답장 콕" data-ic="hand"></button><button class="ib2 tap" id="pkMore" aria-label="더보기" data-ic="more"></button></div></div>
       </div>
       <div class="pdial" id="wheel" tabindex="0" aria-label="받은 콕 다이얼. 위아래 화살표로 돌려요">
-        <div class="wcenter" id="wcenter"><div class="wc-txt"><b id="wcT"></b><span id="wcA"></span></div><button class="wplay tap" id="wcPlay">재생</button></div>
+        <div class="wcenter" id="wcenter"><div class="wc-txt"><b id="wcT"></b><span id="wcA"></span><em id="wcM"></em></div><button class="wplay tap" id="wcPlay">Play</button></div>
         <div id="witems"></div>
       </div>
-      <div class="wmsg" id="wmsg"></div>
     </section>
 
     <!-- D4 받은 콕 -->
@@ -1663,6 +1681,15 @@ body{background:#e6e6ef;color:var(--ink)}
     <p class="lab muted" style="margin:14px 0 6px">다음 곡</p><div id="qnext"></div>
   </div></div>
 
+  <!-- Pokes 더보기 -->
+  <div class="sheetwrap" id="pkSheet"><div class="scrim" data-close-sheet></div><div class="sheet white">
+    <div class="grab"></div>
+    <p class="lab muted" style="margin-bottom:6px">시차 반대편에서 받은 콕 <b id="pkCount" style="color:#111">12</b>곡</p>
+    <button class="mact tap" id="pkList"><span data-ic="queue" data-sz="20"></span>목록으로 보기</button>
+    <button class="mact tap" id="pkReply"><span data-ic="hand" data-sz="20"></span>지금 곡으로 답장 콕</button>
+    <button class="mact tap" id="pkClose"><span data-ic="close" data-sz="20"></span>닫기</button>
+  </div></div>
+
   <div class="snack" id="snack"></div>
 
   <!-- Dock -->
@@ -1687,8 +1714,8 @@ body{background:#e6e6ef;color:var(--ink)}
     <div class="sp-logo"><svg viewBox="0 0 116 100" aria-hidden="true"><path d="M10 47A40 40 0 0 1 90 47Z" fill="#D7FF3A"/><path d="M26 53A40 40 0 0 0 106 53Z" fill="currentColor"/></svg><b>synco</b></div>
     <div class="sp-vinyl"><i class="v v1"><b></b></i><i class="v v2"><b></b></i><div class="v3"><div class="art" data-art="0"></div><span></span></div></div>
     <div class="sp-tape" aria-hidden="true"><div class="tp-label"><b>B</b><span>SIDE · SAME TIME, OTHER PLACE</span></div><div class="tp-win"><i class="reel"></i><i class="reel"></i></div><em>90</em></div>
-    <h1 class="sp-h"><span>Off</span><span class="g">Beat,</span><span>In Sync.</span></h1>
-    <p class="sp-p">엇박으로 사는 당신에게, 지금 같은 박자의 도시를.</p>
+    <h1 class="sp-h"><span>남들과 다른</span><span class="g">시간에도,</span><span>같은 박자로.</span></h1>
+    <p class="sp-p">밤에 일하고 낮에 잠드는 당신을, 지금 같은 시각을 사는 도시의 음악과 이어드려요.</p>
     <button class="btn sp-btn tap" id="start">시작하기</button>
   </div>
   <div class="home-ind"></div>
@@ -2508,19 +2535,18 @@ const POKES = [
 let wpos = 0, wvel = 0, wdrag = null, wIdx = -1, wRAF = 0, wLiked = new Set();
 $('#pkCount').textContent = POKES.length;
 $('#witems').innerHTML = POKES.map((p, i) => { const sg = SONGS[p.song]; return `<div class="witem" data-wi="${i}"><div class="wcov"><div class="art" data-art="${p.song}"></div></div><div class="wlab"><b>${sg.t}</b><span>${p.c} · ${p.who}</span></div></div>`; }).join('');
-function wheelDraw() { const W = $('#wheel'), h = W.clientHeight, cy = h / 2, R = 560, STEP = .25;
+function wheelDraw() { const W = $('#wheel'), h = W.clientHeight, cy = h / 2 - 10, R = 620, STEP = .225;
   $$('.witem', W).forEach(el => { const i = +el.dataset.wi, d = i - wpos, a = d * STEP; if (Math.abs(a) > 1.2) { el.style.opacity = 0; el.style.pointerEvents = 'none'; return; }
-    const x = 38 + R * (1 - Math.cos(a)), y = cy + R * Math.sin(a), sc = 1 - Math.min(.32, Math.abs(d) * .11);
-    el.style.transform = `translate(${x}px,${y - 60}px) rotate(${-a}rad) scale(${sc})`; el.style.opacity = Math.max(.08, 1 - Math.abs(d) * .26); el.style.pointerEvents = 'auto';
+    const x = 22 + R * (1 - Math.cos(a)), y = cy + R * Math.sin(a), sc = 1 - Math.min(.3, Math.abs(d) * .08);
+    el.style.transform = `translate(${x}px,${y - 60}px) rotate(${-a}rad) scale(${sc})`; el.style.opacity = Math.max(.06, 1 - Math.abs(d) * .2); el.style.pointerEvents = 'auto';
     el.querySelector('.wlab').style.opacity = Math.min(1, Math.abs(d) * 1.6); el.style.zIndex = 100 - Math.round(Math.abs(d) * 10);
     el.classList.toggle('spin', POKES[i].song === cur && playing && Math.abs(d) < .5); });
   const n = Math.round(wpos); if (n !== wIdx) { wIdx = n; wheelPick(n); } }
-function wheelPick(i) { const p = POKES[i], sg = SONGS[p.song]; const tx = $('.wc-txt'), mm = $('#wmsg'); tx.classList.add('swap'); mm.classList.add('swap');
-  setTimeout(() => { $('#wcT').textContent = sg.t; $('#wcA').textContent = `${sg.a} · ${p.c}에서`; tx.classList.remove('swap');
-    mm.innerHTML = `<q>${p.msg}</q><div class="meta"><span class="av" style="background:${p.av}">${p.who[0]}</span><span class="lab muted">${p.c} · ${p.t}에 보냄 · ${p.who}</span><button class="hrt tap" id="wLike" aria-label="좋아요">${svg(wLiked.has(i) ? 'heartf' : 'heart', 18)}</button><button class="rep tap" id="wReply">답장 콕</button></div>`;
-    if (wLiked.has(i)) $('#wLike').classList.add('on'); mm.classList.remove('swap'); wPlayBtn(); }, 180);
+function wheelPick(i) { const p = POKES[i], sg = SONGS[p.song]; const tx = $('.wc-txt'); tx.classList.add('swap');
+  setTimeout(() => { $('#wcT').textContent = sg.t; $('#wcA').textContent = `${sg.a}`; $('#wcM').textContent = `“${p.msg}” — ${p.who}, ${p.c} ${p.t}`; tx.classList.remove('swap');
+    $('#wLike').innerHTML = svg(wLiked.has(i) ? 'heartf' : 'heart', 20); $('#wLike').classList.toggle('on', wLiked.has(i)); $('#wReply').setAttribute('aria-label', `${p.c}에 답장 콕`); wPlayBtn(); }, 160);
   if (navigator.vibrate) try { navigator.vibrate(6); } catch (e) {} }
-function wPlayBtn() { const p = POKES[wIdx]; const on = p && cur === p.song && playing; $('#wcPlay').textContent = on ? '일시정지' : '재생'; $('#wcPlay').classList.toggle('on', on); }
+function wPlayBtn() { const p = POKES[wIdx]; const on = p && cur === p.song && playing; $('#wcPlay').textContent = on ? 'Pause' : 'Play'; $('#wcPlay').classList.toggle('on', on); }
 function wheelLoop() { if (!wdrag) { wpos += wvel; wvel *= .9; if (Math.abs(wvel) < .004) { wvel = 0; wpos += (Math.round(wpos) - wpos) * .2; } }
   wpos = Math.max(-.4, Math.min(POKES.length - .6, wpos)); if (!wdrag && (wpos < 0 || wpos > POKES.length - 1)) wpos += ((wpos < 0 ? 0 : POKES.length - 1) - wpos) * .2;
   wheelDraw(); wPlayBtn(); wRAF = requestAnimationFrame(wheelLoop); }
@@ -2532,10 +2558,13 @@ wEl.addEventListener('pointermove', e => { if (!wdrag) return; const dy = e.clie
 wEl.addEventListener('pointerup', e => { const d = wdrag; wdrag = null; if (d && d.moved < 6) { const it = document.elementFromPoint(e.clientX, e.clientY); const w = it && it.closest('.witem'); if (w) wheelGo(+w.dataset.wi); } });
 wEl.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); wheelGo(Math.min(POKES.length - 1, wIdx + 1)); } if (e.key === 'ArrowUp') { e.preventDefault(); wheelGo(Math.max(0, wIdx - 1)); } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#wcPlay').click(); } });
 $('#wcPlay').addEventListener('click', e => { e.stopPropagation(); const p = POKES[wIdx]; if (cur === p.song) playing = !playing; else { setSong(p.song); playing = true; } syncPlay(); wPlayBtn(); });
-$('#wmsg').addEventListener('click', e => { const p = POKES[wIdx];
-  if (e.target.closest('#wLike')) { const b = $('#wLike'); const on = !wLiked.has(wIdx); on ? wLiked.add(wIdx) : wLiked.delete(wIdx); b.classList.toggle('on', on); b.innerHTML = svg(on ? 'heartf' : 'heart', 18); b.animate([{ transform: 'scale(1.4)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' }); }
-  if (e.target.closest('#wReply')) { const g = GC.find(x => x.c === p.c); kokTo(p.c, p.t, [p.song].concat(g ? g.songs : [])); } });
-onEnter.pokes = () => { paintArt($('#witems')); wIdx = -1; wpos = -1.5; wvel = 0; cancelAnimationFrame(wRAF); wheelLoop(); setTimeout(() => wheelGo(0), 60); };
+$('#wLike').addEventListener('click', () => { const b = $('#wLike'), on = !wLiked.has(wIdx); on ? wLiked.add(wIdx) : wLiked.delete(wIdx); b.classList.toggle('on', on); b.innerHTML = svg(on ? 'heartf' : 'heart', 20); b.animate([{ transform: 'scale(1.3)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
+function pkReply() { const p = POKES[wIdx], g = GC.find(x => x.c === p.c); closeSheets(); kokTo(p.c, p.t, [p.song].concat(g ? g.songs : [])); }
+$('#wReply').addEventListener('click', pkReply); $('#pkReply').addEventListener('click', pkReply);
+$('#pkMore').addEventListener('click', () => openSheet('pkSheet'));
+$('#pkList').addEventListener('click', () => { closeSheets(); show('inbox'); });
+$('#pkClose').addEventListener('click', () => { closeSheets(); show('kok'); });
+onEnter.pokes = () => { paintArt($('#witems')); wIdx = -1; wpos = -1.5; wvel = 0; cancelAnimationFrame(wRAF); wheelLoop(); setTimeout(() => wheelGo(2), 60); };
 
 /* ---------- Splash → home ---------- */
 function enter(skip) { audio.play().catch(() => {}); audio.pause(); $('#splash').classList.add('out'); if (skip) { setHome('wake'); rhythm = 'auto'; selectTab('home'); } else show('intro'); setTimeout(() => $('#splash').remove(), 800); }
