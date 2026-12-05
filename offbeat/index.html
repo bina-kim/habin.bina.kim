@@ -9,7 +9,7 @@
 <title>synco</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230b0b0c'/%3E%3Cpath d='M20 57A38 38 0 0 1 96 57Z' fill='%23D7FF3A'/%3E%3Cpath d='M30 63A38 38 0 0 0 106 63Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Playfair+Display:wght@600&family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Offbeat — tokens from Figma "Offbeat v3 · 전체 화면" */
 :root{
@@ -1153,28 +1153,6 @@ body{background:#e6e6ef;color:var(--ink)}
 .phone:has(.ls.on) .sb-island{opacity:0;pointer-events:none}
 .splash ~ .status,.phone .splash{z-index:60}
 
-/* ===== v14 · stacked city deck ===== */
-.decksec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 12px}
-.decksec h2{font-family:"Playfair Display","Noto Serif KR",serif;font-size:21px;font-weight:600;letter-spacing:-.01em;color:#111}
-.decksec .more{font-size:13px}
-.deck{position:relative;display:block;height:452px;overflow:visible;padding:0;margin:0;touch-action:pan-y;cursor:grab;outline:none}
-.deck.anim .dcard{transition:transform .55s cubic-bezier(.22,1.2,.36,1),filter .5s,opacity .4s}
-.dcard{position:absolute;left:50%;top:0;width:68%;height:440px;margin:0;border-radius:28px;overflow:hidden;background:#222;transform-origin:50% 55%;box-shadow:0 22px 46px rgba(30,30,60,.28);scroll-snap-align:none;opacity:1;will-change:transform}
-.dcard .dimg{inset:0!important;border-radius:0!important;-webkit-mask:none!important;mask:none!important}
-.dcard .dimg>img,.dcard .dimg>svg{transform:scale(1.06);transition:transform 1.2s var(--ease)}
-.dcard.front .dimg>img,.dcard.front .dimg>svg{transform:scale(1)}
-.dshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,transparent 22%,transparent 42%,rgba(0,0,0,.62) 78%,rgba(0,0,0,.78) 100%)}
-.dcard .dav{position:absolute;left:14px;top:14px;width:50px!important;height:50px!important;border-radius:50%!important;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:2}
-.dmatch{position:absolute;right:14px;top:22px;z-index:2;display:flex;align-items:flex-end;gap:2px;height:30px;padding:0 10px;border-radius:15px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:12px;font-weight:600;align-items:center}
-.dmatch i{width:3px;border-radius:1px;background:#7cf09a;align-self:center}.dmatch i:nth-child(1){height:5px}.dmatch i:nth-child(2){height:8px}.dmatch i:nth-child(3){height:11px;margin-right:4px}
-.dbody{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;color:#fff;transition:opacity .35s,transform .45s var(--ease)}
-.dcard:not(.front) .dbody{opacity:0;transform:translateY(10px)}
-.dloc{display:flex;align-items:center;gap:5px;font-size:13px;color:rgba(255,255,255,.82)}
-.dbody h3{font-family:"Playfair Display","Noto Serif KR",serif;font-size:31px;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin-top:8px;text-shadow:0 2px 16px rgba(0,0,0,.25)}
-.dsong{font-size:13px;color:rgba(255,255,255,.75);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dcard .dbtn{width:auto;height:42px;padding:0 20px;margin-top:14px;border-radius:21px;background:#f1dfcb;color:#2a1d12;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
-.deckdots{margin-top:14px}
-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -1196,7 +1174,6 @@ body{background:#e6e6ef;color:var(--ink)}
         <div class="bigt" data-r><h1>Now</h1><div style="display:flex;gap:8px"><button class="ib2 tap" data-go="lock" aria-label="알림" data-ic="bell"></button><button class="ib2 tap" data-go="search" aria-label="디스커버" data-ic="sliders"></button></div></div>
         <div class="nowline" data-r><span class="chip"><i class="dot live"></i><span id="hchip2">런던 · 오전 7:12</span></span><span class="lab muted">몸의 상태 · <b id="hstate2" style="color:var(--accent)">막 깨어남</b></span></div>
       </div>
-      <div class="pad decksec" data-r><h2>지금 같은 시각의 도시</h2><button class="more tap" data-go="cities" id="deckCount">전체 보기 (4)</button></div>
       <div class="deck" id="deck" data-r></div>
       <div class="deckdots" id="deckdots"></div>
       <div class="hero">
@@ -2185,40 +2162,14 @@ const DECK = {
   tired: [['뉴욕', '11:04', '각성', 9, 96, '근무 4시간째, HRV가 낮아요. 템포를 올려 깨워 줄게요.'], ['뉴욕', '11:04', '펑크', 10, 93, '어깨가 저절로 들썩이는 오전 11시.'], ['인천', '11:04', '신스팝', 5, 88, '형광등 아래서도 신나게.'], ['뉴욕', '11:04', '힙합', 14, 84, '뉴욕 한복판의 에너지.']],
   wrap: [['런던', '20:02', '퇴근길', 11, 95, '런던의 저녁 노을처럼 템포를 천천히 내려요.'], ['서울', '20:02', '밤편지', 4, 92, '오늘 하루 수고했어요. 잠들기 전 한 곡.'], ['파리', '20:02', '피아노', 12, 89, '불을 끄고 듣기 좋은 파리의 밤.'], ['런던', '20:02', '노랑', 18, 85, '하루를 노랗게 마무리하는 런던의 밤.']] };
 const FRAMES = ['linear-gradient(160deg,#ffffff,#eceef7)', 'linear-gradient(160deg,#ffffff,#f3efe6)', 'linear-gradient(160deg,#ffffff,#e9eef6)', 'linear-gradient(160deg,#ffffff,#f1ecf6)', 'linear-gradient(160deg,#ffffff,#eef2ec)'];
-/* home deck — stacked cover-flow: the city in focus up front, the next cities tucked behind */
-const COUNTRY = { 런던: '영국', 서울: '대한민국', 파리: '프랑스', 뉴욕: '미국', 인천: '대한민국', 도쿄: '일본', 부산: '대한민국', 상파울루: '브라질' };
-const CITY_EN = { 런던: 'London', 서울: 'Seoul', 파리: 'Paris', 뉴욕: 'New York', 인천: 'Incheon', 도쿄: 'Tokyo', 부산: 'Busan', 상파울루: 'São Paulo' };
-let deckPos = 0, deckN = 0, deckDrag = null;
-function renderDeck(k) { const d = DECK[k]; if (!$('#deck')) return; deckN = d.length; deckPos = 0;
-  $('#deck').innerHTML = d.map(([c, tm, tag, si, match, desc], n) => { const sg = SONGS[si]; return `<article class="dcard" data-n="${n}" aria-label="${c} ${tag}">
-    <div class="dimg art" data-art="${si}"></div><div class="dshade"></div>
-    <span class="dav art" data-art="${si}"></span><span class="dmatch"><i></i><i></i><i></i>${match}%</span>
-    <div class="dbody"><div class="dloc">${svg('pin', 15)}${COUNTRY[c] || ''} · ${tm}</div>
-      <h3>${CITY_EN[c] || c}<br>${c}, ${tag}</h3>
-      <p class="dsong">${sg.t} · ${sg.a}</p>
-      <button class="dbtn tap" data-song="${si}">${svg('play', 14)}지금 듣기</button></div></article>`; }).join('');
-  $('#deckdots').innerHTML = d.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join(''); $('#deckCount').textContent = `전체 보기 (${d.length})`; paintArt($('#deck')); deckFx(); }
-function deckFx() { const dk = $('#deck'); if (!dk) return; const W = dk.clientWidth;
-  $$('.dcard', dk).forEach(c => { const n = +c.dataset.n, N = deckN, d = deckN > 2 ? ((((n - deckPos) % N) + N + N / 2) % N) - N / 2 : n - deckPos, ad = Math.abs(d);
-    const x = Math.sign(d) * (ad <= 1 ? ad * 0.62 : 0.62 + (ad - 1) * 0.2) * 100, sc = 1 - Math.min(ad, 2.2) * .14;
-    c.style.transform = `translateX(-50%) translateX(${x}%) scale(${sc})`; c.style.zIndex = 50 - Math.round(ad * 10);
-    c.style.opacity = ad > 2.3 ? 0 : 1; c.style.filter = `brightness(${1 - Math.min(ad, 1.5) * .22})`;
-    c.classList.toggle('front', ad < .5); c.style.pointerEvents = ad > 2.3 ? 'none' : 'auto'; });
-  const i = ((Math.round(deckPos) % deckN) + deckN) % deckN; $$('#deckdots i').forEach((x, k) => x.classList.toggle('on', k === i)); }
-function deckGo(i, anim = true) { const dk = $('#deck'); dk.classList.toggle('anim', anim); deckPos = i; deckFx(); }
-(() => { const dk = $('#deck');
-  dk.addEventListener('pointerdown', e => { if (e.button) return; deckDrag = { x: e.clientX, y: e.clientY, p: deckPos, lx: e.clientX, lt: performance.now(), v: 0, moved: 0, axis: null }; });
-  window.addEventListener('pointermove', e => { const g = deckDrag; if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
-    if (!g.axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) g.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-    if (g.axis !== 'x') return; g.moved = Math.abs(dx); dk.classList.remove('anim');
-    deckPos = g.p - dx / (dk.clientWidth * .62); deckFx();
-    const now = performance.now(); g.v = (e.clientX - g.lx) / Math.max(1, now - g.lt); g.lx = e.clientX; g.lt = now; });
-  window.addEventListener('pointerup', () => { const g = deckDrag; deckDrag = null; if (!g) return; if (g.axis !== 'x') return;
-    let i = Math.round(deckPos); if (Math.abs(g.v) > .3 && i === Math.round(g.p)) i += g.v < 0 ? 1 : -1; dk.dataset.block = 1; setTimeout(() => delete dk.dataset.block, 60); deckGo(i); });
-  dk.addEventListener('click', e => { if (dk.dataset.block) { e.stopImmediatePropagation(); e.preventDefault(); return; }
-    const c = e.target.closest('.dcard'); if (c && !c.classList.contains('front')) { e.stopImmediatePropagation(); e.preventDefault(); deckTo(+c.dataset.n); } }, true);
-  dk.tabIndex = 0; dk.addEventListener('keydown', e => { if (e.key === 'ArrowRight') deckGo(Math.round(deckPos) + 1); if (e.key === 'ArrowLeft') deckGo(Math.round(deckPos) - 1); });
-  window.addEventListener('resize', deckFx); })();
+function renderDeck(k) { const d = DECK[k]; if (!$('#deck')) return;
+  $('#deck').innerHTML = d.map(([c, tm, tag, si, match, desc], n) => { const sg = SONGS[si]; return `<article class="dcard" style="--g:${FRAMES[n % FRAMES.length]}"><div class="dimg art" data-art="${si}"></div><div class="dchips"><span>${c}</span><span>${tm}</span><span>${tag}</span></div>
+    <div class="dpanel"><div class="dtop"><span class="dav art" data-art="${si}"></span><div style="flex:1;min-width:0"><b>${sg.t}</b><small>${sg.a}</small></div><span class="match"><i></i><i></i><i></i>${match}% 리듬 매치</span></div><p>${desc}</p><button class="dbtn tap" data-song="${si}">지금 듣기</button></div></article>`; }).join('');
+  $('#deckdots').innerHTML = d.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join(''); paintArt($('#deck')); $('#deck').scrollLeft = 0; deckFx(); }
+function deckFx() { const dk = $('#deck'); if (!dk) return; const mid = dk.scrollLeft + dk.clientWidth / 2; let best = 0, bd = 1e9;
+  $$('.dcard', dk).forEach((c, i) => { const cm = c.offsetLeft + c.offsetWidth / 2, dd = Math.abs(cm - mid); if (dd < bd) { bd = dd; best = i; } const k = Math.min(1, dd / c.offsetWidth); c.style.transform = `scale(${1 - k * .07})`; c.style.opacity = 1 - k * .35; });
+  $$('#deckdots i').forEach((x, i) => x.classList.toggle('on', i === best)); }
+$('#deck').addEventListener('scroll', () => requestAnimationFrame(deckFx), { passive: true });
 
 /* ---------- Home states (B0–B3) ---------- */
 let rhythm = false, HS = 'first';
@@ -2641,7 +2592,7 @@ $('#pkClose').addEventListener('click', () => { closeSheets(); show('kok'); });
 onEnter.pokes = () => { paintArt($('#witems')); wIdx = -1; wpos = -1.5; wvel = 0; cancelAnimationFrame(wRAF); wheelLoop(); setTimeout(() => wheelGo(2), 60); };
 
 /* ---------- v11: every horizontal row is swipeable — touch, mouse drag, trackpad, keys ---------- */
-const HSEL = '.carousel,.gtiles,.mchips,.hlrow,.cities,.statepick,.dgrid-x';
+const HSEL = '.deck,.carousel,.gtiles,.mchips,.hlrow,.cities,.statepick,.dgrid-x';
 function snapTarget(el) { const kids = [...el.children].filter(c => c.offsetWidth); if (!kids.length) return null;
   const align = getComputedStyle(kids[0]).scrollSnapAlign; const center = /center/.test(align);
   const ref = el.scrollLeft + (center ? el.clientWidth / 2 : parseFloat(getComputedStyle(el).paddingLeft) || 0);
@@ -2668,8 +2619,8 @@ function hDrag(el) { if (el.dataset.hd) return; el.dataset.hd = 1; el.style.curs
 function bindHDrag(root = document) { $$(HSEL, root).forEach(hDrag); }
 bindHDrag(); new MutationObserver(() => bindHDrag()).observe($('#screens'), { childList: true, subtree: true });
 /* deck: tap the peeking card to bring it in, tap a dot to jump */
-function deckTo(n) { const N = deckN, cur0 = Math.round(deckPos), d = ((((n - cur0) % N) + N + N / 2) % N) - N / 2; deckGo(cur0 + Math.round(d)); }
-$('#deckdots').addEventListener('click', e => { const d = e.target.closest('i'); if (d) deckTo([...$('#deckdots').children].indexOf(d)); });
+$('#deck').addEventListener('click', e => { if (e.target.closest('button')) return; const c = e.target.closest('.dcard'); if (!c) return; const t = snapTarget($('#deck')); if (t && c !== t.best) { e.stopPropagation(); scrollToKid($('#deck'), c, true); } }, true);
+$('#deckdots').addEventListener('click', e => { const d = e.target.closest('i'); if (!d) return; const i = [...$('#deckdots').children].indexOf(d); const c = $$('#deck .dcard')[i]; if (c) scrollToKid($('#deck'), c, true); });
 
 $('#sbIsland').addEventListener('click', () => { if (playing) openPlayer(); });
 
