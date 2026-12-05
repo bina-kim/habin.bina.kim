@@ -49,7 +49,7 @@ svg{display:block}
 .status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:14px 32px 0 40px;font-weight:600;font-size:16px;z-index:40;pointer-events:none;transition:color .4s}
 .status.light{color:#fff}
 .status .sig{display:flex;gap:6px;align-items:center}
-@media (max-width:500px){.status{display:none}}
+
 
 /* Screens */
 .screens{position:absolute;inset:0;z-index:1}
@@ -1138,6 +1138,21 @@ body{background:#e6e6ef;color:var(--ink)}
 .wmsg .meta .lab{font-size:12px;line-height:1.35}
 .wmsg .hrt.on{color:var(--coral)}
 
+/* ===== v13 · iPhone status bar with Dynamic Island, always on ===== */
+.status{z-index:90;height:54px;padding:0 30px 0 44px;align-items:center;font-size:17px;font-weight:600;letter-spacing:-.01em;font-family:-apple-system,"SF Pro Text","Space Grotesk",var(--font)}
+.status .sig{gap:6px}
+.sb-island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#000;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 7px;overflow:hidden;cursor:default;transition:width .55s var(--spring),margin-left .55s var(--spring)}
+.sb-island::after{content:"";position:absolute;right:16px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#2b2f4a 0 30%,#0d0f1c 55%,#000 75%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);transition:opacity .2s}
+.sb-island .art{width:24px;height:24px;border-radius:7px;opacity:0;transform:scale(.6);transition:.35s var(--spring)}
+.sb-eq{display:flex;gap:2px;align-items:center;height:14px;opacity:0;transition:opacity .25s}
+.sb-eq i{width:3px;height:5px;border-radius:2px;background:var(--lime,#d7ff3a);animation:eq2 .9s ease-in-out infinite}
+.sb-eq i:nth-child(2){animation-delay:-.25s}.sb-eq i:nth-child(3){animation-delay:-.5s}.sb-eq i:nth-child(4){animation-delay:-.7s}
+.sb-island.playing{width:168px;margin-left:-84px;cursor:pointer}
+.sb-island.playing::after{opacity:0}
+.sb-island.playing .art{opacity:1;transform:none}.sb-island.playing .sb-eq{opacity:1}
+.phone:has(.ls.on) .sb-island{opacity:0;pointer-events:none}
+.splash ~ .status,.phone .splash{z-index:60}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -1146,7 +1161,7 @@ body{background:#e6e6ef;color:var(--ink)}
 <body>
 <div class="phone" id="phone">
   <div class="ambient"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-  <div class="status" id="status"><span>9:41</span><span class="sig">
+  <div class="status" id="status"><span class="sb-time">9:41</span><button class="sb-island" id="sbIsland" aria-label="지금 재생 중 열기"><span class="art" id="sbArt" data-art="0"></span><span class="sb-eq"><i></i><i></i><i></i><i></i></span></button><span class="sig">
     <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
     <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 8.9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.5a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.5a8.2 8.2 0 0 0-11.6 0z" fill="currentColor"/></svg>
     <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".7" fill="currentColor" opacity=".4"/></svg></span></div>
@@ -1890,6 +1905,7 @@ $('.js-albums').innerHTML = [4, 3, 6, 5, 7, 8].map(i => { const s = SONGS[i]; re
 const player = $('#player'), mini = $('#mini');
 function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function syncPlay() {
+  const isl = $('#sbIsland'); if (isl) { isl.classList.toggle('playing', playing); if ($('#sbArt').dataset.art !== String(cur)) { $('#sbArt').dataset.art = cur; paintArt(isl); } }
   $$('.js-play').forEach(b => {
     const mine = b.dataset.song == null ? true : +b.dataset.song === cur;
     b.classList.toggle('playing', playing && mine);
@@ -2605,6 +2621,8 @@ bindHDrag(); new MutationObserver(() => bindHDrag()).observe($('#screens'), { ch
 /* deck: tap the peeking card to bring it in, tap a dot to jump */
 $('#deck').addEventListener('click', e => { if (e.target.closest('button')) return; const c = e.target.closest('.dcard'); if (!c) return; const t = snapTarget($('#deck')); if (t && c !== t.best) { e.stopPropagation(); scrollToKid($('#deck'), c, true); } }, true);
 $('#deckdots').addEventListener('click', e => { const d = e.target.closest('i'); if (!d) return; const i = [...$('#deckdots').children].indexOf(d); const c = $$('#deck .dcard')[i]; if (c) scrollToKid($('#deck'), c, true); });
+
+$('#sbIsland').addEventListener('click', () => { if (playing) openPlayer(); });
 
 /* ---------- Splash → home ---------- */
 function enter(skip) { audio.play().catch(() => {}); audio.pause(); $('#splash').classList.add('out'); if (skip) { setHome('wake'); rhythm = 'auto'; selectTab('home'); } else show('intro'); setTimeout(() => $('#splash').remove(), 800); }
