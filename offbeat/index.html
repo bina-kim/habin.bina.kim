@@ -1156,6 +1156,50 @@ body{background:#e6e6ef;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ===== v15 · POP & SIMPLE ===== */
+:root{--lime:#d7ff3a;--coral:#ff5a73;--sky:#7cc8ff;--lilac:#b9a6ff;--sun:#ffcf4a;--bgx:#f4f4ef;--pop-sh:0 3px 0 #111113}
+body{background:#e9e9e2}@media (max-width:500px){body{background:var(--bgx)}}
+.screen,.app{background:var(--bgx)}
+[data-s=home]{--fc:var(--lime)}[data-s=timeset],[data-s=time],[data-s=ret]{--fc:var(--sky)}[data-s=kok],[data-s=pokes],[data-s=inbox]{--fc:var(--coral)}[data-s=comm],[data-s=globe],[data-s=feed]{--fc:var(--lilac)}[data-s=my]{--fc:var(--sun)}[data-s=search],[data-s=cities],[data-s=daylog]{--fc:var(--lime)}
+.bigt h1,.bigh{font-size:40px;letter-spacing:-.05em;display:inline-flex;align-items:center;gap:8px}
+.bigt h1::after,.bigh::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--fc,var(--lime));box-shadow:0 0 0 2.5px #111113;transform:translateY(-10px)}
+.t-large{letter-spacing:-.035em}
+/* pop buttons */
+.btn,.btn.sp-btn{background:var(--lime);color:#111113;border:0;box-shadow:var(--pop-sh),inset 0 0 0 2px #111113;font-weight:700;letter-spacing:-.01em}
+.btn[disabled]{background:#e4e4dc;color:#8e8e97;box-shadow:inset 0 0 0 2px #c9c9c0}
+.btn::after{display:none}
+.btn:active{transform:translateY(2px)}
+.play{background:#111113;color:#fff}
+.chip,.chip.glassy{border:1.5px solid #111113;box-shadow:none;font-weight:600}
+.mchips button,.filt button,.moods button,.fchips button,.quick button,.ghostbtn,.sugg button,.rchip{border:1.5px solid #111113;box-shadow:none;font-weight:600}
+.mchips button.on,.filt button.on,.moods button.on,.fchips button.on,.quick button.on{background:var(--fc,var(--lime));border-color:#111113;color:#111113}
+.glass{border:1.5px solid rgba(17,17,19,.08)}
+.step b{background:var(--fc,#111113)!important;color:#111113!important;box-shadow:0 0 0 1.5px #111113}
+/* labeled, color-coded tab bar */
+.tabbar{height:92px;padding:8px 12px 26px}
+.tabs{height:56px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px}
+.tab{flex:1;width:auto;height:52px!important;padding:0!important;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center!important;gap:3px;color:#9a9aa3;transition:background .3s,color .3s,transform .35s var(--spring)}
+.tab svg{width:22px!important;height:22px!important;flex:none}
+.tab .tl{all:unset;display:block;font-family:var(--font);font-weight:700;font-size:11px;line-height:12px;height:12px;letter-spacing:-.01em}
+.tab.on{color:#111113;background:var(--tc);box-shadow:0 0 0 1.5px #111113}
+.tab.on svg path{stroke-width:2}
+.tab .tav{width:23px;height:23px;font-size:11px;opacity:.6}.tab.on .tav{opacity:1;box-shadow:none;background:#111113;color:#fff}
+.tab[data-t=home]{--tc:var(--lime)}.tab[data-t=time]{--tc:var(--sky)}.tab[data-t=kok]{--tc:var(--coral)}.tab[data-t=comm]{--tc:var(--lilac)}.tab[data-t=my]{--tc:var(--sun)}
+/* simple home: hide the busy extras */
+[data-s=home] #statepick{display:none}
+.pkreply,.mcard .reply{background:var(--lime)!important;color:#111113!important;box-shadow:inset 0 0 0 1.5px #111113}
+[data-s=home] #hnow,[data-s=home] #hbody,[data-s=home] #hextra,[data-s=home] .h-more{display:none!important}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 20px 4px}
+.ftile{position:relative;min-height:132px;border-radius:26px;padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border:2px solid #111113;box-shadow:var(--pop-sh);color:#111113;overflow:hidden;transition:transform .25s var(--spring),box-shadow .25s}
+.ftile:active{transform:translateY(3px);box-shadow:0 0 0 #111113}
+.ftile .fi{width:40px;height:40px;border-radius:50%;background:#111113;color:#fff;display:grid;place-items:center}
+.ftile .fi svg{width:22px;height:22px}
+.ftile b{display:block;font:700 19px/1.15 var(--font);letter-spacing:-.03em;margin-top:14px}
+.ftile small{display:block;font:500 12.5px/1.35 var(--font);opacity:.72;margin-top:3px}
+.ftile .fn{position:absolute;right:14px;top:12px;font:700 13px/1 "Space Grotesk",var(--font);background:#fff;border:1.5px solid #111113;border-radius:99px;padding:5px 9px}
+.ftile.f1{background:var(--sky)}.ftile.f2{background:var(--coral)}.ftile.f3{background:var(--lime)}.ftile.f4{background:var(--lilac)}
+.fhead{margin:26px 20px 0;font:700 13px/1 var(--font);letter-spacing:.02em;color:#8e8e97}
 </style>
 </head>
 <body>
@@ -1176,6 +1220,13 @@ body{background:#e6e6ef;color:var(--ink)}
       </div>
       <div class="deck" id="deck" data-r></div>
       <div class="deckdots" id="deckdots"></div>
+      <div class="fhead" data-r>synco로 할 수 있는 것</div>
+      <div class="fgrid" data-r>
+        <button class="ftile f1 tap" data-tab="time"><span class="fi" data-ic="timer"></span><span class="fn">01:30</span><span><b>휴게 음악</b><small>쉴 때 알아서 재생</small></span></button>
+        <button class="ftile f2 tap" data-tab="kok"><span class="fi" data-ic="hand"></span><span class="fn">12</span><span><b>콕 보내기</b><small>반대편에 노래 한 곡</small></span></button>
+        <button class="ftile f3 tap" data-go="cities"><span class="fi" data-ic="globe"></span><span class="fn">07:12</span><span><b>같은 시각 도시</b><small>나와 같은 시간의 음악</small></span></button>
+        <button class="ftile f4 tap" data-tab="comm"><span class="fi" data-ic="users"></span><span class="fn">1,095</span><span><b>깨어 있는 사람</b><small>함께 밤새는 중</small></span></button>
+      </div>
       <div class="hero">
         <div class="sky"></div><div class="sun"></div><div class="cloud"></div>
         <svg class="skyline" viewBox="0 0 390 120" preserveAspectRatio="none">
@@ -1203,29 +1254,29 @@ body{background:#e6e6ef;color:var(--ink)}
           <div class="sec"><h2 class="t2" id="hsongT">아침 7시 런던에 어울리는 곡</h2></div>
           <div class="glass list js-songlist"></div>
         </div>
-        <div data-r style="--i:2">
+        <div class="h-more" data-r style="--i:2">
           <div class="sec"><h2 class="t2">지금 같은 시각의 도시 믹스</h2><button class="more tap" data-go="cities">전체 보기 ›</button></div>
           <div class="carousel" id="mixes"></div>
         </div>
-        <div data-r style="--i:3">
+        <div class="h-more" data-r style="--i:3">
           <div class="sec"><h2 class="t2">최근 들은 곡</h2><button class="more tap" data-go="daylog">전체 보기 ›</button></div>
           <div id="recentPlayed"></div>
         </div>
-        <div data-r style="--i:3">
+        <div class="h-more" data-r style="--i:3">
           <div class="sec" style="margin-bottom:10px"><h2 class="t2">오늘의 무드</h2></div>
           <div class="mchips" id="mchips"></div>
           <div class="gtiles" id="gtiles"></div>
         </div>
-        <div data-r style="--i:3">
+        <div class="h-more" data-r style="--i:3">
           <div class="sec"><h2 class="t2">자주 듣는 노래</h2><span class="more">전체 보기 ›</span></div>
           <div class="carousel js-albums"></div>
         </div>
-        <div class="glass tap" data-r style="--i:4;padding:16px 20px;display:flex;align-items:center;gap:16px" data-go="daylog">
+        <div class="h-more glass tap" data-r style="--i:4;padding:16px 20px;display:flex;align-items:center;gap:16px" data-go="daylog">
           <span class="badge" data-ic="globe"></span>
           <div style="flex:1"><div class="hl">어제 들은 도시</div><div class="cap">런던 → 뉴욕 → 런던 · 19곡</div></div>
           <span style="color:var(--ink-3)" data-ic="chevron"></span>
         </div>
-        <div class="glass" data-r style="--i:5;padding:18px 20px">
+        <div class="h-more glass" data-r style="--i:5;padding:18px 20px">
           <div class="hl" style="font-weight:700;margin-bottom:8px">원하는 기능은 여기서 시작해요</div>
           <button class="link tap" style="width:100%;text-align:left" data-tab="time"><span class="badge s" data-ic="timer" data-sz="18"></span><span style="flex:1"><span class="callout" style="display:block">휴게 시간 음악</span><span class="lab muted">타임 플레이 탭으로 바로 가기</span></span><span class="chev" data-ic="chevron" data-sz="20"></span></button>
           <button class="link tap" style="width:100%;text-align:left" data-tab="my"><span class="badge s" data-ic="calendar" data-sz="18"></span><span style="flex:1"><span class="callout" style="display:block">근무 패턴 · 리듬</span><span class="lab muted">마이 › 근무표 입력</span></span><span class="chev" data-ic="chevron" data-sz="20"></span></button>
@@ -1971,8 +2022,8 @@ $('#scrub').addEventListener('pointerdown', e => { const r = e.currentTarget.get
 setInterval(() => { const hr = $('.js-hr'); hr.textContent = 62 + Math.round(Math.random() * 4); }, 2600);
 
 /* ---------- Tabs with springy bump ---------- */
-const TABS = [['home', '홈', 'home'], ['time', '타임', 'timer'], ['kok', '콕찌르기', 'hand'], ['comm', '커뮤니티', 'users'], ['my', '마이', 'user']];
-$('#tabs').innerHTML = TABS.map(([id, lab, ic]) => `<button class="tab" data-t="${id}" aria-label="${lab}">${id === 'my' ? '<span class="tav">B</span>' : svg(id === 'comm' ? 'globe' : ic, 26)}</button>`).join('');
+const TABS = [['home', '홈', 'home'], ['time', '휴게', 'timer'], ['kok', '콕', 'hand'], ['comm', '함께', 'users'], ['my', '마이', 'user']];
+$('#tabs').innerHTML = TABS.map(([id, lab, ic]) => `<button class="tab" data-t="${id}" aria-label="${lab}">${id === 'my' ? '<span class="tav">B</span>' : svg(id === 'comm' ? 'globe' : ic, 26)}<span class="tl">${lab}</span></button>`).join('');
 $('#puck').innerHTML = TABS.map(([id, , ic]) => `<span class="pi" data-p="${id}">${svg(ic)}</span>`).join('');
 $$('.tab').forEach(t => t.addEventListener('click', () => selectTab(t.dataset.t)));
 let bumpX = 39, bumpTarget = 39, activeTab = 'home', lastTab = 'home';
@@ -2629,6 +2680,7 @@ function enter(skip) { audio.play().catch(() => {}); audio.pause(); $('#splash')
 $('#start').addEventListener('click', () => enter());
 paintArt(); setSong(0); setHome('first'); renderRhythm(); syncPlay();
 if (location.hash === '#home') enter(true);
+window.__synco = { show, selectTab, openPlayer };
 })();
 </script>
 </body>
