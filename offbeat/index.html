@@ -1464,8 +1464,9 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .sentcard>.art{position:absolute;inset:0;border-radius:0}
 .sentcard .hd .av{position:relative;flex:none}
 .mact2 b{color:#111113}
-#phone{overflow:clip}
+
 .pk-recv .hd .newb2{margin-left:auto;height:24px;padding:0 9px;border-radius:999px;background:#111113!important;color:#fff!important;font:700 10px/24px "Space Grotesk",sans-serif!important;border:0!important}
+@media (min-width:501px){.phone{width:393px;height:852px;border-radius:55px;clip-path:inset(0 round 55px)}}
 </style>
 </head>
 <body>
@@ -2092,12 +2093,7 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
     <button class="mact2 tap" data-mact="guide"><span><b>템포 가이드 잠시 끄기</b><span>링을 숨기고 음악만 들어요</span></span><span data-ic="chevron" data-sz="16" style="color:#c8c8ce"></span></button>
     <button class="mact2 tap" data-mact="sleep"><span><b>수면 모드까지 타이머</b><span>18분 후 자동으로 멈춰요</span></span><span data-ic="chevron" data-sz="16" style="color:#c8c8ce"></span></button>
     <button class="mact2 tap" data-mact="share"><span><b>공유하기</b><span>지금 듣는 곡을 콕으로 보내요</span></span><span data-ic="chevron" data-sz="16" style="color:#c8c8ce"></span></button>
-    <div style="display:none"></div>
-  </div></div>
-    <a class="mact tap" id="amlink" href="https://music.apple.com/kr/" target="_blank" rel="noopener"><span data-ic="music" data-sz="20"></span>Apple Music에서 전곡 듣기</a>
-    <button class="mact tap" id="mKok"><span data-ic="hand" data-sz="20"></span>이 곡으로 콕 찌르기</button>
-    <button class="mact tap" id="mQueue"><span data-ic="queue" data-sz="20"></span>재생 목록 보기</button>
-    <button class="mact tap" id="mLike"><span data-ic="heart" data-sz="20"></span>좋아요</button>
+    <div style="display:none"><a class="mact tap" id="amlink" href="https://music.apple.com/kr/" target="_blank" rel="noopener"><span data-ic="music" data-sz="20"></span>Apple Music에서 전곡 듣기</a><button class="mact tap" id="mKok"><span data-ic="hand" data-sz="20"></span>이 곡으로 콕 찌르기</button><button class="mact tap" id="mQueue"><span data-ic="queue" data-sz="20"></span>재생 목록 보기</button><button class="mact tap" id="mLike"><span data-ic="heart" data-sz="20"></span>좋아요</button></div>
   </div></div>
 
   <!-- 콕 보내기 바 -->
