@@ -9,7 +9,7 @@
 <title>synco</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230b0b0c'/%3E%3Cpath d='M20 57A38 38 0 0 1 96 57Z' fill='%23D7FF3A'/%3E%3Cpath d='M30 63A38 38 0 0 0 106 63Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Offbeat — tokens from Figma "Offbeat v3 · 전체 화면" */
 :root{
@@ -1160,7 +1160,7 @@ body{background:#e6e6ef;color:var(--ink)}
 /* ===== v15 · POP & SIMPLE ===== */
 :root{--lime:#d7ff3a;--coral:#ff5a73;--sky:#7cc8ff;--lilac:#b9a6ff;--sun:#ffcf4a;--bgx:#f4f4ef;--pop-sh:0 3px 0 #111113}
 body{background:#e9e9e2}@media (max-width:500px){body{background:var(--bgx)}}
-.screen,.app{background:var(--bgx)}
+.screen{background:var(--bgx)}
 [data-s=home]{--fc:var(--lime)}[data-s=timeset],[data-s=time],[data-s=ret]{--fc:var(--sky)}[data-s=kok],[data-s=pokes],[data-s=inbox]{--fc:var(--coral)}[data-s=comm],[data-s=globe],[data-s=feed]{--fc:var(--lilac)}[data-s=my]{--fc:var(--sun)}[data-s=search],[data-s=cities],[data-s=daylog]{--fc:var(--lime)}
 .bigt h1,.bigh{font-size:40px;letter-spacing:-.05em;display:inline-flex;align-items:center;gap:8px}
 .bigt h1::after,.bigh::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--fc,var(--lime));box-shadow:0 0 0 2.5px #111113;transform:translateY(-10px)}
@@ -1200,6 +1200,272 @@ body{background:#e9e9e2}@media (max-width:500px){body{background:var(--bgx)}}
 .ftile .fn{position:absolute;right:14px;top:12px;font:700 13px/1 "Space Grotesk",var(--font);background:#fff;border:1.5px solid #111113;border-radius:99px;padding:5px 9px}
 .ftile.f1{background:var(--sky)}.ftile.f2{background:var(--coral)}.ftile.f3{background:var(--lime)}.ftile.f4{background:var(--lilac)}
 .fhead{margin:26px 20px 0;font:700 13px/1 var(--font);letter-spacing:.02em;color:#8e8e97}
+
+/* ===== v16 · World No.1 Radio wireframe GUI ===== */
+:root{--lime:#d7ff3a;--brk:#7cc8ff;--hr:#ff5a73;--lil:#b9a6ff;--org:#ffad73;--bgx:#fbfbfb;--edge2:rgba(17,17,19,.08);--card-sh:0 6px 22px rgba(17,17,19,.06)}
+body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
+.screen{background:#fbfbfb}
+.bigt h1,.bigh{font-family:"Space Grotesk",var(--font);font-size:40px;font-weight:700;letter-spacing:-.045em}
+.bigt h1::after,.bigh::after{width:11px;height:11px;background:var(--lime);box-shadow:0 0 0 2px #111113;transform:translateY(-12px)}
+.v-sub{font:400 13px/18px var(--font);color:#8e8e97;margin-top:2px}
+.krt{font:700 38px/1.1 var(--font);letter-spacing:-.04em;display:inline-flex;align-items:center;gap:10px}
+.krt::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot,var(--lime));box-shadow:0 0 0 2px #111113}
+.vcard{background:#fff;border:1px solid var(--edge2);border-radius:22px;box-shadow:var(--card-sh)}
+.vh{font:700 17px/24px var(--font);letter-spacing:-.04em;color:#111113}
+.vsec{display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px}
+.vsec h2{font:700 20px/1 "Space Grotesk",var(--font);letter-spacing:-.03em}
+.vsec .more{font:400 13px var(--font);color:#8e8e97}
+.lime-btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:999px;background:var(--lime);color:#111113;font:700 16px var(--font);letter-spacing:-.02em;border:0;box-shadow:none}
+.line-btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:999px;background:#fff;color:#111113;font:700 16px var(--font);border:1px solid rgba(17,17,19,.2)}
+.pillo{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(17,17,19,.2);background:#fff;font:500 12px var(--font);color:#111113;white-space:nowrap}
+.pillo.ink{background:#111113;color:#fff;border-color:#111113}.pillo.lime{background:var(--lime);border-color:var(--lime)}.pillo.skyp{background:var(--brk);border-color:var(--brk)}.pillo.gray{background:#ececef;border-color:#ececef;color:#555}
+.circbtn{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(17,17,19,.08);color:#111113;flex:none}
+.circbtn svg{width:22px;height:22px}
+.vrow{display:flex;align-items:center;gap:14px}
+.vrow .art{width:56px;height:56px;border-radius:12px;flex:none;overflow:hidden}
+.vrow .t{flex:1;min-width:0}.vrow .t b{display:block;font:500 16px/1.25 "Space Grotesk",var(--font);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vrow .t span{display:block;font:400 13px/18px var(--font);color:#8e8e97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kplay{width:44px;height:44px;border-radius:50%;background:#111113;color:#fff;display:grid;place-items:center;flex:none}
+.kplay svg{width:18px;height:18px}.kplay.limei{color:var(--lime)}
+.kplay.playing svg{display:none}.kplay.playing::before{content:"";width:12px;height:14px;background:linear-gradient(90deg,currentColor 0 4px,transparent 4px 8px,currentColor 8px)}
+
+/* ---- tab bar: black floating pill ---- */
+.tabbar{height:auto!important;padding:0 22px 30px!important;background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tabbar .tabbg,.tabbar .puck{display:none!important}
+.tabs{height:62px!important;background:#111113;border-radius:999px;padding:0 10px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:0!important;box-shadow:0 14px 30px rgba(17,17,19,.25)}
+.tab{flex:1;height:52px!important;background:none!important;box-shadow:none!important;color:#fff!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center!important;gap:4px;transform:none!important;position:relative;border-radius:0}
+.tab svg{width:20px!important;height:20px!important}
+.tab .tl{all:unset;display:block;font:500 10px/12px var(--font);color:#fff;letter-spacing:0;height:12px}
+.tab.on .tl{display:none}
+.tab.on::before{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px rgba(215,255,58,.55);left:50%;top:50%;transform:translate(-50%,-50%)}
+.tab.on svg,.tab.on .tav{position:relative;color:#111113;width:22px!important;height:22px!important}
+.tab .tav{width:22px;height:22px;font-size:10px;opacity:1!important;background:radial-gradient(circle at 35% 30%,#5b8d73,#1f3d33);color:#cfe;box-shadow:none!important;border-radius:50%}
+.tab.on .tav{background:radial-gradient(circle at 35% 30%,#5b8d73,#1f3d33);color:#cfe;box-shadow:0 0 0 2px #111113!important;position:relative}
+/* mini player: white card with progress line */
+.mini{background:#fff!important;border:1px solid var(--edge2)!important;box-shadow:0 8px 24px rgba(17,17,19,.1)!important;border-radius:18px;margin:0 14px 10px!important;height:64px}
+.mini #mtitle{font:500 15px "Space Grotesk",var(--font);letter-spacing:-.02em}
+.mini .play{background:transparent!important;color:#111113!important}
+.mini .prog{left:12px;right:auto;width:46%;bottom:2px;height:2px;background:transparent}.mini .prog i{background:#111113}
+
+/* ---- Together (comm) ---- */
+[data-s=comm] .awake2{margin:6px 0 0;position:relative}
+.awake2 .lab0{font:400 13px var(--font);color:#8e8e97}
+.awake2 .num{font:300 40px/1 "Space Grotesk",var(--font);letter-spacing:-.04em;margin-top:14px;display:flex;align-items:baseline;gap:4px}
+.awake2 .num em{font:400 14px var(--font);font-style:normal}
+.earthband{position:relative;height:170px;margin:10px -24px 0;overflow:hidden}
+.earthband svg{position:absolute;left:50%;top:0;transform:translateX(-50%);width:520px;height:520px}
+.earthband .glow{animation:ebl 3.2s ease-in-out infinite}
+@keyframes ebl{50%{opacity:.35}}
+.whochips{display:flex;gap:6px;flex-wrap:wrap}
+.whochips button{height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(17,17,19,.15);font:500 12px var(--font);background:#fff}
+.whochips button.on{border-color:transparent;color:#111113}
+.who svg{width:100%;height:auto;display:block;margin-top:14px;overflow:visible}
+.who .wfoot{font:500 13px var(--font);margin-top:12px}
+.who .wslider{height:12px;border-radius:6px;background:#ececef;margin-top:12px;position:relative}.who .wslider i{position:absolute;left:42%;width:18%;top:0;bottom:0;border-radius:6px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+
+/* ---- Poke ---- */
+.pair{border-radius:28px;overflow:hidden;position:relative;background:#2f4a6b}
+.pair .top{display:grid;grid-template-columns:1fr 1fr}
+.pair .half{padding:16px 14px 18px;position:relative;color:#fff;min-height:112px}
+.pair .me{background:linear-gradient(160deg,#211d45,#3a2f6b)}
+.pair .you{background:linear-gradient(170deg,#6eb0f5,#a8d4ff);text-align:center}
+.pair .half small{display:block;font:500 12px var(--font);opacity:.9}
+.pair .half .tm{display:block;font:300 32px/1.1 "Space Grotesk",var(--font);letter-spacing:-.03em;margin:4px 0 2px}
+.pair .you .tm{color:rgba(255,255,255,.9)}
+.pair .half .ic{position:absolute;right:14px;top:12px;opacity:.9}.pair .you .ic{left:14px;right:auto}
+.pair .half .ic svg{width:18px;height:18px}
+.pair .other{position:absolute;right:12px;top:12px;height:26px;padding:0 10px;border-radius:999px;background:#fff;color:#111113;font:500 12px var(--font)}
+.pair .skyl{height:150px;position:relative;background:linear-gradient(180deg,#a8d4ff 0,#7fa6cc 100%);overflow:hidden}
+.pair .skyl i{position:absolute;bottom:0;background:#30496a;border-top:2px solid #5d7ea4}
+.pair .skyl .lime-btn{position:absolute;left:14px;right:14px;bottom:16px;width:auto}
+.pair.mini2 .skyl{display:none}
+.pk-recv{padding:18px}
+.pk-recv .hd{display:flex;align-items:center;gap:10px}
+.pk-recv .gl{width:34px;height:34px;border-radius:50%;background:#f0f0f2;display:grid;place-items:center;color:#555}.pk-recv .gl svg{width:18px;height:18px}
+.pk-recv .hd b{display:block;font:500 16px var(--font)}.pk-recv .hd span{font:400 12px var(--font);color:#8e8e97}
+.pk-recv .newb2{margin-left:auto;height:24px;padding:0 9px;border-radius:999px;background:#111113;color:#fff;font:700 10px/24px "Space Grotesk"}
+.pk-recv p{font:500 15px/1.45 var(--font);margin:14px 0 12px}
+.sentlist .it{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #eee}.sentlist .it:last-child{border:0}
+.sentlist b{display:block;font:500 15px var(--font)}.sentlist span{font:400 12px var(--font);color:#8e8e97}
+.sentlist .pillo{margin-left:auto}
+.pnote{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+.pnote button{flex:none}
+.pnote button.on{background:#111113;color:#fff;border-color:#111113}
+.ntext{margin-top:12px;border:1px solid rgba(17,17,19,.12);border-radius:16px;background:#fff;padding:16px;min-height:100px;position:relative;font:400 16px/1.5 var(--font)}
+.ntext textarea{all:unset;width:100%;min-height:64px;display:block;white-space:pre-wrap}
+.ntext em{position:absolute;right:14px;bottom:10px;font:400 12px var(--font);color:#b0b0b8;font-style:normal}
+.songcard{border-top:1px solid #eee;background:#fff;padding:14px 14px 12px}
+.songcard .hint{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.pkbottom{position:absolute;left:24px;right:24px;bottom:40px;z-index:5}
+.citycards{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:4px 20px 14px}
+.citycard{flex:none;width:104px;border-radius:20px;background:#fff;border:1px solid var(--edge2);padding:10px;text-align:left;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.citycard i{display:block;height:54px;border-radius:12px;margin-bottom:10px}
+.citycard b{display:block;font:700 16px var(--font)}.citycard span{font:400 12px var(--font);color:#8e8e97}
+.citycard.on{border:2px solid #111113}
+.citycard.on::after{content:"✓";position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--lime);font:700 12px/22px var(--font);text-align:center}
+.pickrows .vrow{padding:10px;border-radius:18px}.pickrows .vrow.on{background:#eefcb8}
+.sentcard{margin:30px auto 0;width:300px;height:400px;border-radius:30px;overflow:hidden;position:relative;background:#0e0e12;color:#fff;box-shadow:0 20px 40px rgba(17,17,19,.25)}
+.sentcard .art svg,.sentcard .art img{width:100%;height:100%;object-fit:cover}
+.sentcard .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0f 0,rgba(11,11,15,.7) 30%,rgba(11,11,15,0) 60%)}
+.sentcard .hd{position:absolute;left:18px;right:18px;top:18px;display:flex;gap:10px;align-items:center}
+.sentcard .hd .av{width:34px;height:34px;border-radius:50%;overflow:hidden}
+.sentcard .hd b{font:700 12px var(--font);display:block}.sentcard .hd span{font:400 11px var(--font);opacity:.7}
+.sentcard .hd .lk{margin-left:auto;width:32px;height:32px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}.sentcard .hd .lk svg{width:16px;height:16px}
+.sentcard h3{position:absolute;left:0;right:0;top:92px;text-align:center;font:700 22px var(--font)}
+.sentcard .sub{position:absolute;left:0;right:0;top:128px;text-align:center;font:400 12px var(--font);opacity:.8}
+.sentcard .ctl{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:40px}
+.sentcard .ctl .p{width:56px;height:56px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
+.rtabs{display:flex;gap:18px;border-bottom:1px solid #eee;margin:14px 0 16px}
+.rtabs button{font:700 15px var(--font);color:#c0c0c6;padding:0 0 10px;border-bottom:2px solid transparent}
+.rtabs button.on{color:#111113;border-color:#111113}
+.kplay.lt{color:var(--lime)}
+
+/* ---- Break ---- */
+.bcard{display:flex;align-items:center;gap:14px;padding:16px;margin-top:16px}
+.bcard .ib{width:40px;height:40px;border-radius:12px;background:var(--brk);display:grid;place-items:center;color:#111}.bcard .ib svg{width:20px;height:20px}
+.bcard b{display:block;font:700 15px var(--font)}.bcard span{font:400 12px var(--font);color:#8e8e97}
+.bcard.hl{border:2px solid #111113}
+.ringwrap{position:relative;width:280px;height:280px;margin:18px auto 0}
+.ringwrap svg.rings{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ringwrap .knob{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #111113;margin:-8px 0 0 -8px}
+.vinyl{position:absolute;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1d1d1f 2px 4px);box-shadow:0 18px 40px rgba(17,17,19,.3);display:grid;place-items:center}
+.vinyl .art{width:72%;height:72%;border-radius:50%;overflow:hidden;outline:2px dashed rgba(255,255,255,.5);outline-offset:-8px}
+.vinyl .art svg,.vinyl .art img{width:100%;height:100%;object-fit:cover}
+.vinyl::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.spin .vinyl{animation:vspin 14s linear infinite}
+.paused .vinyl{animation-play-state:paused}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.bstat{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #e4e4e8;padding-top:16px;margin-top:22px}
+.bstat .l small,.bstat .r small{font:400 12px var(--font);color:#8e8e97;margin-right:6px}
+.bstat .l b{font:300 56px/1 "Space Grotesk",var(--font);letter-spacing:-.04em}
+.bstat .r b{font:300 34px/1 "Space Grotesk",var(--font);color:var(--hr)}.bstat .r em{font:400 12px var(--font);font-style:normal;color:#8e8e97;margin-left:4px}
+.bctl{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.bctl .play{width:72px!important;height:72px!important;background:#111113!important;color:#fff!important}
+.bctl .ic{width:32px;height:32px;display:grid;place-items:center}.bctl .ic svg{width:22px;height:22px}
+.hlist{padding:14px 16px;margin-top:22px}
+.hlist .hd{display:flex;justify-content:space-between;font:700 13px var(--font);margin-bottom:8px}.hlist .hd span{font-weight:400;color:#8e8e97;font-size:12px}
+.hlist .vrow{padding:8px 0}.hlist .vrow .art{width:48px;height:48px;border-radius:50%}
+.hlist .vrow .t b{font:700 18px "Space Grotesk",var(--font)}
+.btoast{position:absolute;left:50%;bottom:142px;transform:translate(-50%,20px);opacity:0;z-index:40;background:#111113;color:#fff;border-radius:999px;height:36px;padding:0 14px 0 8px;display:flex;align-items:center;gap:8px;font:500 12px var(--font);white-space:nowrap;transition:.4s var(--ease);pointer-events:none}
+.btoast.on{opacity:1;transform:translate(-50%,0)}
+.btoast i{width:20px;height:20px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:#111}.btoast i svg{width:12px;height:12px}
+.bset .topbar2{display:flex;align-items:center;justify-content:center;position:relative;height:48px;margin-top:2px}
+.bset .topbar2 .circbtn{position:absolute;left:0}
+.bset .topbar2 b{font:700 17px var(--font)}
+.bbig{text-align:center;margin-top:18px}
+.bbig small{font:400 13px var(--font);color:#8e8e97}
+.bbig .n{font:300 96px/1 "Space Grotesk",var(--font);letter-spacing:-.05em;margin-top:6px}.bbig .n em{font:500 22px var(--font);font-style:normal;margin-left:4px}
+.bbig .rng{margin-top:10px;font:400 13px var(--font);color:#8e8e97;display:flex;justify-content:center;align-items:center;gap:10px}
+.ruler{margin-top:18px;border:1px solid var(--edge2);border-radius:18px;background:#fff;height:100px;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+.ruler .track{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:flex-end;padding-bottom:30px;will-change:transform}
+.ruler .tk{width:10px;flex:none;position:relative}
+.ruler .tk::before{content:"";position:absolute;left:50%;bottom:0;width:1.5px;height:14px;background:#bbb}
+.ruler .tk.m::before{height:30px;background:#333}
+.ruler .tk span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font:400 11px var(--font);color:#8e8e97}
+.ruler .ptr{position:absolute;left:50%;top:14px;bottom:26px;width:2px;background:#111113;margin-left:-1px}
+.ruler .ptr::before{content:"";position:absolute;top:-8px;left:-8px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #111113}
+.ruler .fillbar{position:absolute;left:0;width:50%;bottom:24px;height:4px;border-radius:2px;background:var(--brk)}
+.ruler .fade{position:absolute;inset:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 82%,#fff);pointer-events:none}
+.rhint{text-align:center;font:400 11px var(--font);color:#8e8e97;margin-top:8px}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.qgrid button{height:44px;border-radius:999px;border:1px solid rgba(17,17,19,.2);background:#fff;font:500 14px var(--font)}
+.qgrid button.on{background:#111113;color:#fff;border-color:#111113}
+.qgrid.off button{opacity:.35;pointer-events:none}.qgrid.off button.on{background:#999;border-color:#999}
+.autorow{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:14px}
+.autorow b{display:block;font:700 14px var(--font)}.autorow span{font:400 12px var(--font);color:#8e8e97}
+.sw{width:50px;height:30px;border-radius:15px;background:#e4e4e8;position:relative;flex:none;transition:.3s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:.3s var(--spring)}
+.sw.on{background:#111113}.sw.on::after{left:22px}
+.orb{width:200px;height:200px;margin:60px auto 0;border-radius:50%;background:rgba(124,200,255,.14);border:1px solid rgba(124,200,255,.3);display:grid;place-items:center}
+.orb>div{width:148px;height:148px;border-radius:50%;background:rgba(124,200,255,.3);display:grid;place-items:center}
+.orb>div>div{width:96px;height:96px;border-radius:50%;background:var(--brk);display:grid;place-items:center;box-shadow:0 10px 26px rgba(124,200,255,.6);animation:orbp 2s ease-in-out infinite}
+.orb svg{width:30px;height:30px}
+@keyframes orbp{50%{transform:scale(1.06)}}
+.retc{text-align:center}.retc h2{font:700 24px var(--font);margin-top:28px;letter-spacing:-.03em}.retc p{font:400 14px/1.5 var(--font);color:#8e8e97;margin-top:8px}
+.retc .chips{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.bkstats{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f2f4;border-radius:16px;padding:14px 16px;margin:14px 0}
+.bkstats small{font:400 11px var(--font);color:#8e8e97;display:block}.bkstats b{font:400 22px "Space Grotesk",var(--font)}
+.bkstats div:nth-child(2){text-align:center}.bkstats div:nth-child(3){text-align:right}
+
+/* ---- Player (D' size rings) ---- */
+.player .bg,.player .pcover,.player .pshade,.player .pchips,.player .ppanels,.player .psub,.player .times,.player .ctrls2,.player .sleeplab{display:none!important}
+.player{background:#fbfbfb!important;color:#111113}
+.player .inner{padding:54px 24px 30px!important}
+.np-top{display:flex;align-items:center;gap:8px}
+.np-top .c{flex:1;text-align:center}.np-top .c b{display:block;font:700 14px var(--font)}.np-top .c span{font:400 11px var(--font);color:#8e8e97}
+.np-title{text-align:center;margin-top:16px}
+.np-title h1{font:700 28px/1.15 "Space Grotesk",var(--font)!important;letter-spacing:-.03em;color:#111113!important}
+.np-title .a{font:500 14px "Space Grotesk",var(--font);color:#8e8e97;margin-top:4px}
+.np-title .pillo{margin-top:12px;border:0;background:var(--lime);font-weight:700}
+.np-title .pillo::before{content:"";width:8px;height:8px;border-radius:50%;background:#111113}
+.np-hint{text-align:right;font:400 10px var(--font);color:#8e8e97;margin-top:8px}
+.np-disc{position:relative;width:264px;height:264px;margin:6px auto 0}
+.np-disc .dash{position:absolute;inset:0;border-radius:50%;border:1.5px dashed #111113;transition:border-color .4s}
+.np-disc .vinyl{inset:22px}
+.np-disc .hr{position:absolute;left:50%;top:50%;width:var(--hs,92px);height:var(--hs,92px);border-radius:50%;border:3px solid var(--hr);transform:translate(-50%,-50%);transition:width .6s var(--spring),height .6s var(--spring);box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.np-bpm{border-top:1px solid #e4e4e8;margin-top:18px;padding-top:10px;display:flex;justify-content:space-between;align-items:flex-start}
+.np-bpm small{font:400 11px var(--font);color:#8e8e97;display:block}
+.np-bpm .v{font:300 48px/1 "Space Grotesk",var(--font);color:var(--hr);margin-top:6px}.np-bpm .v em{font:400 12px var(--font);color:#8e8e97;font-style:normal;margin-left:6px}
+.np-bpm .r{text-align:right}.np-bpm .r small{margin-top:6px}
+.np-bpm .pillo{border:0;background:var(--lime);font-weight:700}.np-bpm .pillo.slow{background:var(--brk)}
+.player .scrub{margin-top:22px!important;height:3px!important;background:#e4e4e8!important}
+.player .scrub i{background:#111113!important}.player .scrub b{background:#fff!important;border:2px solid #111113;width:14px!important;height:14px!important}
+.np-times{display:flex;justify-content:space-between;font:400 11px var(--font);color:#8e8e97;margin-top:8px}
+.np-ctl{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.np-ctl .ic{width:36px;height:36px;display:grid;place-items:center;color:#111113}.np-ctl .ic.g{color:#8e8e97}.np-ctl .ic svg{width:24px;height:24px}
+.np-ctl .play{width:72px!important;height:72px!important;background:#111113!important;color:#fff!important}
+.np-next{display:flex;justify-content:center;margin-top:16px}
+.npt{position:absolute;left:50%;top:50px;transform:translate(-50%,-10px);opacity:0;z-index:5;background:#111113;color:#fff;border-radius:999px;height:34px;padding:0 14px 0 8px;display:flex;align-items:center;gap:8px;font:500 12px var(--font);white-space:nowrap;transition:.4s var(--ease);pointer-events:none}
+.npt.on{opacity:1;transform:translate(-50%,0)}.npt i{width:20px;height:20px;border-radius:50%;background:var(--hr);display:grid;place-items:center;color:#fff}.npt i svg{width:12px;height:12px}
+#moreSheet .sheet{background:#fff}
+.mact2{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 0;border-bottom:1px solid #eee;text-align:left}
+.mact2 b{display:block;font:500 15px var(--font)}.mact2 span{font:400 12px var(--font);color:#8e8e97}
+
+/* ---- My ---- */
+.bio{padding:18px}
+.bio .hd{display:flex;align-items:center;gap:6px}.bio .hd b{flex:1;font:700 17px var(--font)}
+.bio .seg button{height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(17,17,19,.15);font:500 12px var(--font);background:#fff}
+.bio .seg button.on{background:var(--lime);border-color:var(--lime)}
+.bio .big{display:flex;align-items:baseline;gap:4px;margin-top:14px}.bio .big b{font:300 36px/1 "Space Grotesk"}.bio .big small{font:400 13px var(--font);color:#8e8e97;margin-right:4px}
+.bio .bars{display:flex;justify-content:space-between;align-items:flex-end;height:96px;margin-top:16px;position:relative}
+.bio .bars::before{content:"";position:absolute;left:0;right:0;top:30%;border-top:1px dashed #d8d8de}
+.bio .bar{width:30px;height:100%;border-radius:9px;background:#eeeef1;position:relative;display:flex;align-items:flex-end}
+.bio .bar i{width:100%;border-radius:9px;background:#c7aee8;transition:height .8s var(--spring)}
+.bio .bar.top i{background:var(--org)}
+.bio .days{display:flex;justify-content:space-between;margin-top:8px}.bio .days span{width:30px;text-align:center;font:400 12px var(--font);color:#8e8e97}.bio .days span.on{color:#111;font-weight:700}
+.bio .note{font:400 13px var(--font);color:#8e8e97;margin-top:12px}
+.route2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.route2 .pillo.lime{font-weight:700}
+.route2 i{color:#b8b8bf;font-style:normal;font-size:12px}
+.records{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.records button{display:flex;flex-direction:column;align-items:center;gap:10px;font:500 13px var(--font)}
+.records .disc{width:92px;height:92px;border-radius:50%;overflow:hidden;position:relative;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.records .disc .art{border-radius:0;width:100%;height:100%}
+.records .disc.one{display:block}.records .disc.one .art{width:100%;height:100%}
+.shiftc{padding:18px}.shiftc .hd{display:flex;align-items:center;justify-content:space-between}.shiftc b{font:700 17px var(--font)}
+.shiftc .segs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}.shiftc .segs i{height:6px;border-radius:3px;background:#ececef}.shiftc .segs i.on{background:var(--lime)}
+.setlist{padding:4px 16px}.setlist .it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f2;width:100%;text-align:left}.setlist .it:last-child{border:0}
+.setlist .ib{width:36px;height:36px;border-radius:50%;background:#f4fbd9;display:grid;place-items:center}.setlist .ib svg{width:18px;height:18px}
+.setlist b{flex:1;font:500 15px var(--font)}.setlist span{font:400 13px var(--font);color:#8e8e97}.setlist .ch{color:#c8c8ce}
+.mylist .vrow{padding:10px 0;border-bottom:1px solid #f0f0f2}.mylist .vrow:last-child{border:0}
+.mylist .vrow .art{width:48px;height:48px;border-radius:10px}
+.mylist .vrow .t b{font:500 15px var(--font)}
+.mylist h3{font:700 16px var(--font);margin:18px 0 8px}
+.btn,.btn.sp-btn{box-shadow:none!important;border-radius:999px}
+.ftile{border:1px solid rgba(17,17,19,.06);box-shadow:0 6px 18px rgba(17,17,19,.06)}.ftile:active{transform:scale(.97);box-shadow:none}
+.ftile .fn{border:0}
+.chip,.chip.glassy,.mchips button,.filt button,.moods button,.fchips button,.quick button,.ghostbtn,.sugg button,.rchip{border:1px solid rgba(17,17,19,.15)!important}
+.mchips button.on,.filt button.on,.moods button.on,.fchips button.on,.quick button.on{background:#111113!important;color:#fff!important}
+.step b{background:#111113!important;color:var(--lime)!important;box-shadow:none}
+.glass{border:1px solid var(--edge2);background:#fff}
+.dock .mini{margin-bottom:10px!important}
+.player.paused .vinyl{animation-play-state:paused}
+
+.records .disc .art{display:block}
+.sentcard>.art{position:absolute;inset:0;border-radius:0}
+.sentcard .hd .av{position:relative;flex:none}
+.mact2 b{color:#111113}
+#phone{overflow:clip}
+.pk-recv .hd .newb2{margin-left:auto;height:24px;padding:0 9px;border-radius:999px;background:#111113!important;color:#fff!important;font:700 10px/24px "Space Grotesk",sans-serif!important;border:0!important}
 </style>
 </head>
 <body>
@@ -1350,6 +1616,147 @@ body{background:#e9e9e2}@media (max-width:500px){body{background:var(--bgx)}}
     </section>
 
     <!-- D1 커뮤니티 -->
+
+    <!-- ===== v16 Break ===== -->
+    <section class="screen" data-s="brk" data-nomini>
+      <div class="pad">
+        <div class="bigt" data-r><h1>Break</h1><button class="circbtn tap" id="bkX" aria-label="지금 복귀" data-ic="close"></button></div>
+        <p class="v-sub" data-r>휴게 시간이 시작됐어요 · 새벽 1:30</p>
+        <button class="vcard bcard tap" data-go="brkset" data-r style="--i:1;width:100%;text-align:left" id="bkCard"><span class="ib" data-ic="timer"></span><span style="flex:1"><b id="bkRange">휴게 30분 · 01:30 – 02:00</b><span id="bkRangeS">눌러서 쉴 시간 조정하기</span></span><span data-ic="chevron" data-sz="18" style="color:#b0b0b8"></span></button>
+        <div class="ringwrap spin" id="bkRing" data-r style="--i:2">
+          <svg class="rings" viewBox="0 0 280 280"><circle cx="140" cy="140" r="132" fill="none" stroke="#ececef" stroke-width="8"/><circle id="bkArc" cx="140" cy="140" r="132" fill="none" stroke="var(--brk)" stroke-width="8" stroke-linecap="round" stroke-dasharray="829.4" stroke-dashoffset="0"/><circle cx="140" cy="140" r="112" fill="none" stroke="var(--hr)" stroke-width="4"/></svg>
+          <i class="knob" id="bkKnob" style="left:140px;top:8px"></i>
+          <div class="vinyl" style="inset:52px"><div class="art" id="bkArt" data-art="0"></div></div>
+        </div>
+        <div class="bstat" data-r style="--i:3"><div class="l"><small>남은 휴게</small><b id="bkLeft">27:42</b></div><div class="r"><small>심박</small><b class="js-hr2">68</b><em>bpm</em></div></div>
+        <div class="bctl" data-r style="--i:3"><button class="pillo tap" id="bkPlus">+5분 연장</button><button class="ic tap" data-prev aria-label="이전 곡" data-ic="prev"></button><button class="play playing js-play" aria-label="재생"></button><button class="ic tap" data-next aria-label="다음 곡" data-ic="next"></button><button class="pillo tap" id="bkBack">지금 복귀</button></div>
+        <div class="vcard hlist" data-r style="--i:4">
+          <div class="hd">좋아하는 곡 하이라이트<span>8곡 · 30분</span></div>
+          <div class="vrow tap" data-song="16"><div class="art" data-art="16"></div><div class="t"><b>Square (2017)</b><span>다음 곡</span></div><button class="kplay js-play" data-song="16" data-ic="play"></button></div>
+          <div class="vrow tap" data-song="0"><div class="art" data-art="0"></div><div class="t"><b>Here Comes the Sun</b><span>하이라이트 0:52</span></div><button class="kplay js-play" data-song="0" data-ic="play"></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen bset" data-s="brkset" data-parent="brk" data-nodock>
+      <div class="pad">
+        <div class="topbar2" data-r><button class="circbtn tap" data-back aria-label="뒤로" data-ic="back"></button><b>쉴 시간 정하기</b></div>
+        <div class="bbig" data-r style="--i:1"><small id="bsLab">이번 휴게</small><div class="n"><span id="bsN">30</span><em>분</em></div>
+          <div class="rng"><span>01:30 시작</span><span>→</span><span class="pillo skyp" style="height:24px;font-weight:700" id="bsEnd">02:00 복귀</span></div></div>
+        <div class="ruler" id="ruler" data-r style="--i:2"><div class="fillbar" id="rfill"></div><div class="track" id="rtrack"></div><div class="fade"></div><div class="ptr"></div></div>
+        <p class="rhint" id="rhint">← 좌우로 밀어 1분 단위로 조정 →</p>
+        <p class="lab muted" style="margin-top:18px" data-r>간편 선택</p>
+        <div class="qgrid" id="qgrid" data-r><button data-m="5">5분</button><button data-m="10">10분</button><button data-m="15">15분</button><button data-m="30" class="on">30분</button><button data-m="45">45분</button><button data-m="60">60분</button></div>
+        <div class="vcard autorow" data-r><div style="flex:1"><b>근무표 기준으로 자동 설정</b><span id="autoS">끄면 직접 고른 시간으로 휴게가 시작돼요</span></div><button class="sw tap" id="bsAuto" aria-label="근무표 기준 자동"></button></div>
+      </div>
+      <div class="pkbottom"><button class="lime-btn tap" id="bsSave">이 시간으로 쉬기</button></div>
+    </section>
+
+    <section class="screen" data-s="brkret" data-nomini>
+      <div class="pad retc">
+        <div class="orb" data-r><div><div data-ic="watch"></div></div></div>
+        <h2 data-r style="--i:1">복귀할 시간이에요</h2>
+        <p data-r style="--i:1">손목 진동으로 알려드렸어요.<br>30분 동안 하이라이트 8곡을 들었어요.</p>
+        <div class="chips" data-r style="--i:2"><span class="pillo ink">평균 템포 82 → 96 BPM</span><button class="pillo tap" data-song="16">끝까지 재생</button></div>
+        <div style="margin-top:60px;display:grid;gap:12px;--i:3" data-r><button class="lime-btn tap" id="brWork">업무로 돌아가기</button><button class="line-btn tap" id="brSave">이 하이라이트 저장하기</button></div>
+      </div>
+    </section>
+
+    <!-- ===== v16 Poke ===== -->
+    <section class="screen" data-s="pk" data-nomini>
+      <div class="pad">
+        <div class="bigt" data-r><h1>Poke</h1><button class="circbtn tap" data-go="pokes" aria-label="받은 노래 돌려보기" data-ic="compass"></button></div>
+        <p class="v-sub" data-r>지금 낮을 사는 누군가에게 노래 한 곡</p>
+        <div class="pair" data-r style="--i:1;margin-top:14px">
+          <div class="top"><div class="half me"><span class="ic" data-ic="moon"></span><small style="margin-top:24px">나 · 서울</small><span class="tm">03:10</span><small>밤 · 야간 근무 중</small></div>
+            <div class="half you"><span class="ic" data-ic="sun"></span><button class="other tap" id="pkOther">다른 도시 ›</button><small style="margin-top:24px" class="js-pkcity">상대 · 뉴욕</small><span class="tm js-pktime">13:10</span><small class="js-pkmood">낮 · 점심 먹고 졸릴 때</small></div></div>
+          <div class="skyl" id="pkSky"><button class="lime-btn tap js-pkgo" data-go="pksend">뉴욕으로 콕 보내기</button></div>
+        </div>
+        <div class="vsec" data-r style="--i:2"><h2 style="display:flex;align-items:center;gap:8px">Received <span class="pillo lime" style="height:20px;padding:0 8px;font:700 11px var(--font)">12</span></h2><button class="more tap" data-go="pkin">전체 보기 ›</button></div>
+        <div style="display:grid;gap:14px;--i:2" id="pkRecv" data-r></div>
+        <div class="vsec" data-r style="--i:3"><h2>Sent</h2></div>
+        <div class="vcard sentlist" style="padding:4px 16px;--i:3" id="pkSent" data-r>
+          <div class="it"><div><b>뉴욕</b><span>Englishman In New York · Sting</span></div><span class="pillo gray" style="border:0">도착함</span></div>
+          <div class="it"><div><b>상파울루</b><span>The Girl from Ipanema · Stan Getz</span></div><span class="pillo lime" style="font-weight:700">들었어요 ♪</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-s="pksend" data-parent="pk" data-nodock>
+      <div class="pad">
+        <button class="circbtn tap" data-back aria-label="뒤로" data-ic="back" data-r></button>
+        <div class="bigt" data-r style="margin-top:10px"><h1>Poke</h1></div>
+        <h2 data-r style="font:700 26px 'Space Grotesk',var(--font);letter-spacing:-.03em;margin-top:2px">Send a Song</h2>
+        <div class="pair mini2 vcard" data-r style="--i:1;margin-top:16px;border-radius:24px">
+          <div class="top"><div class="half me" style="min-height:92px"><span class="ic" data-ic="moon"></span><small>나 · 서울</small><span class="tm">03:10</span><small>밤 · 야간 근무 중</small></div>
+            <div class="half you" style="min-height:92px"><span class="ic" data-ic="sun" style="left:auto;right:14px"></span><small class="js-pkcity">상대 · 뉴욕</small><span class="tm js-pktime">13:10</span><small class="js-pkmood">낮 · 점심 먹고 졸릴 때</small></div></div>
+          <div class="songcard"><div class="vrow"><div class="art js-pkart" data-art="2"></div><div class="t"><b class="js-pksong">Englishman In New York</b><span class="js-pkartist">Sting</span></div><button class="kplay js-play js-pkplay" data-song="2" data-ic="play"></button></div>
+            <div class="hint"><span class="pillo gray" style="border:0;background:#f2f2f4"><span data-ic="sun" data-sz="14"></span><span class="js-pkfit">뉴욕 오후 1:10에 어울리는 곡</span></span><button class="lab tap" id="pkChange" style="font-weight:500">다른 도시·곡 ›</button></div></div>
+        </div>
+        <div class="vsec" style="margin-top:24px" data-r><h2 style="font-size:17px">Add a Note</h2><span class="more">선택</span></div>
+        <div class="pnote" id="pnote" data-r><button class="pillo tap on">좋은 오후 보내요 ☀️</button><button class="pillo tap">점심 맛있게 먹었어요?</button><button class="pillo tap">오늘도 수고했어요</button></div>
+        <div class="ntext" data-r><textarea id="pkNote" maxlength="40" aria-label="한마디">밤샘 중인 서울에서, 좋은 오후 보내요</textarea><em id="pkCnt">19/40</em></div>
+      </div>
+      <div class="pkbottom"><button class="lime-btn tap js-pkgo" id="pkSend">뉴욕으로 콕 보내기</button></div>
+    </section>
+
+    <section class="screen" data-s="pksent" data-parent="pk" data-nodock>
+      <div class="pad">
+        <button class="circbtn tap" data-back aria-label="뒤로" data-ic="back"></button>
+        <div class="bigt" style="margin-top:10px"><h1>Poke</h1></div>
+        <div class="sentcard" data-r style="--i:1"><div class="art js-pkart" data-art="2"></div><div class="shade"></div>
+          <div class="hd"><div class="av art js-pkart" data-art="2"></div><div><b>SYNCO · 서울에서 온 콕</b><span class="js-pkarrive">뉴욕 오후 1:10 도착</span></div><span class="lk" data-ic="heart"></span></div>
+          <h3 id="pkSentNote">좋은 오후 보내요 ☀️</h3><p class="sub">♪ <span class="js-pksong">Englishman In New York</span> · <span class="js-pkartist">Sting</span></p>
+          <div class="ctl"><span data-ic="prev" data-sz="20"></span><button class="p tap js-play js-pkplay" data-song="2" data-ic="play"></button><span data-ic="next" data-sz="20"></span></div></div>
+        <p data-r style="--i:2;text-align:center;font:500 15px var(--font);margin-top:24px"><span class="js-pkcityname">뉴욕</span>에 이렇게 도착했어요</p>
+      </div>
+      <div class="pkbottom"><button class="lime-btn tap" id="pkOk">확인</button></div>
+    </section>
+
+    <section class="screen" data-s="pkin" data-parent="pk">
+      <div class="pad">
+        <div style="display:flex;justify-content:space-between;align-items:center" data-r><button class="circbtn tap" data-back aria-label="뒤로" data-ic="back"></button><span class="pillo ink" style="font-weight:700">3개 · 새 콕 1</span></div>
+        <h1 data-r style="font:700 26px 'Space Grotesk',var(--font);letter-spacing:-.03em;margin-top:22px">Received Pokes</h1>
+        <div class="rtabs" id="rtabs" data-r><button class="on" data-rt="all">전체</button><button data-rt="new">새 콕</button></div>
+        <div style="display:grid;gap:14px" id="pkInList"></div>
+      </div>
+    </section>
+
+    <!-- ===== v16 My ===== -->
+    <section class="screen" data-s="my2">
+      <div class="pad">
+        <div style="display:flex;justify-content:space-between;align-items:center" data-r><h1 class="krt">마이</h1><button class="circbtn tap" data-go="rhythm" aria-label="프로필" data-ic="user"></button></div>
+        <div class="vcard bio" data-r style="--i:1;margin-top:18px">
+          <div class="hd"><b>이번 주 바이오 리듬</b><div class="seg" id="bioSeg" style="display:flex;gap:4px"><button class="on" data-b="0">수면</button><button data-b="1">심박</button><button data-b="2">HRV</button></div></div>
+          <div class="big" id="bioBig"><b>6</b><small>h</small><b>12</b><small>m 평균 수면</small></div>
+          <div class="bars" id="bioBars"></div><div class="days"><span>월</span><span>화</span><span>수</span><span class="on">목</span><span>금</span><span>토</span><span>일</span></div>
+          <p class="note" id="bioNote">가장 길게 잔 목요일에 들은 곡 · Slow Tide</p>
+        </div>
+        <div class="vsec" data-r style="--i:2"><h2 style="font:700 20px var(--font)">도시 이동 기록</h2><span data-ic="chevron" data-sz="18" style="color:#c8c8ce"></span></div>
+        <div class="route2" data-r style="--i:2"><span class="pillo lime">런던</span><i>→</i><span class="pillo">뉴욕</span><i>→</i><span class="pillo lime">런던</span><i>→</i><span class="pillo">도쿄</span></div>
+        <div class="vsec" data-r style="--i:3"><h2 style="font:700 20px var(--font)">나의 음악 기록</h2></div>
+        <div class="records" data-r style="--i:3">
+          <button class="tap" data-list="saved"><span class="disc"><span class="art" data-art="0"></span><span class="art" data-art="5"></span><span class="art" data-art="17"></span><span class="art" data-art="19"></span></span>저장한 플레이리스트</button>
+          <button class="tap" data-list="liked"><span class="disc one"><span class="art" data-art="16"></span></span>좋아요한 음악</button>
+          <button class="tap" data-list="recent"><span class="disc one"><span class="art" data-art="5"></span></span>최근 들은 음악</button>
+        </div>
+        <div class="vcard shiftc tap" data-go="shift" data-r style="--i:4;margin-top:26px"><div class="hd"><b>근무 패턴 · 자동 학습 중</b><span class="pillo">수정</span></div><div class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+        <div class="vcard setlist" data-r style="--i:4;margin-top:14px">
+          <button class="it tap" data-go="watch"><span class="ib" data-ic="watch"></span><b>워치 연동</b><span>연결됨</span><span class="ch" data-ic="chevron" data-sz="16"></span></button>
+          <button class="it tap" id="myAlert"><span class="ib" data-ic="bell"></span><b>알림 · 운전 중 보류</b><span>켜짐</span><span class="ch" data-ic="chevron" data-sz="16"></span></button>
+          <button class="it tap" data-snack="데이터는 기기 밖으로 나가지 않아요"><span class="ib" data-ic="user"></span><b>데이터 사용 동의</b><span class="ch" data-ic="chevron" data-sz="16"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-s="mylist" data-parent="my2">
+      <div class="pad">
+        <button class="circbtn tap" data-back aria-label="뒤로" data-ic="back" data-r></button>
+        <h1 class="krt" id="mlT" data-r style="font-size:30px;margin-top:22px">저장한 플레이리스트</h1>
+        <div id="mlBody" data-r style="--i:1"></div>
+      </div>
+    </section>
+
     <section class="screen" data-s="comm">
       <div class="pad stack">
         <div class="bigt" data-r><h1>Awake</h1><button class="ib2 tap" data-go="globe" aria-label="지도" data-ic="globe"></button></div>
@@ -1656,30 +2063,37 @@ body{background:#e9e9e2}@media (max-width:500px){body{background:var(--bgx)}}
   <!-- C1 플레이어 -->
   <div class="player playing" id="player">
     <div class="bg"></div><div class="pcover" id="pcover"></div>
-    <div class="pimg art" id="bigart" data-art="0"></div>
+    
     <div class="pshade"></div>
     <div class="inner">
-      <div class="ptop"><button class="rb tap" data-close aria-label="닫기" data-ic="down"></button><div class="c"><b class="callout" style="font-size:16px">지금 재생 중</b><div class="lab" style="opacity:.7" id="ptopS">런던 · 오전 7:12</div></div><button class="rb tap" id="pmore" aria-label="더보기" data-ic="more"></button></div>
-      <div class="pbody">
-        <div class="pchips"><span class="pchip" id="pcity">런던 추천곡</span><span class="pchip" id="pstate">미리듣기 30초</span></div>
-        <h1 class="ptitle" id="ptitle">Here Comes the Sun</h1>
-        <div class="psub"><span id="partist">The Beatles</span><span id="tleft">-0:30</span></div>
+        <div class="npt" id="npt"><i data-ic="heart" data-sz="12"></i><span></span></div>
+        <div class="np-top"><button class="circbtn tap" data-close aria-label="닫기" data-ic="down"></button><div class="c"><b id="ptopS">런던 · 오전 7:14</b><span>함께 듣는 도시</span></div><button class="circbtn tap" id="npSearch" aria-label="검색" data-ic="search"></button><button class="circbtn tap" id="pmore" aria-label="더보기" data-ic="more"></button></div>
+        <div class="np-title"><h1 class="ptitle" id="ptitle">Here Comes the Sun</h1><div class="a" id="partist">The Beatles</div><span class="pillo" id="pcity">런던 인기곡</span></div>
+        <p class="np-hint">원이 클수록 템포가 빨라요</p>
+        <div class="np-disc" id="npDisc"><span class="dash"></span><div class="vinyl"><div class="art" id="bigart" data-art="0"></div></div><span class="hr"></span></div>
+        <div class="np-bpm"><div><small>지금 심박 · Apple Watch</small><div class="v"><b class="js-hr" style="font-weight:300">64</b><em>bpm</em></div></div><div class="r"><span class="pillo" id="npBadge">↑ 심박보다 빠른 곡</span><small id="npBadgeS">다음 곡은 더 빨라져요</small></div></div>
         <div class="scrub" id="scrub"><i></i><b></b></div>
-        <div class="times"><span id="tcur">0:00</span><span id="tnext"><span id="ptoast">다음 곡 · Les Champs-Élysées</span></span></div>
-        <div class="ppanels">
+        <div class="np-times"><span id="tcur">0:00</span><span id="tleft">-0:30</span></div>
+        <div class="np-ctl"><button class="ic g tap" aria-label="반복" data-ic="repeat"></button><button class="ic tap" data-prev aria-label="이전 곡" data-ic="prev"></button><button class="play bigp playing js-play" aria-label="재생"></button><button class="ic tap" data-next aria-label="다음 곡" data-ic="next"></button><button class="ic g tap" aria-label="셔플" data-ic="shuffle"></button></div>
+        <div class="np-next"><span class="pillo" id="tnext"><span id="ptoast">다음 곡 · 템포가 조금 올라가요 ↑</span></span></div>
+        <div style="display:none"><span class="pchip" id="pstate">미리듣기 30초</span><div class="ppanels">
           <div class="ppanel" id="volp"><div class="ph"><span data-ic="volume" data-sz="20"></span>볼륨<em id="volv">80%</em></div><div class="vmeter" id="vmeter" role="slider" aria-label="볼륨" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"></div></div>
-          <div class="ppanel"><div class="ph"><span data-ic="heart" data-sz="20"></span>몸 리듬<em><b class="js-hr">64</b> bpm</em></div><div class="bars" id="bars"></div><div class="ptempo">곡 템포 <b id="tempo">보통</b></div></div>
-        </div>
-        <div class="ctrls2"><button class="rb lg tap" id="sleepT" aria-label="수면 타이머" data-ic="timer" data-sz="24"></button><button class="rb md tap" data-prev aria-label="이전 곡" data-ic="prev" data-sz="24"></button><button class="play bigp playing js-play" style="width:84px;height:84px" aria-label="재생"></button><button class="rb md tap" data-next aria-label="다음 곡" data-ic="next" data-sz="24"></button><button class="rb lg tap" id="pqueue" aria-label="재생 목록" data-ic="queue" data-sz="24"></button></div>
-        <p class="sleeplab" id="sleepL"></p>
+          <div class="ppanel"><div class="ph"><span data-ic="heart" data-sz="20"></span>몸 리듬<em><b class="js-hr-old">64</b> bpm</em></div><div class="bars" id="bars"></div><div class="ptempo">곡 템포 <b id="tempo">보통</b></div></div>
+        </div><div class="ctrls2"><button class="rb lg tap" id="sleepT" aria-label="수면 타이머" data-ic="timer" data-sz="24"></button><button class="rb md tap" data-x aria-label="이전 곡" data-ic="prev" data-sz="24"></button><button class="play bigp playing " style="width:84px;height:84px" aria-label="재생"></button><button class="rb md tap" data-x aria-label="다음 곡" data-ic="next" data-sz="24"></button><button class="rb lg tap" id="pqueue" aria-label="재생 목록" data-ic="queue" data-sz="24"></button></div><p class="sleeplab" id="sleepL"></p></div>
       </div>
-    </div>
   </div>
 
   <!-- 플레이어 더보기 -->
-  <div class="sheetwrap" id="moreSheet"><div class="scrim" data-close-sheet></div><div class="sheet white">
+  <div class="sheetwrap" id="moreSheet"><div class="scrim" data-close-sheet></div><div class="sheet white" style="background:#fff;padding:10px 24px 34px">
     <div class="grab"></div>
-    <div class="row" style="padding:0 0 12px"><div class="art" id="moreArt" data-art="0" style="width:56px;height:56px;border-radius:10px"></div><div class="txt"><span class="hl" id="moreT">Here Comes the Sun</span><span class="cap" id="moreA">The Beatles</span></div></div>
+    <div style="padding:4px 0 10px"><b id="moreT" style="font:700 20px 'Space Grotesk',var(--font)">Here Comes the Sun</b><p class="v-sub"><span id="moreA">The Beatles</span> · 하이라이트 0:48</p><div class="art" id="moreArt" data-art="0" style="display:none"></div></div>
+    <button class="mact2 tap" data-mact="save"><span><b>하이라이트로 저장</b><span>Mine에 이 구간을 담아요</span></span><span data-ic="chevron" data-sz="16" style="color:#c8c8ce"></span></button>
+    <button class="mact2 tap" data-mact="peek"><span><b>다음 곡 템포 미리 보기</b><span>심박 대비 빠른지 느린지 확인</span></span><span data-ic="chevron" data-sz="16" style="color:#c8c8ce"></span></button>
+    <button class="mact2 tap" data-mact="guide"><span><b>템포 가이드 잠시 끄기</b><span>링을 숨기고 음악만 들어요</span></span><span data-ic="chevron" data-sz="16" style="color:#c8c8ce"></span></button>
+    <button class="mact2 tap" data-mact="sleep"><span><b>수면 모드까지 타이머</b><span>18분 후 자동으로 멈춰요</span></span><span data-ic="chevron" data-sz="16" style="color:#c8c8ce"></span></button>
+    <button class="mact2 tap" data-mact="share"><span><b>공유하기</b><span>지금 듣는 곡을 콕으로 보내요</span></span><span data-ic="chevron" data-sz="16" style="color:#c8c8ce"></span></button>
+    <div style="display:none"></div>
+  </div></div>
     <a class="mact tap" id="amlink" href="https://music.apple.com/kr/" target="_blank" rel="noopener"><span data-ic="music" data-sz="20"></span>Apple Music에서 전곡 듣기</a>
     <button class="mact tap" id="mKok"><span data-ic="hand" data-sz="20"></span>이 곡으로 콕 찌르기</button>
     <button class="mact tap" id="mQueue"><span data-ic="queue" data-sz="20"></span>재생 목록 보기</button>
@@ -2022,8 +2436,8 @@ $('#scrub').addEventListener('pointerdown', e => { const r = e.currentTarget.get
 setInterval(() => { const hr = $('.js-hr'); hr.textContent = 62 + Math.round(Math.random() * 4); }, 2600);
 
 /* ---------- Tabs with springy bump ---------- */
-const TABS = [['home', '홈', 'home'], ['time', '휴게', 'timer'], ['kok', '콕', 'hand'], ['comm', '함께', 'users'], ['my', '마이', 'user']];
-$('#tabs').innerHTML = TABS.map(([id, lab, ic]) => `<button class="tab" data-t="${id}" aria-label="${lab}">${id === 'my' ? '<span class="tav">B</span>' : svg(id === 'comm' ? 'globe' : ic, 26)}<span class="tl">${lab}</span></button>`).join('');
+const TABS = [['home', 'Home', 'home'], ['brk', 'Break', 'timer'], ['pk', 'Poke', 'hand'], ['comm', 'Together', 'users'], ['my2', 'My', 'user']];
+$('#tabs').innerHTML = TABS.map(([id, lab, ic]) => `<button class="tab" data-t="${id}" aria-label="${lab}">${id === 'my2' ? '<span class="tav">B</span>' : svg(id === 'comm' ? 'globe' : ic, 26)}<span class="tl">${lab}</span></button>`).join('');
 $('#puck').innerHTML = TABS.map(([id, , ic]) => `<span class="pi" data-p="${id}">${svg(ic)}</span>`).join('');
 $$('.tab').forEach(t => t.addEventListener('click', () => selectTab(t.dataset.t)));
 let bumpX = 39, bumpTarget = 39, activeTab = 'home', lastTab = 'home';
@@ -2032,7 +2446,7 @@ function bumpPath(cx) {
   return `M0 ${top + 18}Q0 ${top} 18 ${top}H${cx - r - 18}C${cx - r + 2} ${top} ${cx - r + 4} ${top - 22} ${cx} ${top - 22}C${cx + r - 4} ${top - 22} ${cx + r - 2} ${top} ${cx + r + 18} ${top}H${w - 18}Q${w} ${top} ${w} ${top + 18}V96H0Z`;
 }
 (function anim() { bumpX += (bumpTarget - bumpX) * (reduce ? 1 : .16); $('#bump').setAttribute('d', bumpPath(bumpX)); requestAnimationFrame(anim); })();
-function selectTab(id) { if (id === 'kok' && !kokSeen && !$('[data-s=kok]').classList.contains('on')) { $('#kokInfo').classList.add('on'); return; } lastTab = activeTab = id; show(id === 'time' && !timeRunning ? 'timeset' : id); }
+function selectTab(id) { id = ({ time: 'brk', timeset: 'brk', kok: 'pk', my: 'my2' })[id] || id; lastTab = activeTab = id; show(id); }
 function markTab(id) {
   const idx = TABS.findIndex(t => t[0] === id); const w = $('#tabs').offsetWidth / 5; if (idx < 0) return;
   $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === id));
@@ -2042,6 +2456,7 @@ function markTab(id) {
 
 /* ---------- Screens ---------- */
 function show(id) {
+  id = ({ time: 'brk', timeset: 'brkset', ret: 'brkret', kok: 'pk', inbox: 'pkin', my: 'my2' })[id] || id;
   let target;
   $$('.screen').forEach(s => {
     const on = s.dataset.s === id; if (on) target = s;
@@ -2053,7 +2468,7 @@ function show(id) {
   $('#dock').classList.toggle('nomini', !!(target && target.hasAttribute('data-nomini')));
   $('#status').classList.toggle('light', id === 'lock'); if (id !== 'lock' && typeof laTimer !== 'undefined') { clearInterval(laTimer); }
   if (id !== 'globe') cancelAnimationFrame(gRAF); if (id !== 'pokes' && typeof wRAF !== 'undefined') cancelAnimationFrame(wRAF);
-  const tabFor = { home: 'home', cities: 'home', search: 'home', daylog: 'home', time: 'time', timeset: 'time', ret: 'time', comm: 'comm', kok: 'kok', inbox: 'kok', pokes: 'kok', globe: 'comm', feed: 'comm', my: 'my', rhythm: 'my', shift: 'my' }[id];
+  const tabFor = { home: 'home', cities: 'home', search: 'home', daylog: 'home', brk: 'brk', brkset: 'brk', brkret: 'brk', comm: 'comm', pk: 'pk', pksend: 'pk', pksent: 'pk', pkin: 'pk', pokes: 'pk', globe: 'comm', feed: 'comm', my2: 'my2', mylist: 'my2', rhythm: 'my2', shift: 'my2' }[id];
   if (tabFor) markTab(tabFor);
   $('#sendbar').classList.toggle('on', id === 'kok');
   onEnter[id] && onEnter[id]();
@@ -2680,6 +3095,214 @@ function enter(skip) { audio.play().catch(() => {}); audio.pause(); $('#splash')
 $('#start').addEventListener('click', () => enter());
 paintArt(); setSong(0); setHome('first'); renderRhythm(); syncPlay();
 if (location.hash === '#home') enter(true);
+
+/* ===================== v16 · wireframe GUI logic ===================== */
+(function v16() {
+  const art = i => `<div class="art" data-art="${i}"></div>`;
+  const fmt2 = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const hm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const toast = (el, msg, ms = 2600) => { el.querySelector('span').textContent = msg; el.classList.add('on'); clearTimeout(el.t); el.t = setTimeout(() => el.classList.remove('on'), ms); };
+  const btoast = document.createElement('div'); btoast.className = 'btoast'; btoast.innerHTML = `<i>${svg('check', 12)}</i><span></span>`; $('#phone').appendChild(btoast);
+
+  /* ---------- Together: earth band + Who's Awake chart ---------- */
+  const comm = $('[data-s=comm]');
+  if (comm) {
+    const aw = $('.awake', comm);
+    if (aw) {
+      const lights = Array.from({ length: 30 }, (_, k) => { const a = (k * 47) % 360 * Math.PI / 180, r = 60 + (k * 37) % 170; return `<circle class="glow" style="animation-delay:${(k % 5) * .5}s" cx="${260 + r * Math.cos(a)}" cy="${270 + r * Math.sin(a) * .5 - 60}" r="${2 + k % 3}" fill="#e9ff7a"/><circle cx="${260 + r * Math.cos(a)}" cy="${270 + r * Math.sin(a) * .5 - 60}" r="${8 + k % 4 * 2}" fill="#d7ff3a" opacity=".18"/>`; }).join('');
+      aw.outerHTML = `<div class="awake2" data-r style="--i:1"><span class="lab0">Awake Now</span><div class="num"><span class="js-count" data-to="1095" data-comma>0</span><em>명</em></div><p class="v-sub" style="margin-top:6px">같은 시간에 일하는, 비슷한 템포의 사람들</p>
+        <div class="earthband tap" data-go="globe"><svg viewBox="0 0 520 520"><defs><radialGradient id="eg" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#2f5a55"/><stop offset=".5" stop-color="#173336"/><stop offset="1" stop-color="#081416"/></radialGradient><radialGradient id="ea" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#9fd0ff" stop-opacity="0"/><stop offset=".95" stop-color="#bfe2ff" stop-opacity=".9"/><stop offset="1" stop-color="#e8f4ff" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="260" cy="260" r="258" fill="url(#ea)"/><circle cx="260" cy="260" r="240" fill="url(#eg)"/>
+        <path d="M120 120q60-40 120-10t90 40q-30 40-90 30t-80 30q-40-20-60-50z M300 70q70 10 110 60q-40 10-70-10t-40-50z M90 220q40-10 70 20t10 60q-50-10-80-80z" fill="#5d7f45" opacity=".85"/>
+        ${lights}</svg></div></div>`;
+    }
+    const ttl = $$('.sec .t2', comm);
+    ttl.forEach(h => { const m = { '깨어 있는 사람들의 무드': 'Night Moods', '직군 분포': "Who's Awake", '오늘 밤 함께 들은 곡': 'Played Tonight' }[h.textContent.trim()]; if (m) { h.textContent = m; h.style.fontFamily = '"Space Grotesk",var(--font)'; } });
+    const dist = $('#dist'); if (dist) {
+      const card = dist.closest('.glass');
+      const JOBS = [['간호', '#ffad73', 412, 1, '01:00'], ['물류', '#b9a6ff', 325, 3, '01:50'], ['편의점', '#f6d84a', 390, 9, '08:00'], ['대리운전', '#5aa2ff', 360, 0, '23:50']];
+      const curve = j => { const pts = []; for (let k = 0; k <= 12; k++) { const x = k / 12; let y; if (j === 0) y = .45 + .5 * Math.sin(Math.min(1, x * 1.6) * Math.PI / 2) - (x > .85 ? (x - .85) * 2.4 : 0); else if (j === 1) y = .2 + .7 * Math.exp(-Math.pow((x - .42) / .2, 2)); else if (j === 2) y = .35 + .05 * Math.sin(x * 6) + (x > .7 ? (x - .7) * 1.9 : 0); else y = .25 + .7 * Math.exp(-Math.pow((x - .3) / .16, 2)) - x * .1; pts.push([x, Math.max(.05, Math.min(.98, y))]); } return pts; };
+      const W = 300, Hh = 150;
+      const path = p => p.map(([x, y], k) => (k ? 'L' : 'M') + (24 + x * (W - 30)).toFixed(1) + ' ' + (Hh - y * (Hh - 16)).toFixed(1)).join(' ');
+      card.innerHTML = `<div class="who"><div class="whochips" id="whoC">${JOBS.map((j, k) => `<button class="tap${k ? '' : ' on'}" data-j="${k}" style="${k ? '' : 'background:' + j[1]}">${j[0]}</button>`).join('')}</div><svg id="whoS" viewBox="0 0 300 172"></svg><div class="wslider"><i></i></div><p class="wfoot" id="whoF"></p></div>`;
+      const draw = sel => {
+        const j = JOBS[sel], p = curve(sel), pk = p.reduce((a, b) => b[1] > a[1] ? b : a);
+        let g = '';
+        [400, 300, 200, 100].forEach((v, k) => { const y = Hh - (v / 420) * (Hh - 16); g += `<text x="0" y="${y + 3}" font-size="8" fill="#b0b0b8">${v}</text><line x1="22" x2="${W}" y1="${y}" y2="${y}" stroke="#f0f0f2"/>`; });
+        for (let k = 0; k < 60; k++) { const x = 24 + k / 59 * (W - 30); const hit = Math.abs(k / 59 - pk[0]) < .12; g += `<line x1="${x}" x2="${x}" y1="${Hh}" y2="${Hh - (hit ? 70 : 40)}" stroke="${hit ? j[1] : '#ececef'}" stroke-width="1.6" opacity="${hit ? .8 : 1}"/>`; }
+        JOBS.forEach((o, k) => { if (k !== sel) g += `<path d="${path(curve(k))}" fill="none" stroke="#d6d6dc" stroke-width="1.2"/>`; });
+        const px = 24 + pk[0] * (W - 30), py = Hh - pk[1] * (Hh - 16);
+        g += `<path d="${path(p)}" fill="none" stroke="${j[1]}" stroke-width="2.4"/><line x1="${px}" x2="${px}" y1="${py}" y2="${Hh}" stroke="#111113" stroke-width="1"/><circle cx="${px}" cy="${py}" r="3.5" fill="#111113"/>
+          <rect x="${px - 44}" y="${py - 22}" width="88" height="16" rx="4" fill="#111113"/><text x="${px}" y="${py - 11}" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="700">최다 ${j[4]} · ${j[2]}명</text>`;
+        ['20', '22', '00', '02', '04', '06', '08'].forEach((t, k) => { g += `<text x="${24 + k / 6 * (W - 30)}" y="${Hh + 16}" font-size="8" fill="#b0b0b8" text-anchor="middle">${t}</text>`; });
+        $('#whoS').innerHTML = g;
+        $$('#whoC button').forEach((b, k) => { b.classList.toggle('on', k === sel); b.style.background = k === sel ? JOBS[k][1] : ''; });
+        $('#whoF').innerHTML = `지금 가장 많이 깨어 있는 직군: <b style="color:${JOBS[0][1]}">간호</b> 412명`;
+      };
+      draw(0);
+      $('#whoC').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(+b.dataset.j); });
+    }
+    const ke = $('#kokentry'); if (ke) ke.parentElement.style.display = 'none';
+  }
+
+  /* ---------- Break ---------- */
+  let bkTotal = 30 * 60, bkLeft = 27 * 60 + 42, bkStart = 90, bkRun = true, bkExt = 0;
+  const R = 132, C = 2 * Math.PI * R;
+  function bkPaint() {
+    $('#bkLeft').textContent = fmt2(bkLeft);
+    const p = 1 - bkLeft / bkTotal; $('#bkArc').style.strokeDashoffset = (C * p).toFixed(1);
+    const a = (p * 360 - 90) * Math.PI / 180; const k = $('#bkKnob'); k.style.left = (140 + R * Math.cos(a)) + 'px'; k.style.top = (140 + R * Math.sin(a)) + 'px';
+    const m = Math.round(bkTotal / 60); $('#bkRange').textContent = `휴게 ${m >= 60 && m % 60 === 0 ? (m / 60) + '시간' : m + '분'} · ${hm(bkStart)} – ${hm(bkStart + m)}`;
+  }
+  setInterval(() => {
+    if (!bkRun) return; if (bkLeft > 0) bkLeft--;
+    if (bkLeft === 300 && $('[data-s=brk]').classList.contains('on')) toast(btoast, '5분 후 복귀해요 · 워치로 진동을 보낼게요', 3600);
+    if (bkLeft === 0) { bkRun = false; show('brkret'); }
+    bkPaint();
+    const hr = $('.js-hr'); if (hr && $('.js-hr2')) $('.js-hr2').textContent = +hr.textContent + 4;
+  }, 1000);
+  bkPaint();
+  $('#bkPlus').addEventListener('click', () => { bkTotal += 300; bkLeft += 300; bkExt += 5; bkPaint(); $('#bkRangeS').textContent = `오늘 ${bkExt}분 연장했어요`; toast(btoast, `5분 연장했어요 · ${hm(bkStart + Math.round(bkTotal / 60))}에 복귀해요`); });
+  const backSheet = document.createElement('div'); backSheet.className = 'sheetwrap'; backSheet.id = 'backSheet';
+  backSheet.innerHTML = `<div class="scrim" data-close-sheet></div><div class="sheet" style="background:#fff;padding:10px 24px 34px"><div class="grab"></div><h2 style="font:700 26px 'Space Grotesk',var(--font);letter-spacing:-.03em;margin-top:6px">Back to work?</h2><p class="v-sub" id="bsMsg" style="margin-top:8px">남은 휴게 27분이 있어요. 지금 복귀하면 오늘 휴게는 여기서 끝나요.</p><div class="bkstats"><div><small>쉰 시간</small><b id="bsRest">02:18</b></div><div><small>들은 곡</small><b>1곡</b></div><div><small>평균 심박</small><b>68</b></div></div><button class="lime-btn tap" id="bsNow">지금 복귀하기</button><button class="line-btn tap" style="margin-top:12px" data-close-sheet>계속 쉬기</button></div>`;
+  $('#phone').appendChild(backSheet);
+  const askBack = () => { $('#bsMsg').textContent = `남은 휴게 ${Math.ceil(bkLeft / 60)}분이 있어요. 지금 복귀하면 오늘 휴게는 여기서 끝나요.`; $('#bsRest').textContent = fmt2(bkTotal - bkLeft); openSheet('backSheet'); };
+  $('#bkBack').addEventListener('click', askBack); $('#bkX').addEventListener('click', askBack);
+  $('#bsNow').addEventListener('click', () => { closeSheets(); bkRun = false; show('brkret'); });
+  $('#brWork').addEventListener('click', () => { bkLeft = bkTotal; bkRun = true; selectTab('home'); });
+  $('#brSave').addEventListener('click', e => { const b = e.currentTarget; b.textContent = '저장됨 ✓'; b.style.color = '#8e8e97'; toast(btoast, '하이라이트 8곡을 Mine에 저장했어요'); });
+  const ringObs = () => $('#bkRing').classList.toggle('paused', !playing);
+  setInterval(ringObs, 400);
+  new MutationObserver(() => { const a = $('#bkArt'); a.dataset.art = cur; paintArt(a.parentElement); }).observe($('#ptitle'), { childList: true, characterData: true, subtree: true });
+
+  /* ruler */
+  let bsMin = 30, bsAuto = false;
+  const track = $('#rtrack'), ruler = $('#ruler');
+  track.innerHTML = Array.from({ length: 91 }, (_, k) => `<i class="tk${k % 5 === 0 ? ' m' : ''}">${k % 5 === 0 && k ? `<span>${k}</span>` : ''}</i>`).join('');
+  function bsPaint(anim) {
+    const w = ruler.offsetWidth || 340; track.style.transition = anim ? 'transform .45s cubic-bezier(.22,1,.36,1)' : 'none';
+    track.style.transform = `translateX(${w / 2 - (bsMin * 10 + 5)}px)`;
+    $('#bsN').textContent = bsMin; $('#bsEnd').textContent = hm(bkStart + bsMin) + ' 복귀';
+    $$('#qgrid button').forEach(b => b.classList.toggle('on', +b.dataset.m === bsMin));
+    $('#rfill').style.width = '50%';
+  }
+  let drag = null;
+  ruler.addEventListener('pointerdown', e => { if (bsAuto) return; drag = { x: e.clientX, m: bsMin }; ruler.setPointerCapture(e.pointerId); $('#rhint').textContent = '← 손을 떼면 이 시간으로 정해져요 →'; });
+  ruler.addEventListener('pointermove', e => { if (!drag) return; bsMin = Math.max(5, Math.min(90, Math.round(drag.m - (e.clientX - drag.x) / 10))); bsPaint(); });
+  const end = () => { if (!drag) return; drag = null; $('#rhint').textContent = '← 좌우로 밀어 1분 단위로 조정 →'; };
+  ruler.addEventListener('pointerup', end); ruler.addEventListener('pointercancel', end);
+  $('#qgrid').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; bsMin = +b.dataset.m; bsPaint(true); });
+  $('#bsAuto').addEventListener('click', e => { bsAuto = !bsAuto; e.currentTarget.classList.toggle('on', bsAuto); $('#qgrid').classList.toggle('off', bsAuto); ruler.style.opacity = bsAuto ? .45 : 1;
+    if (bsAuto) { bsMin = 30; bsPaint(true); } $('#bsLab').textContent = bsAuto ? '근무표 기준 휴게' : '이번 휴게'; $('#rhint').textContent = bsAuto ? '자동 설정 중에는 근무표 시간으로 쉬어요' : '← 좌우로 밀어 1분 단위로 조정 →'; $('#bsSave').textContent = bsAuto ? '근무표대로 쉬기' : '이 시간으로 쉬기'; });
+  $('#bsSave').addEventListener('click', () => { const used = bkTotal - bkLeft; bkTotal = bsMin * 60; bkLeft = Math.max(60, bkTotal - used); bkRun = true; bkPaint(); show('brk');
+    $('#bkCard').classList.add('hl'); setTimeout(() => $('#bkCard').classList.remove('hl'), 2400); $('#bkRangeS').textContent = bsAuto ? '근무표 기준 · 자동' : '직접 설정 · 알림 저장';
+    toast(btoast, `휴게 시간을 ${hm(bkStart)}–${hm(bkStart + bsMin)}으로 바꿨어요`); });
+
+  /* ---------- Poke ---------- */
+  const PC = [
+    { c: '뉴욕', t: '13:10', m: '낮 · 점심 먹고 졸릴 때', ap: '오후 1:10', g: 'linear-gradient(160deg,#6eb0f5,#a8d4ff)', s: [2, 14, 10] },
+    { c: '상파울루', t: '15:10', m: '낮 · 오후 햇살', ap: '오후 3:10', g: 'linear-gradient(160deg,#3cb7d0,#a5e4ee)', s: [8, 9, 20] },
+    { c: '런던', t: '18:10', m: '저녁 · 퇴근길', ap: '오후 6:10', g: 'linear-gradient(160deg,#ff9f7e,#ffc4a6)', s: [11, 0, 18] },
+    { c: '파리', t: '19:10', m: '저녁 · 노을', ap: '오후 7:10', g: 'linear-gradient(160deg,#c49be8,#f2b8c6)', s: [13, 1, 12] }
+  ];
+  let pci = 0, psi = 2, ptmp = { c: 0, s: 2 };
+  function pkPaint() {
+    const p = PC[pci], s = SONGS[psi];
+    $$('.js-pkcity').forEach(e => e.textContent = '상대 · ' + p.c); $$('.js-pktime').forEach(e => e.textContent = p.t); $$('.js-pkmood').forEach(e => e.textContent = p.m);
+    $$('.half.you').forEach(e => e.style.background = p.g);
+    const jo = (() => { const ch = p.c.charCodeAt(p.c.length - 1) - 0xAC00; const j = ch % 28; return j === 0 || j === 8 ? '로' : '으로'; })();
+    $$('.js-pkgo').forEach(e => e.textContent = p.c + jo + ' 콕 보내기');
+    $$('.js-pkcityname').forEach(e => e.textContent = p.c); $$('.js-pkarrive').forEach(e => e.textContent = `${p.c} ${p.ap} 도착`);
+    $$('.js-pksong').forEach(e => e.textContent = s.t); $$('.js-pkartist').forEach(e => e.textContent = s.a);
+    $$('.js-pkart').forEach(e => { e.dataset.art = psi; delete e.dataset.painted; }); $$('.js-pkplay').forEach(e => e.dataset.song = psi);
+    $$('.js-pkfit').forEach(e => e.textContent = `${p.c} ${p.ap}에 어울리는 곡`);
+    paintArt(document); syncPlay();
+  }
+  // skyline
+  $('#pkSky').insertAdjacentHTML('afterbegin', [[0, 46, 78], [44, 40, 60], [88, 60, 110], [152, 44, 70], [200, 50, 90], [254, 36, 120], [294, 60, 74]].map(([x, w, h]) => `<i style="left:${x}px;width:${w}px;height:${h}px"></i>`).join(''));
+  const RECV = [
+    { c: '뉴욕', at: '오후 2:04에 보냄', msg: '점심 먹고 졸릴 때 들어요. 힘내요!', s: 2, nw: 1 },
+    { c: '런던', at: '오후 7:30에 보냄', msg: '퇴근길에 생각나서 보내요', s: 0 },
+    { c: '상파울루', at: '오후 4:12에 보냄', msg: '여긴 해가 좋아요 ☀️', s: 8 }
+  ];
+  const recvCard = r => `<div class="vcard pk-recv"><div class="hd"><span class="gl">${svg('globe', 18)}</span><div><b>${r.c}</b><span>${r.at}</span></div>${r.nw ? '<span class="newb2">NEW</span>' : ''}</div><p>${r.msg}</p><div class="vrow tap" data-song="${r.s}">${art(r.s)}<div class="t"><b>${SONGS[r.s].t}</b><span>${SONGS[r.s].a}</span></div><button class="kplay lt js-play" data-song="${r.s}">${svg('play', 18)}</button></div></div>`;
+  $('#pkRecv').innerHTML = RECV.slice(0, 2).map(recvCard).join('').replace(/kplay lt/g, 'kplay');
+  const rIn = f => { $('#pkInList').innerHTML = RECV.filter(r => f === 'all' || r.nw).map(recvCard).join(''); paintArt($('#pkInList')); syncPlay(); };
+  rIn('all');
+  $('#rtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#rtabs button').forEach(x => x.classList.toggle('on', x === b)); rIn(b.dataset.rt); });
+  // change sheet
+  const chg = document.createElement('div'); chg.className = 'sheetwrap'; chg.id = 'pkChg';
+  chg.innerHTML = `<div class="scrim" data-close-sheet></div><div class="sheet" style="background:#fff;padding:10px 20px 34px"><div class="grab"></div><h2 style="font:700 20px var(--font);margin-top:6px">도시·곡 바꾸기</h2><p class="lab muted" style="margin:14px 0 8px">도시</p><div class="citycards" id="pkCities"></div><p class="lab muted" id="pkFitL" style="margin:6px 0 8px">곡 · 뉴욕 오후 1:10에 어울리는</p><div class="pickrows" id="pkSongs"></div><button class="lime-btn tap" style="margin-top:14px" id="pkApply">이걸로 바꾸기</button></div>`;
+  $('#phone').appendChild(chg);
+  function chgPaint() {
+    $('#pkCities').innerHTML = PC.map((p, k) => `<button class="citycard tap${k === ptmp.c ? ' on' : ''}" data-c="${k}"><i style="background:${p.g}"></i><b>${p.c}</b><span>${p.ap}</span></button>`).join('');
+    const p = PC[ptmp.c]; if (!p.s.includes(ptmp.s)) ptmp.s = p.s[0];
+    $('#pkFitL').textContent = `곡 · ${p.c} ${p.ap}에 어울리는`;
+    $('#pkSongs').innerHTML = p.s.map(i => `<div class="vrow tap${i === ptmp.s ? ' on' : ''}" data-ps="${i}">${art(i)}<div class="t"><b>${SONGS[i].t}</b><span>${SONGS[i].a}</span></div><button class="kplay js-play" data-song="${i}">${svg('play', 18)}</button></div>`).join('');
+    paintArt(chg); syncPlay();
+  }
+  const openChg = () => { ptmp = { c: pci, s: psi }; chgPaint(); openSheet('pkChg'); };
+  $('#pkChange').addEventListener('click', openChg);
+  $('#pkOther').addEventListener('click', e => { e.stopPropagation(); show('pksend'); setTimeout(openChg, 250); });
+  chg.addEventListener('click', e => { const c = e.target.closest('[data-c]'); if (c) { ptmp.c = +c.dataset.c; ptmp.s = -1; chgPaint(); return; } const r = e.target.closest('[data-ps]'); if (r && !e.target.closest('.js-play')) { ptmp.s = +r.dataset.ps; chgPaint(); } });
+  $('#pkApply').addEventListener('click', () => { pci = ptmp.c; psi = ptmp.s; pkPaint(); closeSheets(); });
+  $('#pnote').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#pnote button').forEach(x => x.classList.toggle('on', x === b)); $('#pkNote').value = b.textContent; $('#pkCnt').textContent = b.textContent.length + '/40'; });
+  $('#pkNote').addEventListener('input', e => { $('#pkCnt').textContent = e.target.value.length + '/40'; });
+  $('#pkSend').addEventListener('click', () => { const note = $('#pkNote').value.trim() || $('#pnote .on').textContent; $('#pkSentNote').textContent = note.length > 16 ? $('#pnote .on').textContent : note; show('pksent'); });
+  $('#pkOk').addEventListener('click', () => {
+    const p = PC[pci], s = SONGS[psi];
+    $('#pkSent').insertAdjacentHTML('afterbegin', `<div class="it"><div><b>${p.c}</b><span>${s.t} · ${s.a}</span></div><span class="pillo gray" style="border:0">방금 보냄</span></div>`);
+    show('pk'); toast(btoast, `${p.c}에 콕을 보냈어요`);
+  });
+  pkPaint();
+
+  /* ---------- My ---------- */
+  const BIO = [
+    { d: [52, 66, 48, 90, 60, 44, 70], big: '<b>6</b><small>h</small><b>12</b><small>m 평균 수면</small>', note: '가장 길게 잔 목요일에 들은 곡 · Slow Tide' },
+    { d: [60, 54, 70, 46, 62, 74, 58], big: '<b>64</b><small>bpm 평균 안정 심박</small>', note: '가장 차분했던 목요일에 들은 곡 · Clair de Lune' },
+    { d: [40, 58, 46, 82, 52, 60, 48], big: '<b>48</b><small>ms 평균 HRV</small>', note: '회복이 가장 좋았던 목요일 · 밤편지' }
+  ];
+  const bio = k => { const b = BIO[k]; $('#bioBig').innerHTML = b.big; $('#bioNote').textContent = b.note;
+    $('#bioBars').innerHTML = b.d.map((v, i) => `<div class="bar${i === 3 ? ' top' : ''}"><i style="height:0"></i></div>`).join('');
+    requestAnimationFrame(() => setTimeout(() => $$('#bioBars i').forEach((el, i) => el.style.height = b.d[i] + '%'), 60));
+    $$('#bioSeg button').forEach((x, i) => x.classList.toggle('on', i === k)); };
+  $('#bioSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) bio(+b.dataset.b); });
+  const LISTS = {
+    saved: { t: '저장한 플레이리스트', dot: '#ffad73', body: () => `<div class="vcard mylist" style="padding:6px 16px;margin-top:16px">${[[0, '런던의 아침 출근길', 'Here Comes the Sun · The Beatles'], [5, '어제 들은 도시', 'Midnight City · M83'], [17, '새벽 재즈', '真夜中のドア〜stay with me · 松原みき']].map(([i, t, s]) => `<div class="vrow tap" data-song="${i}">${art(i)}<div class="t"><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>` },
+    liked: { t: '좋아요한 음악', dot: '#b9a6ff', body: () => `<div class="vcard mylist" style="padding:6px 16px;margin-top:16px">${[16, 17, 5, 19, 0].map(i => `<div class="vrow tap" data-song="${i}">${art(i)}<div class="t"><b>${SONGS[i].t}</b><span>${SONGS[i].a}</span></div></div>`).join('')}</div>` },
+    recent: { t: '최근 들은 음악', dot: '#5aa2ff', body: () => `<h3>오늘</h3><div class="vcard mylist" style="padding:6px 16px">${[5, 0, 19].map(i => `<div class="vrow tap" data-song="${i}">${art(i)}<div class="t"><b>${SONGS[i].t}</b><span>${SONGS[i].a}</span></div></div>`).join('')}</div><h3>어제</h3><div class="vcard mylist" style="padding:6px 16px">${[16, 17].map(i => `<div class="vrow tap" data-song="${i}">${art(i)}<div class="t"><b>${SONGS[i].t}</b><span>${SONGS[i].a}</span></div></div>`).join('')}</div>` }
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-list]'); if (!b) return; const L = LISTS[b.dataset.list]; $('#mlT').textContent = L.t; $('#mlT').style.setProperty('--dot', L.dot); $('#mlBody').innerHTML = L.body(); paintArt($('#mlBody')); show('mylist'); });
+  $('#myAlert').addEventListener('click', e => { const s = e.currentTarget.querySelectorAll('span')[1]; s.textContent = s.textContent === '켜짐' ? '꺼짐' : '켜짐'; snack('운전 중에는 콕 알림을 잠시 보류해요'); });
+
+  /* ---------- Player: heart-rate rings ---------- */
+  const npt = $('#npt');
+  const npSync = () => {
+    const s = SONGS[cur], fast = s.tempo !== '느림';
+    $('#npBadge').textContent = fast ? '↑ 심박보다 빠른 곡' : '↓ 심박보다 느린 곡'; $('#npBadge').classList.toggle('slow', !fast);
+    $('#npBadgeS').textContent = fast ? '다음 곡은 더 빨라져요' : '다음 곡은 더 차분하게 바꿔요';
+    $('#ptoast').textContent = fast ? '다음 곡 · 템포가 조금 올라가요 ↑' : '다음 곡 · 템포가 조금 내려가요 ↓';
+    $('#pcity').textContent = s.c + ' 인기곡';
+    const h = new Date().getHours(); $('#ptopS').textContent = `${s.c} · ${s.time === 'night' ? '새벽 3:10' : s.time === 'dusk' ? '오후 8:06' : s.time === 'morning' ? '오전 7:14' : '오후 1:10'}`;
+    $('#npDisc').style.setProperty('--hs', (fast ? 92 : 64) + 'px');
+  };
+  new MutationObserver(npSync).observe($('#ptitle'), { childList: true, characterData: true, subtree: true }); npSync();
+  setInterval(() => { $('.player').classList.toggle('paused', !playing); const v = +($('.js-hr') || {}).textContent || 64; $('#npDisc').style.setProperty('--hs', (SONGS[cur].tempo === '느림' ? 60 : 70 + (v - 60) * 6) + 'px'); }, 600);
+  let spiked = false;
+  const po = new MutationObserver(() => { if ($('#player').classList.contains('open') && !spiked) { spiked = true; setTimeout(() => toast(npt, '심박이 빠르게 올랐어요 · 다음 곡을 늦췄어요', 3200), 5200); } });
+  po.observe($('#player'), { attributes: true, attributeFilter: ['class'] });
+  $('#npSearch').addEventListener('click', () => { closePlayer(); show('search'); });
+  $$('[data-mact]').forEach(b => b.addEventListener('click', () => { closeSheets(); const k = b.dataset.mact; if (k === 'share') { closePlayer(); psi = cur; pkPaint(); show('pksend'); } else snack({ save: `「${SONGS[cur].t}」 하이라이트를 Mine에 담았어요`, peek: `다음 곡 「${SONGS[(cur + 1) % SONGS.length].t}」 · 심박 대비 ${SONGS[(cur + 1) % SONGS.length].tempo}`, guide: '템포 가이드를 30분 동안 껐어요', sleep: '18분 후 수면 모드로 자동으로 멈춰요' }[k]); }));
+
+  /* enter hooks */
+  const oe = onEnter;
+  oe.brk = () => { bkPaint(); $('#bkArt').dataset.art = cur; delete $('#bkArt').dataset.painted; paintArt($('#bkRing')); };
+  oe.brkset = () => setTimeout(() => bsPaint(), 30);
+  oe.my2 = () => bio(0);
+  oe.pk = () => { paintArt($('[data-s=pk]')); syncPlay(); };
+  oe.pkin = () => { paintArt($('[data-s=pkin]')); syncPlay(); };
+})();
+
 window.__synco = { show, selectTab, openPlayer };
 })();
 </script>
