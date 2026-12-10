@@ -1875,6 +1875,37 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 [data-s=home] .fhead,[data-s=home] .fgrid,[data-s=home] div:has(> .js-songlist){display:none!important}
 #hbody2{margin-top:8px}
 #nsToast{position:absolute;left:50%;top:118px;z-index:999;transform:translate(-50%,12px);width:max-content;max-width:330px;padding:12px 18px;border-radius:16px;background:rgba(17,17,17,.92);color:#fff;font-size:13px;line-height:1.45;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}#nsToast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#nsToast a{color:#d4ff3a;font-weight:600;text-decoration:none}
+
+/* player: only city · time on top, no tempo hints */
+.np-top .c span,#pcity,.np-hint,.np-disc .dash,.np-disc .hr,#npBadge,#npBadgeS,#tnext{display:none!important}
+.np-disc{width:284px;height:284px;margin:26px auto 6px}.np-disc .vinyl{inset:0}
+.np-title{margin-top:14px}
+.ytfull{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:20px;border:1px solid #e3e3e8;background:#fff;color:#111;font:600 13px var(--font);text-decoration:none}
+/* home music sections */
+.msec{margin-top:30px}
+.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mhead p{margin:4px 0 0;font-size:12px;color:#8e8e97}
+.mall{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:16px;background:#111;color:#fff;font:600 12px var(--font);flex:none}
+.mall svg{width:12px;height:12px}.mall.playing{background:#ff5a73}
+.mlist{padding:6px 14px;border-radius:22px}
+.mrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.06)}.mrow:last-child{border:0}
+.mrow .mn{width:14px;font:700 13px var(--font);color:#b4b4bc;text-align:center}
+.mrow .art{width:46px;height:46px;border-radius:10px;flex:none;position:relative;overflow:hidden}
+.mrow .mt{flex:1;min-width:0}.mrow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrow small{display:block;font-size:12px;color:#8e8e97;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mp{width:34px;height:34px;flex:none}
+.mrow.sel b{color:#111}.mrow:has(.mp.playing) .mn{color:#ff5a73}
+.mpl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}.mpl::-webkit-scrollbar{display:none}
+.mpc{flex:none;width:148px;text-align:left;scroll-snap-align:start;background:none;padding:0}
+.mos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:148px;height:148px;border-radius:18px;overflow:hidden;background:var(--c);box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
+.mos .art{position:relative;overflow:hidden;border-radius:0;width:100%;height:100%}
+.mpb{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:#d4ff3a;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}.mpb svg{width:14px;height:14px}
+.mpc b,.mrc1 b{display:block;margin-top:9px;font-size:14px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpc small,.mrc1 small{display:block;margin-top:2px;font-size:12px;color:#8e8e97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrc1{flex:none;width:112px;text-align:left;scroll-snap-align:start;background:none;padding:0}
+.mrc1 .art{width:112px;height:112px;border-radius:14px;position:relative;overflow:hidden}
+.mpc:active .mos,.mrc1:active .art{transform:scale(.97);transition:transform .15s}
+.p1patch{position:absolute;display:block;background:#fdfdfd;pointer-events:none;z-index:2}
+#p1d .p1ring,#p1d .p1hr{display:none!important}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4097,9 +4128,10 @@ window.__P1ART=["<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg
   }
   const sec = root.closest('section');
   const vinylCover = src => `<svg viewBox="0 0 212 212" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="vcc${src.length}"><circle cx="106" cy="106" r="89.2"/></clipPath></defs><circle cx="106" cy="106" r="106" fill="#111113"/>${[102.2, 99.7, 97.2, 94.6, 92.1].map(r => `<circle cx="106" cy="106" r="${r}" stroke-width=".8" stroke="#303034" fill="none"/>`).join('')}<image href="${src}" x="16.8" y="16.8" width="178.4" height="178.4" preserveAspectRatio="xMidYMid slice" clip-path="url(#vcc${src.length})"/><circle cx="106" cy="106" r="10.1" fill="#fff"/></svg>`;
-  function setSongs() { const c = window.__cur ? window.__cur() : 0, s = SONGS[c]; if (!s || !s.local) { tA.textContent = 'Morning Platform'; aA.textContent = 'Hale Avenue'; vA.innerHTML = VA; tB.textContent = 'Northbound'; aB.textContent = 'Kite Lane'; vB.innerHTML = VB; return; }
-    const loc = SONGS.map((x, i) => i).filter(i => SONGS[i].local), n = loc[(loc.indexOf(c) + 1) % loc.length], t = SONGS[n];
-    tA.textContent = s.t; aA.textContent = s.a; vA.innerHTML = vinylCover(s.cover); tB.textContent = t.t; aB.textContent = t.a; vB.innerHTML = vinylCover(t.cover); }
+  const coverOf = i => { const x = SONGS[i]; if (x.local && x.cover) return x.cover; try { let sv = (typeof ART !== 'undefined' && ART[i]) || artSVG(i); if (!/xmlns=/.test(sv)) sv = sv.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'); return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv); } catch (e) { return ''; } };
+  function setSongs() { const c = window.__cur ? window.__cur() : 0, s = SONGS[c]; if (!s) return;
+    const n = (c + 1) % SONGS.length, t = SONGS[n];
+    tA.textContent = s.t; aA.textContent = s.a; vA.innerHTML = vinylCover(coverOf(c)); tB.textContent = t.t; aB.textContent = t.a; vB.innerHTML = vinylCover(coverOf(n)); }
   new MutationObserver(() => { const v = sec.classList.contains('on'); if (v && !on) { on = true; t0 = 0; setSongs(); raf = requestAnimationFrame(frame); } else if (!v && on) { on = false; cancelAnimationFrame(raf); } }).observe(sec, { attributes: true, attributeFilter: ['class'] });
   if (reduce) on = false;
 })();
@@ -4216,11 +4248,12 @@ var BODY2 = {
 var b2hr = 62, b2t = 0;
 function renderBody2(k) {
   const el = $("#hbody2"); if (!el || !BODY2) return; const d = BODY2[k] || BODY2.first; b2hr = d.hr;
-  el.innerHTML = `<div class="sec"><h2 class="t2">지금 몸의 상태</h2><span class="bchip"><i style="background:${d.c}"></i>${d.st}</span></div>
+  el.innerHTML = `<div class="sec"><h2 class="t2">몸의 상태</h2><span class="bchip"><i style="background:${d.c}"></i>${d.st}</span></div>
     <div class="bgrid"><div class="bt hr"><span class="k"><span class="heart">♥</span>심박</span><span class="v"><b class="js-hr">${d.hr}</b><small>bpm</small></span><span class="s">Apple Watch · 실시간</span>
       <svg class="spark" viewBox="0 0 64 26"><path class="ecg" d="M0 16 H16 L20 10 L24 22 L29 2 L34 24 L38 16 H64"/></svg></div>
       ${d.t.map(([lab, v, u, s, p, c]) => `<div class="bt"><span class="k">${lab}</span><span class="v">${v}<small>${u}</small></span><span class="s">${s}</span><div class="bar" style="--c:${c}"><i data-w="${p}"></i></div></div>`).join('')}</div>
-    <p class="foot">몸의 시각은 기상 시간 · 심박 · 수면으로 계산해요</p>`;
+    <p class="foot">몸의 시각은 기상 시간 · 심박 · 수면으로 계산해요</p>` + musicHTML(k);
+  if (typeof paintArt === 'function') paintArt(el);
   requestAnimationFrame(() => setTimeout(() => $$('#hbody2 .bar i').forEach(i => i.style.width = i.dataset.w + '%'), 120));
 }
 setInterval(() => { const e = $('#hbody2 .js-hr'); if (!e || !$('[data-s=home]').classList.contains('on')) return; b2t++; const v = b2hr + Math.round(Math.sin(b2t * 1.7) * 2 + (Math.random() - .5) * 2); e.textContent = v; }, 2200);
@@ -4236,6 +4269,52 @@ function noSound() {
   t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
   clearTimeout(noSound.t); noSound.t = setTimeout(function () { t.classList.remove('on'); }, 4200);
 }
+
+/* ===================== music sections under 몸의 상태 (like other music apps) ===================== */
+function musicHTML(k) {
+  var MREC = { first: [0, 19, 11, 9, 15], wake: [0, 9, 15, 10, 2], tired: [5, 16, 17, 6, 13], wrap: [16, 4, 19, 12, 7] };
+  var MBODY = { first: '아침 7시', wake: '아침 7시', tired: '오후 3시', wrap: '밤 10시' };
+  var MPL = [
+    { t: '아침 7시 출근길', d: '몸이 막 깨어날 때', s: [0, 9, 15, 10], c: '#ffd6b8' },
+    { t: '오후 졸음 깨우기', d: '심박을 살짝 올려요', s: [5, 10, 14, 6], c: '#d4ff3a' },
+    { t: '휴게 30분 리셋', d: '숨 고르기 좋은 곡', s: [12, 8, 4, 19], c: '#cdeedd' },
+    { t: '밤 산책 시티팝', d: '도쿄 · 서울의 밤', s: [17, 6, 16, 5], c: '#e0c8f5' }
+  ];
+  var MRECENT = [5, 16, 17, 19, 0, 2];
+  
+  var rec = MREC[k] || MREC.wake, bt = MBODY[k] || '아침 7시';
+  var row = function (i, n) { var s = SONGS[i]; return '<div class="mrow tap" data-song="' + i + '"><span class="mn">' + n + '</span><div class="art" data-art="' + i + '"></div><div class="mt"><b>' + s.t + '</b><small>' + s.a + ' · ' + s.c + '</small></div><button class="play js-play mp" data-song="' + i + '" aria-label="재생">' + svg('play', 14).replace('<svg', '<svg class="i-play"') + svg('pause', 14).replace('<svg', '<svg class="i-pause"') + '</button></div>'; };
+  return '<section class="msec"><div class="mhead"><div><h2 class="t2">몸 시각에 맞는 추천</h2><p>지금 몸은 ' + bt + ' · 같은 시각 도시들이 듣는 곡</p></div><button class="mall tap js-play" data-song="' + rec[0] + '">' + svg('play', 12) + '전체 재생</button></div>'
+    + '<div class="mlist glass">' + rec.map(function (i, n) { return row(i, n + 1); }).join('') + '</div></section>'
+    + '<section class="msec"><div class="mhead"><div><h2 class="t2">플레이리스트</h2><p>몸 리듬에 맞춰 synco가 만들었어요</p></div></div><div class="mpl">'
+    + MPL.map(function (p) { return '<button class="mpc tap" data-song="' + p.s[0] + '"><div class="mos" style="--c:' + p.c + '">' + p.s.map(function (i) { return '<div class="art" data-art="' + i + '"></div>'; }).join('') + '<span class="mpb">' + svg('play', 14) + '</span></div><b>' + p.t + '</b><small>' + p.d + ' · ' + p.s.length * 3 + '곡</small></button>'; }).join('') + '</div></section>'
+    + '<section class="msec"><div class="mhead"><div><h2 class="t2">최근 들은 곡</h2></div></div><div class="mpl mrc">'
+    + MRECENT.map(function (i) { var s = SONGS[i]; return '<button class="mrc1 tap" data-song="' + i + '"><div class="art" data-art="' + i + '"></div><b>' + s.t + '</b><small>' + s.a + '</small></button>'; }).join('') + '</div></section>';
+}
+
+/* player: full track on YouTube for the current song */
+(function () {
+  var t = document.getElementById('ptitle'), nx = document.querySelector('.np-next'); if (!t || !nx) return;
+  nx.insertAdjacentHTML('beforeend', '<a class="ytfull" id="ytFull" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube에서 전체 듣기</a>');
+  var up = function () { var s = SONGS[typeof window.__cur === 'function' ? window.__cur() : 0] || {}; document.getElementById('ytFull').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent((s.a || '') + ' ' + (s.t || '') + ' official'); };
+  up(); new MutationObserver(up).observe(t, { childList: true, characterData: true, subtree: true });
+})();
+
+/* P1 player (Figma frame): cover the tempo copy baked into the frame, put a YouTube full-track link where the tempo pill was */
+(function () {
+  var P = [[146, 86, 102, 20], [136, 186, 122, 42], [246, 229, 136, 24], [236, 555, 142, 60], [86, 755, 222, 56]];
+  document.querySelectorAll('section[data-g="11_6078"]').forEach(function (sec) {
+    if (sec.dataset.s === 'F11_6296') return;
+    var fgc = sec.querySelector('.fgc'); if (!fgc) return;
+    var html = P.map(function (r) { return '<i class="p1patch" style="left:' + r[0] + 'px;top:' + r[1] + 'px;width:' + r[2] + 'px;height:' + r[3] + 'px"></i>'; }).join('')
+      + '<a class="ytfull ytp" target="_blank" rel="noopener" style="position:absolute;left:50%;top:763px;transform:translateX(-50%);z-index:6"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube에서 전체 듣기</a>';
+    var p1 = fgc.querySelector('.p1d'), btn = fgc.querySelector('.fh');
+    (p1 || btn) ? (p1 || btn).insertAdjacentHTML('beforebegin', html) : fgc.insertAdjacentHTML('beforeend', html);
+  });
+  var up = function () { var s = SONGS[typeof window.__cur === 'function' ? window.__cur() : 0] || {}; var h = 'https://www.youtube.com/results?search_query=' + encodeURIComponent((s.a || '') + ' ' + (s.t || '') + ' official'); document.querySelectorAll('.ytp').forEach(function (a) { a.href = h; }); };
+  up(); document.addEventListener('click', function () { setTimeout(up, 50); }, true);
+  var t = document.getElementById('p1tA'); if (t) new MutationObserver(up).observe(t, { childList: true, characterData: true, subtree: true });
+})();
 
 window.__cur = () => cur;
 /* ===================== v18j · Awake page + vertical feed ===================== */
