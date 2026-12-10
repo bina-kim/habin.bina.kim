@@ -1663,25 +1663,25 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .dbtn .p2{display:none}.dbtn.playing .p1{display:none}.dbtn.playing .p2{display:inline}
 .dbtn.playing{background:#ff5a73!important}
 .screen.fg:not(.on),.screen.fg:not(.on) *{pointer-events:none!important}
-/* ===== v18i · synco brand splash + plain spinning record on the onboarding start ===== */
-.sbr{position:absolute;inset:0;z-index:80;background:#fcfcfc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
-.sbr.out{opacity:0;transform:scale(1.06);pointer-events:none}
-.sbr .sbm{position:relative;width:116px;height:100px}
-.sbr .sbm svg{position:absolute;inset:0;width:116px;height:100px;overflow:visible}
-.sbr .sbt{animation:bmTop .9s cubic-bezier(.2,.9,.25,1.15) .15s both;transform-origin:50px 47px}
-.sbr .sbb{animation:bmBot .9s cubic-bezier(.2,.9,.25,1.15) .3s both;transform-origin:66px 53px}
-@keyframes bmTop{from{transform:translateY(-70px) rotate(-90deg);opacity:0}60%{opacity:1}to{transform:none}}
-@keyframes bmBot{from{transform:translateY(70px) rotate(90deg);opacity:0}60%{opacity:1}to{transform:none}}
-.sbr .sbm::after{content:"";position:absolute;left:0;top:-8px;width:116px;height:116px;border-radius:50%;border:2px solid #d7ff3a;opacity:0;animation:bmRing 1.1s ease-out 1s both}
-@keyframes bmRing{from{transform:scale(.4);opacity:.9}to{transform:scale(1.9);opacity:0}}
-.sbr b{font:700 40px/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;color:#111113;display:flex}
-.sbr b i{font-style:normal;display:inline-block;animation:bmL .6s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes bmL{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.sbr p{font:600 11px/14px "Space Grotesk",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8e8e97;animation:bmL .7s cubic-bezier(.2,.9,.3,1.1) 1.25s both}
-.sbr .sbeat{position:absolute;bottom:72px;display:flex;gap:5px;align-items:flex-end;height:22px}
-.sbr .sbeat i{width:4px;border-radius:2px;background:#111113;animation:bmEq .8s ease-in-out infinite alternate}
-.sbr .sbeat i:nth-child(2){animation-delay:-.2s}.sbr .sbeat i:nth-child(3){animation-delay:-.45s}.sbr .sbeat i:nth-child(4){animation-delay:-.1s}
-@keyframes bmEq{from{height:5px}to{height:22px}}
+/* ===== v18n · synco splash — the brand-sheet motion: one beat split in two, sliding apart and back ===== */
+.sbr{position:absolute;inset:0;z-index:80;background:#0b0b0c;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
+.sbr.out{opacity:0;pointer-events:none}
+.sbr .sbl{display:flex;align-items:center;height:100px;transform:translateX(0);animation:sblock 3.2s cubic-bezier(.65,0,.25,1) both}
+.sbr .sbm{width:116px;height:100px;flex:none;transform-origin:58px 50px;animation:sbmark 3.2s cubic-bezier(.65,0,.25,1) both}
+.sbr .sbm svg{width:116px;height:100px;overflow:visible}
+.sbr .sbt{transform-box:fill-box;animation:sbt 3.2s ease-in-out both}
+.sbr .sbb{transform-box:fill-box;animation:sbb 3.2s ease-in-out both}
+/* the halves: arrive, then breathe apart and back like a held breath (brand hero: top +6%, bottom -10%) */
+@keyframes sbt{0%{transform:translateY(-140%);opacity:0}18%{transform:none;opacity:1}38%{transform:none}55%{transform:translateX(7.5%)}72%,100%{transform:none}}
+@keyframes sbb{0%{transform:translate(60%,140%);opacity:0}24%{transform:none;opacity:1}38%{transform:none}55%{transform:translateX(-12.5%)}72%,100%{transform:none}}
+/* mark starts large and centred, then settles to lockup size beside the wordmark */
+@keyframes sbmark{0%,58%{transform:scale(1.9)}80%,100%{transform:scale(1)}}
+.sbr .sbw{width:0;overflow:hidden;height:100px;animation:sbword 3.2s cubic-bezier(.65,0,.25,1) both}
+.sbr .sbw svg{width:215px;height:100px;display:block}
+@keyframes sbword{0%,62%{width:0}84%,100%{width:215px}}
+@keyframes sblock{0%,100%{transform:none}}
+.sbr .sbp{position:absolute;bottom:96px;font:500 13px/1.4 "Noto Sans KR",sans-serif;color:rgba(235,235,245,.6);letter-spacing:-.01em;animation:sbp 3.2s ease both}
+@keyframes sbp{0%,72%{opacity:0;transform:translateY(10px)}90%,100%{opacity:1;transform:none}}
 /* onboarding record: no album photo, just a spinning record with a synco label */
 .v3{background:repeating-radial-gradient(circle,#2a2a2e 0 1.5px,#1b1b1e 1.5px 3px)!important;overflow:hidden}
 .v3 .spin{position:absolute;inset:0;border-radius:50%;animation:spin2 6s linear infinite}
@@ -1689,6 +1689,7 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .v3 .lbl{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;border-radius:50%;background:#d7ff3a;display:grid;place-items:center}
 .v3 .lbl svg{width:30px;height:26px;margin-top:-18px}
 .v3 .lbl em{position:absolute;bottom:13px;font:700 8px/1 "Space Grotesk",sans-serif;letter-spacing:.14em;color:#111113;font-style:normal}
+@keyframes bmEq{from{height:5px}to{height:22px}}
 /* ===== v18j · Awake (Together) + vertical feed ===== */
 .aw{background:#fcfcfc;padding:62px 0 190px!important}
 .aw-pad{padding:0 24px}
@@ -2638,7 +2639,7 @@ body.fgon .home-ind{display:none}</style>
   </div>
 
   <!-- A1 스플래시 -->
-  <div class="sbr" id="brand" aria-label="synco"><div class="sbm"><svg viewBox="0 0 116 100" aria-hidden="true"><path class="sbt" d="M10 47A40 40 0 0 1 90 47Z" fill="#D7FF3A"/><path class="sbb" d="M26 53A40 40 0 0 0 106 53Z" fill="#111113"/></svg></div><b><i style="animation-delay:0.70s">s</i><i style="animation-delay:0.76s">y</i><i style="animation-delay:0.82s">n</i><i style="animation-delay:0.88s">c</i><i style="animation-delay:0.94s">o</i></b><p>Same time, other place</p><div class="sbeat"><i></i><i></i><i></i><i></i></div></div>
+  <div class="sbr" id="brand" aria-label="synco"><div class="sbl"><div class="sbm"><svg viewBox="0 0 116 100" aria-hidden="true"><path class="sbt" d="M10 47 A40 40 0 0 1 90 47 Z" fill="#D7FF3A"/><path class="sbb" d="M26 53 A40 40 0 0 0 106 53 Z" fill="#FFFFFF"/></svg></div><div class="sbw"><svg viewBox="128 0 215 100" aria-hidden="true"><path d="M156.033203125 78.9521484375C165.9736328125 78.9521484375 173.095703125 74.0009765625 173.095703125 66.1552734375C173.095703125 60.251953125 169.4013671875 56.748046875 161.44140625 55.072265625L154.205078125 53.5869140625C150.853515625 52.86328125 148.873046875 51.3779296875 148.873046875 48.978515625C148.873046875 46.236328125 151.462890625 44.103515625 155.6904296875 44.103515625C160.0703125 44.103515625 163.0029296875 46.7314453125 163.0791015625 50.3115234375H172.10546875C171.876953125 42.046875 165.2119140625 36.9052734375 155.4619140625 36.9052734375C145.6357421875 36.9052734375 139.275390625 41.89453125 139.275390625 49.283203125C139.275390625 55.376953125 143.3125 59.2998046875 151.005859375 60.8994140625L157.861328125 62.30859375C161.2509765625 63.0322265625 163.345703125 64.44140625 163.345703125 66.87890625C163.345703125 69.7353515625 160.52734375 71.75390625 155.880859375 71.75390625C151.08203125 71.75390625 148.263671875 69.5068359375 147.8447265625 65.583984375H138.361328125C138.970703125 74.2294921875 146.2451171875 78.9521484375 156.033203125 78.9521484375ZM177.9701171875 93.919921875H184.254296875C190.0814453125 93.919921875 194.0423828125 90.9111328125 196.441796875 84.626953125L214.418359375 37.78125H204.363671875L197.0130859375 58.728515625C195.984765625 61.69921875 195.0326171875 64.669921875 194.1185546875 67.640625C193.2044921875 64.669921875 192.2142578125 61.69921875 191.2240234375 58.728515625L183.8353515625 37.78125H173.66640625L189.1673828125 77.771484375L187.68203125 81.65625C186.539453125 84.8173828125 185.320703125 86.1123046875 182.730859375 86.1123046875H177.9701171875ZM226.5671875 55.2626953125C226.5671875 48.4072265625 230.3376953125 45.3984375 235.3650390625 45.3984375C240.506640625 45.3984375 243.47734375 48.4833984375 243.47734375 54.38671875V78.0H253.1130859375V52.86328125C253.1130859375 42.5419921875 247.1716796875 36.9814453125 238.7546875 36.9814453125C233.2322265625 36.9814453125 229.15703125 39.4189453125 226.41484375 43.951171875V37.78125H216.96953125V78.0H226.5671875ZM277.03046874999995 78.9140625C287.19941406249995 78.9140625 294.58808593749995 72.36328125 295.27363281249995 63.5654296875H285.79023437499995C284.87617187499995 68.021484375 282.17207031249995 70.916015625 277.14472656249995 70.916015625C270.82246093749995 70.916015625 267.09003906249995 65.8505859375 267.09003906249995 57.9287109375C267.09003906249995 49.96875 270.86054687499995 44.865234375 277.14472656249995 44.865234375C282.13398437499995 44.865234375 285.14277343749995 47.8740234375 285.86640624999995 52.177734375H295.27363281249995C294.43574218749995 43.2275390625 287.12324218749995 36.8671875 277.03046874999995 36.8671875C265.26191406249995 36.8671875 257.37812499999995 45.5126953125 257.37812499999995 57.9287109375C257.37812499999995 70.3447265625 265.26191406249995 78.9140625 277.03046874999995 78.9140625ZM317.28671875 78.9140625C329.1314453125 78.9140625 337.1294921875 70.4208984375 337.1294921875 57.9287109375C337.1294921875 45.4365234375 329.1314453125 36.8671875 317.28671875 36.8671875C305.4419921875 36.8671875 297.4439453125 45.4365234375 297.4439453125 57.9287109375C297.4439453125 70.4208984375 305.4419921875 78.9140625 317.28671875 78.9140625ZM317.28671875 70.8779296875C311.0787109375 70.8779296875 307.155859375 65.96484375 307.155859375 57.9287109375C307.155859375 49.8544921875 311.116796875 44.9033203125 317.28671875 44.9033203125C323.4185546875 44.9033203125 327.3794921875 49.892578125 327.3794921875 57.9287109375C327.3794921875 65.9267578125 323.456640625 70.8779296875 317.28671875 70.8779296875Z" fill="#FFFFFF"/></svg></div></div><p class="sbp">엇박으로 사는 당신을, 같은 박자의 도시와</p></div>
   <div class="splash" id="splash">
     <div class="sp-logo"><svg viewBox="0 0 116 100" aria-hidden="true"><path d="M10 47A40 40 0 0 1 90 47Z" fill="#D7FF3A"/><path d="M26 53A40 40 0 0 0 106 53Z" fill="currentColor"/></svg><b>synco</b></div>
     <div class="sp-vinyl"><i class="v v1"><b></b></i><i class="v v2"><b></b></i><div class="v3"><div class="spin"><div class="lbl"><svg viewBox="0 0 116 100" aria-hidden="true"><path d="M10 47A40 40 0 0 1 90 47Z" fill="#111113"/><path d="M26 53A40 40 0 0 0 106 53Z" fill="#111113" opacity=".35"/></svg><em>SIDE · A</em></div></div><span></span></div></div>
@@ -3550,7 +3551,7 @@ $('#sbIsland').addEventListener('click', () => { if (playing) openPlayer(); });
 function enter(skip) { audio.play().catch(() => {}); audio.pause(); $('#splash').classList.add('out'); if (skip) { setHome('wake'); rhythm = 'auto'; selectTab('home'); } else show('intro'); setTimeout(() => $('#splash').remove(), 800); }
 $('#start').addEventListener('click', () => enter());
 paintArt(); setSong(0); setHome('first'); renderRhythm(); syncPlay();
-if (location.hash === '#home') { enter(true); $('#brand') && $('#brand').remove(); } else setTimeout(() => { const b = $('#brand'); if (!b) return; b.classList.add('out'); setTimeout(() => b.remove(), 700); }, reduce ? 300 : 2300);
+if (location.hash === '#home') { enter(true); $('#brand') && $('#brand').remove(); } else setTimeout(() => { const b = $('#brand'); if (!b) return; b.classList.add('out'); setTimeout(() => b.remove(), 700); }, reduce ? 300 : 3400);
 
 /* ===================== v16 · wireframe GUI logic ===================== */
 (function v16() {
