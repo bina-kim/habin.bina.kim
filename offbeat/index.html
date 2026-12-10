@@ -2119,6 +2119,72 @@ body.bk-ready-state .bk-skip{display:none}
 .pk-eb.dark b{color:#fff}.pk-eb.dark small{color:#b8b8c0}
 .pk-ent+.pk-sh{margin-top:28px}
 .pk-bx.js-play.playing .pk-bart{box-shadow:0 0 0 3px #d4ff3a,0 8px 20px -12px rgba(0,0,0,.4)}
+/* v18t · 콕 보내기 */
+.ps{position:absolute;left:24px;top:220px;width:345px;height:600px;z-index:3}
+.ps-card{padding:14px}
+.ps-them{transition:background .5s}
+.ps-song{display:flex;align-items:center;gap:12px;margin-top:14px}
+.ps-art{width:52px;height:52px;border-radius:12px;position:relative;overflow:hidden;flex:none}
+.ps-play{width:42px;height:42px;flex:none}
+.ps-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.ps-fit{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:15px;background:#f2f2f5;font:600 11.5px/1 var(--font);color:#4a4a52;white-space:nowrap;overflow:hidden}
+.ps-fit svg{width:14px;height:14px;flex:none}
+.ps-pick{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:#111113;color:#fff;font:600 12px/1 var(--font);flex:none}
+.ps-pick svg{width:14px;height:14px}
+.ps-h{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 10px}.ps-h b{font:700 17px var(--font);color:#111113}.ps-h small{font:500 12px var(--font);color:#8e8e97}
+.ps-notes{display:flex;gap:8px;overflow-x:auto;margin:0 -24px;padding:0 24px 2px;scrollbar-width:none}.ps-notes::-webkit-scrollbar{display:none}
+.ps-notes button{flex:none;display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:17px;background:#fff;border:1px solid #dcdce2;font:600 12.5px/1 var(--font);color:#111113;transition:background .25s,color .25s,border-color .25s}
+.ps-notes button.on{background:#111113;border-color:#111113;color:#fff}
+.ps-ta{position:relative;display:block;margin-top:12px}
+.ps-ta textarea{width:100%;box-sizing:border-box;resize:none;height:84px;padding:14px 16px 26px;border-radius:18px;border:1px solid #dcdce2;background:#fff;font:500 15px/1.45 var(--font);color:#111113;outline:none;transition:border-color .2s,box-shadow .2s}
+.ps-ta textarea:focus{border-color:#111113;box-shadow:0 0 0 4px rgba(212,255,58,.5)}
+.ps-cnt{position:absolute;right:14px;bottom:10px;font:500 11px var(--font);color:#b4b4bc}
+.ps-send{position:absolute;left:0;right:0;top:538px;height:58px;border-radius:29px;background:#d4ff3a;font:700 16px/1 var(--font);color:#111113;overflow:hidden;transition:transform .15s}
+.ps-send:active{transform:scale(.97)}
+.ps-ok{position:absolute;left:50%;top:50%;width:22px;height:12px;margin:-9px 0 0 -11px;border-left:3px solid #111113;border-bottom:3px solid #111113;transform:rotate(-45deg) scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1) .15s}
+.ps-sl{transition:opacity .2s,transform .2s;display:inline-block}
+.ps-send.done .ps-sl{opacity:0;transform:translateY(-8px)}.ps-send.done .ps-ok{transform:rotate(-45deg) scale(1)}
+/* picker */
+.ps-sheet{max-height:86%;padding-top:10px;overflow:hidden}
+.ps-grab{align-self:center;width:40px;height:5px;border-radius:3px;background:#dcdce2;margin-bottom:12px}
+.ps-sheet h3{font-size:20px;margin:0 0 12px}
+.ps-q{display:flex;align-items:center;gap:8px;height:46px;padding:0 12px 0 14px;border-radius:23px;background:#f2f2f5;transition:box-shadow .2s,background .2s}
+.ps-q:focus-within{background:#fff;box-shadow:0 0 0 1.5px #111113,0 0 0 5px rgba(212,255,58,.55)}
+.ps-q svg{width:18px;height:18px;color:#8e8e97;flex:none}
+.ps-q input{flex:1;min-width:0;border:0;background:none;outline:none;font:500 15px var(--font);color:#111113}
+.ps-q input::-webkit-search-cancel-button{display:none}
+.ps-x{width:24px;height:24px;border-radius:50%;background:#c9c9d0;color:#fff;font:700 14px/24px var(--font);text-align:center}
+.ps-sec{margin:14px 0 8px;font:600 12px var(--font);color:#8e8e97}
+.ps-cities{display:flex;gap:10px;overflow-x:auto;margin:0 -24px;padding:2px 24px 4px;scrollbar-width:none;min-height:96px}.ps-cities::-webkit-scrollbar{display:none}
+.ps-city{flex:none;width:92px;padding:8px;border-radius:18px;background:#fff;border:1.5px solid #e6e6eb;text-align:left;display:flex;flex-direction:column;gap:3px;animation:psin .35s both;animation-delay:var(--d);transition:border-color .2s,transform .2s}
+.ps-city.on{border-color:#111113;transform:translateY(-2px)}
+.ps-sw{height:34px;border-radius:10px;margin-bottom:4px;position:relative}
+.ps-city.on .ps-sw:after{content:"";position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:#d4ff3a;box-shadow:0 0 0 2px #fff}
+.ps-city b{font:700 14px var(--font);color:#111113}.ps-city small{font:500 11px var(--font);color:#8e8e97}
+.ps-songs{overflow-y:auto;max-height:250px;margin:0 -8px;padding:0 8px;scrollbar-width:none}.ps-songs::-webkit-scrollbar{display:none}
+.ps-it{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;cursor:pointer;animation:psin .35s both;animation-delay:var(--d);transition:background .2s}
+.ps-it.on{background:#eaff9c}
+.ps-iart{width:44px;height:44px;border-radius:10px;position:relative;overflow:hidden;flex:none}
+.ps-ipl{width:36px;height:36px;flex:none}
+.ps-empty{padding:28px 0;text-align:center;font:500 13px var(--font);color:#8e8e97}
+.ps-apply{margin-top:14px}
+@keyframes psin{from{opacity:0;transform:translateY(8px)}}
+/* sent card */
+.psd{position:absolute;left:46px;top:230px;width:303px;z-index:3;display:flex;flex-direction:column;align-items:center}
+.psd-card{position:relative;width:303px;height:400px;border-radius:28px;overflow:hidden;box-shadow:0 24px 48px -20px rgba(20,20,60,.45);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px 18px;box-sizing:border-box;color:#fff}
+.psd-card.in{animation:psdin .7s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes psdin{from{opacity:0;transform:translateY(40px) scale(.9) rotate(-2deg)}}
+.psd-bg{position:absolute;inset:0;width:100%;height:100%}.psd-bg img,.psd-bg svg{width:100%;height:100%;object-fit:cover;filter:blur(0)}
+.psd-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,30,.55),rgba(10,10,30,.15) 45%,rgba(10,10,30,.65))}
+.psd-top{position:relative;align-self:stretch;display:flex;align-items:center;gap:10px}
+.psd-av{width:34px;height:34px;border-radius:50%;background:#d4ff3a;color:#111113;display:grid;place-items:center;font:800 14px var(--font)}
+.psd-top b{display:block;font:700 13px var(--font)}.psd-top small{font:500 11px var(--font);opacity:.85}
+.psd-note{position:relative;margin:56px 0 8px;font:700 24px/1.3 var(--font);text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.psd-song{position:relative;font:500 12px var(--font);opacity:.9}
+.psd-pb{position:relative;margin-top:auto}.psd-play{width:58px;height:58px;background:#fff!important;color:#111113!important}
+.psd-cap{margin:18px 0 0;font:600 14px var(--font);color:#4a4a52}
+@media (prefers-reduced-motion:reduce){.ps-city,.ps-it,.psd-card.in{animation:none}}
+#phone{overflow:clip!important}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4860,9 +4926,9 @@ function dzLookup(s) {
     if (e.target.closest('.js-play')) return;
     var g = function (id) { e.stopPropagation(); __synco.figGo(id); };
     if (e.target.closest('.pk-send')) return g('11_4207');
-    if (e.target.closest('.pk-other')) return g('11_4329');
+    if (e.target.closest('.pk-other')) { e.stopPropagation(); return window.__psOpenPick ? window.__psOpenPick() : g('11_4329'); }
     var bb = e.target.closest('.pk-boxbtn2'); if (bb) { e.stopPropagation(); return openBox('recv'); }
-    if (e.target.closest('.pk-listen')) { e.stopPropagation(); var r0 = RECV[0]; if (window.__cur() !== r0.s) setSong(r0.s); playing = true; syncPlay(); var t = document.getElementById('nsToast'); if (!t) { t = document.createElement('div'); t.id = 'nsToast'; phone.appendChild(t); } t.textContent = r0.c + '에서 온 콕 · ' + SONGS[r0.s].t + ' 재생 중'; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2200); return; }
+    if (e.target.closest('.pk-listen')) return g('11_2980');
     if (e.target.closest('.pk-all')) { e.stopPropagation(); return openBox('recv'); }
     var rc = e.target.closest('[data-open]'); if (rc) return g(rc.dataset.open);
   });
@@ -4934,6 +5000,122 @@ function dzLookup(s) {
     if (id === 'F11_4706') { fit(); if (!pkShown) { pkShown = true; var never = false; try { never = localStorage.getItem('synco.pkintro') === '0'; } catch (er) {} if (!never) setTimeout(function () { intro.querySelector('input').checked = false; intro.classList.add('on'); }, 250); } }
     else { intro.classList.remove('on'); pg.classList.remove('on'); }
   }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+})();
+
+/* ===================== v18t · 콕 보내기: live compose page + search picker (city · song) + live sent card ===================== */
+(function () {
+  var sec = document.querySelector('section[data-s="F11_4207"]'); if (!sec) return;
+  var fgc = sec.querySelector('.fgc'), phone = document.getElementById('phone') || document.body;
+  var ME = 3 * 60 + 10; /* 나 · 서울 03:10 */
+  var CITIES = [
+    { c: '뉴욕', o: -14, g: ['#9fcdfb', '#d7ecff'] }, { c: '런던', o: -9, g: ['#ffcfae', '#ffe9da'] }, { c: '파리', o: -8, g: ['#ffd1de', '#ffeef3'] },
+    { c: '상파울루', o: -12, g: ['#a8e6d6', '#e3f8f1'] }, { c: '도쿄', o: 0, g: ['#2b2a5e', '#47448e'] }, { c: '부산', o: 0, g: ['#2b2a5e', '#3d4a8a'] },
+    { c: '인천', o: 0, g: ['#2b2a5e', '#3b3578'] }, { c: '베를린', o: -8, g: ['#ffd9a8', '#fff0dc'] }, { c: '시드니', o: 2, g: ['#2b2a5e', '#5a4a96'] }];
+  var NOTES = ['좋은 오후 보내요 ☀️', '점심 맛있게 먹었어요?', '오늘도 수고했어요', '잠 안 오면 이거 들어요 🌙'];
+  var sel = { city: 0, song: 5, note: 0, text: '' };
+  var mod = function (m) { return ((m % 1440) + 1440) % 1440; };
+  var cityMin = function (i) { return mod(ME + CITIES[i].o * 60); };
+  var hhmm = function (m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  var ko = function (m) { var h = Math.floor(m / 60), ap = h < 12 ? '오전' : '오후', hh = h % 12 || 12; return ap + ' ' + hh + ':' + String(m % 60).padStart(2, '0'); };
+  var mood = function (m) { var h = Math.floor(m / 60); return h < 5 ? ['night', '새벽 · 잠 못 드는 시간'] : h < 9 ? ['day', '아침 · 하루를 여는 시간'] : h < 12 ? ['day', '오전 · 일에 집중할 때'] : h < 15 ? ['day', '낮 · 점심 먹고 졸릴 때'] : h < 18 ? ['day', '오후 · 나른한 시간'] : h < 21 ? ['dusk', '저녁 · 퇴근길'] : ['night', '밤 · 하루를 마무리할 때']; };
+  var eun = function (c) { var ch = c.charCodeAt(c.length - 1) - 44032; return ch >= 0 && ch % 28 ? (ch % 28 === 8 ? '로' : '으로') : '로'; };
+  var ic = {
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>'
+  };
+  var playBtn = function (i, cls) { return '<button class="play js-play ' + (cls || '') + '" data-song="' + i + '" aria-label="재생">' + svg('play', 16).replace('<svg', '<svg class="i-play"') + svg('pause', 16).replace('<svg', '<svg class="i-pause"') + '</button>'; };
+
+  /* ---- compose page ---- */
+  fgc.querySelectorAll('.fh').forEach(function (b) { if (b.dataset.fd !== 'BACK') b.remove(); });
+  fgc.insertAdjacentHTML('beforeend', '<i class="p1patch" style="left:0;top:214px;width:393px;height:640px"></i><div class="ps">'
+    + '<div class="pk-card ps-card"><div class="pk-tiles"><div class="pk-t night"><span class="pk-ti">' + ic.moon + '</span><small>나 · 서울</small><b>' + hhmm(ME) + '</b><em>밤 · 야간 근무 중</em></div><div class="pk-gap"><span class="ps-off"></span></div><div class="pk-t ps-them"><span class="pk-ti"></span><small class="ps-tc"></small><b class="ps-tt"></b><em class="ps-tm"></em></div></div>'
+    + '<div class="ps-song"><div class="art ps-art"></div><div class="pk-tx"><b class="ps-st"></b><small class="ps-sa"></small></div><span class="ps-pb"></span></div>'
+    + '<div class="ps-row"><span class="ps-fit"></span><button class="ps-pick">' + ic.search + '도시 · 곡 검색</button></div></div>'
+    + '<div class="ps-h"><b>한 줄 메모</b><small>선택</small></div><div class="ps-notes">' + NOTES.map(function (n, i) { return '<button data-n="' + i + '">' + n + '</button>'; }).join('') + '</div>'
+    + '<label class="ps-ta"><textarea maxlength="40" rows="2"></textarea><small class="ps-cnt"></small></label>'
+    + '<button class="ps-send"><span class="ps-sl"></span><i class="ps-ok"></i></button></div>');
+  var ps = fgc.querySelector('.ps'), ta = ps.querySelector('textarea');
+  function paint() {
+    var C = CITIES[sel.city], m = cityMin(sel.city), md = mood(m), s = SONGS[sel.song], th = ps.querySelector('.ps-them');
+    th.className = 'pk-t ps-them ' + (md[0] === 'night' ? 'night' : 'day');
+    th.style.background = md[0] === 'night' ? '' : 'linear-gradient(160deg,' + C.g[0] + ',' + C.g[1] + ')';
+    th.querySelector('.pk-ti').innerHTML = md[0] === 'night' ? ic.moon : ic.sun;
+    ps.querySelector('.ps-tc').textContent = '상대 · ' + C.c; ps.querySelector('.ps-tt').textContent = hhmm(m); ps.querySelector('.ps-tm').textContent = md[1];
+    var d = C.o; ps.querySelector('.ps-off').textContent = d === 0 ? '같은 시각' : (d > 0 ? '+' : '−') + Math.abs(d) + 'h';
+    var art = ps.querySelector('.ps-art'); art.dataset.art = sel.song; art.removeAttribute('data-painted'); if (typeof paintArt === 'function') paintArt(ps.querySelector('.ps-song'));
+    ps.querySelector('.ps-st').textContent = s.t; ps.querySelector('.ps-sa').textContent = s.a;
+    ps.querySelector('.ps-pb').innerHTML = playBtn(sel.song, 'ps-play');
+    ps.querySelector('.ps-fit').innerHTML = ic.sun + C.c + ' ' + ko(m) + '에 어울리는 곡';
+    ps.querySelectorAll('.ps-notes button').forEach(function (b) { b.classList.toggle('on', +b.dataset.n === sel.note); });
+    if (!sel.text) ta.value = '밤샘 중인 서울에서, ' + NOTES[sel.note].replace(/[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF\uFE0F]+/g, '').trim();
+    ps.querySelector('.ps-cnt').textContent = ta.value.length + '/40';
+    ps.querySelector('.ps-sl').textContent = C.c + eun(C.c) + ' 콕 보내기';
+    try { syncPlay(); } catch (e) {}
+  }
+  ta.addEventListener('input', function () { sel.text = ta.value; ps.querySelector('.ps-cnt').textContent = ta.value.length + '/40'; });
+  ps.addEventListener('click', function (e) {
+    if (e.target.closest('.js-play')) return;
+    var n = e.target.closest('[data-n]'); if (n) { e.stopPropagation(); sel.note = +n.dataset.n; sel.text = ''; paint(); n.animate([{ transform: 'scale(.92)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.34,1.56,.64,1)' }); return; }
+    if (e.target.closest('.ps-pick')) { e.stopPropagation(); openPick(); return; }
+    var sb = e.target.closest('.ps-send'); if (sb && !sb.classList.contains('done')) { e.stopPropagation(); sb.classList.add('done'); setTimeout(function () { sb.classList.remove('done'); paintSent(); __synco.figGo('11_4594'); }, 650); }
+  });
+
+  /* ---- picker sheet with search ---- */
+  var pk = document.createElement('div'); pk.id = 'psPick'; pk.className = 'bk-modal';
+  pk.innerHTML = '<div class="bk-sheet ps-sheet"><span class="ps-grab"></span><h3>도시 · 곡 바꾸기</h3>'
+    + '<label class="ps-q">' + ic.search + '<input type="search" placeholder="도시나 곡, 가수 이름으로 검색" autocomplete="off"><button class="ps-x" aria-label="지우기">×</button></label>'
+    + '<div class="ps-sec">도시</div><div class="ps-cities"></div><div class="ps-sec ps-sh"></div><div class="ps-songs"></div><div class="ps-empty" hidden>검색 결과가 없어요</div>'
+    + '<button class="bk-primary ps-apply">이걸로 바꾸기</button></div>';
+  phone.appendChild(pk);
+  var q = pk.querySelector('input'), tmp = {};
+  function renderPick() {
+    var t = q.value.trim().toLowerCase();
+    var cs = CITIES.map(function (c, i) { return i; }).filter(function (i) { return !t || CITIES[i].c.toLowerCase().indexOf(t) > -1; });
+    var cityHit = cs.length && t ? cs[0] : null;
+    var ss = SONGS.map(function (s, i) { return i; }).filter(function (i) { var s = SONGS[i]; return !t || (s.t + ' ' + s.a + ' ' + s.c).toLowerCase().indexOf(t) > -1; });
+    if (!t) { var cc = CITIES[tmp.city].c; ss.sort(function (a, b) { return (SONGS[b].c === cc) - (SONGS[a].c === cc) || (REAL.indexOf(b) > -1) - (REAL.indexOf(a) > -1); }); }
+    pk.querySelector('.ps-cities').innerHTML = (t ? cs : CITIES.map(function (c, i) { return i; })).map(function (i, k) { var m = cityMin(i), md = mood(m), C = CITIES[i];
+      return '<button class="ps-city' + (i === tmp.city ? ' on' : '') + '" data-c="' + i + '" style="--d:' + (k * 30) + 'ms"><span class="ps-sw ' + md[0] + '" style="background:linear-gradient(160deg,' + C.g[0] + ',' + C.g[1] + ')"></span><b>' + C.c + '</b><small>' + ko(m) + '</small></button>'; }).join('');
+    pk.querySelector('.ps-sh').textContent = t ? '곡 · 검색 결과 ' + ss.length + '개' : '곡 · ' + CITIES[tmp.city].c + ' ' + ko(cityMin(tmp.city)) + '에 어울리는';
+    pk.querySelector('.ps-songs').innerHTML = ss.slice(0, 30).map(function (i, k) { var s = SONGS[i];
+      return '<div class="ps-it' + (i === tmp.song ? ' on' : '') + '" data-s="' + i + '" style="--d:' + (k * 28) + 'ms"><div class="art ps-iart" data-art="' + i + '"></div><div class="pk-tx"><b>' + s.t + '</b><small>' + s.a + ' · ' + s.c + '</small></div>' + playBtn(i, 'ps-ipl') + '</div>'; }).join('');
+    pk.querySelector('.ps-empty').hidden = !!(cs.length || ss.length);
+    if (typeof paintArt === 'function') paintArt(pk.querySelector('.ps-songs'));
+    try { syncPlay(); } catch (e) {}
+    if (cityHit != null && cityHit !== tmp.city && cs.length === 1) { tmp.city = cityHit; }
+  }
+  function openPick() { tmp = { city: sel.city, song: sel.song }; q.value = ''; renderPick(); pk.classList.add('on'); setTimeout(function () { try { q.focus({ preventScroll: true }); } catch (e) {} }, 380); }
+  q.addEventListener('input', renderPick);
+  pk.addEventListener('click', function (e) {
+    if (e.target.closest('.js-play')) return;
+    e.stopPropagation();
+    if (e.target === pk) { pk.classList.remove('on'); return; }
+    if (e.target.closest('.ps-x')) { q.value = ''; renderPick(); q.focus(); return; }
+    var c = e.target.closest('[data-c]'); if (c) { tmp.city = +c.dataset.c; renderPick(); return; }
+    var s = e.target.closest('.ps-it'); if (s) { tmp.song = +s.dataset.s; pk.querySelectorAll('.ps-it').forEach(function (x) { x.classList.toggle('on', x === s); }); return; }
+    if (e.target.closest('.ps-apply')) { sel.city = tmp.city; sel.song = tmp.song; pk.classList.remove('on'); paint(); ps.querySelector('.ps-card').animate([{ transform: 'scale(.97)', opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1.1)' }); }
+  });
+
+  /* ---- sent screen: live card ---- */
+  var sent = document.querySelector('section[data-s="F11_4594"] .fgc');
+  if (sent) {
+    sent.querySelectorAll('.fh[data-fd="11_6078"]').forEach(function (b) { b.remove(); });
+    sent.insertAdjacentHTML('beforeend', '<i class="p1patch" style="left:0;top:214px;width:393px;height:520px"></i><div class="psd"><div class="psd-card"><div class="art psd-bg"></div><div class="psd-sh"></div><div class="psd-top"><span class="psd-av">S</span><div><b class="psd-from"></b><small class="psd-at"></small></div></div><p class="psd-note"></p><small class="psd-song"></small><span class="psd-pb"></span></div><p class="psd-cap"></p></div>');
+  }
+  function paintSent() {
+    if (!sent) return; var C = CITIES[sel.city], s = SONGS[sel.song], m = cityMin(sel.city);
+    var bg = sent.querySelector('.psd-bg'); bg.dataset.art = sel.song; bg.removeAttribute('data-painted'); if (typeof paintArt === 'function') paintArt(sent.querySelector('.psd-card'));
+    sent.querySelector('.psd-from').textContent = 'SYNCO · 서울에서 온 콕'; sent.querySelector('.psd-at').textContent = C.c + ' ' + ko(m) + ' 도착';
+    sent.querySelector('.psd-note').textContent = ta.value || NOTES[sel.note];
+    sent.querySelector('.psd-song').textContent = '♪ ' + s.t + ' · ' + s.a;
+    sent.querySelector('.psd-pb').innerHTML = playBtn(sel.song, 'psd-play');
+    sent.querySelector('.psd-cap').textContent = C.c + '에 이렇게 도착했어요';
+    var cd = sent.querySelector('.psd-card'); cd.classList.remove('in'); void cd.offsetWidth; cd.classList.add('in');
+  }
+  paint(); paintSent();
+  window.__psOpenPick = function () { __synco.figGo('11_4207'); setTimeout(openPick, 250); };
+  new MutationObserver(function () { if (!sec.classList.contains('on')) pk.classList.remove('on'); }).observe(sec, { attributes: true, attributeFilter: ['class'] });
 })();
 
 window.__cur = () => cur;
