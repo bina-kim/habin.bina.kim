@@ -2018,6 +2018,9 @@ body.bk-ready-state .bk-skip{display:none}
 .bk-hlr{display:flex;align-items:center;gap:12px;height:62px}
 .bk-hla{width:44px;height:44px;border-radius:50%;position:relative;overflow:hidden;flex:none}
 .bk-hlr .bk-tx b{font-size:17px}.bk-hlp{width:38px;height:38px;flex:none}
+.rt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.rt-stats div{padding:12px;border-radius:16px;background:#f4f4f6;display:flex;flex-direction:column;gap:4px}
+.rt-stats small{font:500 12px var(--font);color:#8e8e97}.rt-stats b{font:700 20px 'Space Grotesk',var(--font);color:#111113;font-variant-numeric:tabular-nums}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4568,6 +4571,7 @@ function dzLookup(s) {
     if (rk !== paintBreak.rk) { paintBreak.rk = rk; document.querySelectorAll('.bk-hlr').forEach(function (el) { var r = rows[+el.dataset.r], sg = SONGS[r[0]];
       el.innerHTML = '<div class="art bk-hla" data-art="' + r[0] + '"></div><div class="bk-tx"><b>' + sg.t + '</b><small>' + sg.a + ' · ' + r[1] + '</small></div><button class="play js-play bk-hlp" data-song="' + r[0] + '" aria-label="재생">' + svg('play', 16).replace('<svg', '<svg class="i-play"') + svg('pause', 16).replace('<svg', '<svg class="i-pause"') + '</button>'; });
       if (typeof paintArt === 'function') document.querySelectorAll('.bk-hl').forEach(function (h) { paintArt(h); }); }
+    if (st.run && playing && st.heard) st.heard[c] = 1;
     var sv = !!st.saved[c];
     document.querySelectorAll('.bk-save').forEach(function (b) { b.classList.toggle('on', sv); b.querySelector('span').textContent = sv ? '저장됨' : '저장'; });
     document.querySelectorAll('.bk-now').forEach(function (n) { n.classList.toggle('playing', !!playing); });
@@ -4611,6 +4615,30 @@ function dzLookup(s) {
   });
   paintCal();
 
+  /* ---- 지금 복귀: own bottom sheet instead of the old frame ---- */
+  var ret = document.createElement('div'); ret.id = 'bkRet'; ret.className = 'bk-modal';
+  ret.innerHTML = '<div class="bk-sheet"><span class="bk-badge">Back to work</span><h3 class="rt-h">업무로 돌아갈까요?</h3><p class="bk-p rt-p"></p>'
+    + '<div class="rt-stats"><div><small>쉰 시간</small><b class="rt-a">0:00</b></div><div><small>들은 곡</small><b class="rt-b">0곡</b></div><div><small>평균 심박</small><b class="rt-c">68</b></div></div>'
+    + '<button class="bk-primary rt-go">지금 복귀하기</button><button class="bk-ghost rt-stay">계속 쉬기</button></div>';
+  phone.appendChild(ret);
+  st.heard = {};
+  function openRet(done) {
+    var S = window.__brk ? window.__brk.get() : { rem: 0, tot: 0 }, el = Math.max(0, S.tot - S.rem), left = Math.max(0, S.rem);
+    ret.querySelector('.rt-h').textContent = done ? '휴게가 끝났어요' : '업무로 돌아갈까요?';
+    ret.querySelector('.rt-p').textContent = done ? '잘 쉬었어요. 몸 리듬에 맞춰 다시 시작해 볼까요?' : '남은 휴게 ' + Math.ceil(left / 60) + '분이 있어요. 지금 복귀하면 오늘 휴게 기록에 저장돼요.';
+    ret.querySelector('.rt-a').textContent = Math.floor(el / 60) + ':' + String(el % 60).padStart(2, '0');
+    ret.querySelector('.rt-b').textContent = Object.keys(st.heard).length + '곡';
+    ret.querySelector('.rt-c').textContent = 66 + Math.round(Math.random() * 4);
+    ret.querySelector('.rt-go').textContent = done ? '업무로 돌아가기' : '지금 복귀하기';
+    ret.querySelector('.rt-stay').style.display = done ? 'none' : '';
+    ret.classList.add('on');
+  }
+  ret.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (e.target.closest('.rt-go')) { ret.classList.remove('on'); st.run = false; window.__brkRun = false; playing = false; syncPlay(); resetBreak(); st.heard = {}; selectTab('home'); toast('휴게 기록을 저장했어요'); return; }
+    if (e.target.closest('.rt-stay') || e.target === ret) ret.classList.remove('on');
+  });
+
   /* ---- clicks ---- */
   function startBreak() {
     st.run = true; window.__brkRun = true; st.end = new Date(Date.now() + st.mins * 60000);
@@ -4620,7 +4648,7 @@ function dzLookup(s) {
     paintBreak(); toast('휴게를 시작했어요 · ' + hhmm(st.end) + ' 복귀');
   }
   function resetBreak() { st.run = false; window.__brkRun = false; if (window.__brk) window.__brk.set(st.mins); paintBreak(); }
-  document.addEventListener('click', function (e) {
+  window.addEventListener('click', function (e) {
     var t = e.target;
     var sk = t.closest('.bk-skip');
     if (sk) { e.stopPropagation(); e.preventDefault(); if (!st.run) return; var c0 = window.__cur(), k = BREAK_SONGS.indexOf(c0); k = (k < 0 ? 0 : k) + (+sk.dataset.sk); k = (k + BREAK_SONGS.length) % BREAK_SONGS.length; st.bi = k + 1; setSong(BREAK_SONGS[k]); playing = true; syncPlay(); paintBreak(); return; }
@@ -4638,6 +4666,7 @@ function dzLookup(s) {
       var dg = $('#b3d .b3num .dg'); var m = parseInt(dg && dg.textContent, 10); st.mins = m > 0 ? m : 30;
       resetBreak(); __synco.figGo('11_5352'); return;
     }
+    if ((sid === 'F11_5352' || sid === 'F11_5403') && fd === '11_5889') { e.stopPropagation(); e.preventDefault(); openRet(false); return; }
     if ((sid === 'F11_5352' || sid === 'F11_5403') && fd === '11_5833') { e.stopPropagation(); e.preventDefault(); if (st.run && window.__brk) { window.__brk.add(300); st.end = new Date(st.end.getTime() + 300000); st.mins += 5; paintBreak(); toast('5분 연장했어요 · ' + hhmm(st.end) + ' 복귀'); } return; }
     if (sid === 'F11_5403' && fd === '11_5352' && st.run) { setTimeout(function () { playing = true; syncPlay(); paintBreak(); }, 0); }
     setTimeout(paintBreak, 80);
@@ -4656,7 +4685,7 @@ function dzLookup(s) {
     }
     paintBreak();
   }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
-  setInterval(function () { if (st.run && window.__brk && window.__brk.get().rem <= 0) { st.run = false; window.__brkRun = false; paintBreak(); toast('휴게가 끝났어요'); } }, 1000);
+  setInterval(function () { if (st.run && window.__brk && window.__brk.get().rem <= 0) { st.run = false; window.__brkRun = false; paintBreak(); playing = false; syncPlay(); openRet(true); } }, 1000);
   paintBreak();
 })();
 
