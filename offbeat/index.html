@@ -2093,6 +2093,22 @@ body.bk-ready-state .bk-skip{display:none}
 .pk-t.day small,.pk-t.day b,.pk-t.day em,.pk-t.day .pk-ti{color:#12305a}
 .pk-t.night small,.pk-t.night b,.pk-t.night em{color:#fff}
 .pk-t em{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;font-size:11.5px!important;line-height:1.35}
+
+.pk-boxbtn{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:15px;background:rgba(17,17,19,.06);font:600 12.5px/1 var(--font);color:#111113}
+#pkBox{position:absolute;inset:0;z-index:25;background:#fcfcfc;overflow-y:auto;padding:58px 24px 140px;display:none;scrollbar-width:none}#pkBox::-webkit-scrollbar{display:none}
+#pkBox.on{display:block;animation:pbin .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes pbin{from{transform:translateX(24px);opacity:0}}
+.pb-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:16px}
+.pb-top b{text-align:center;font:700 17px var(--font);color:#111113}
+.pb-back{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 12px -6px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center}.pb-back svg{width:20px;height:20px}
+.pb-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;height:44px;padding:4px;border-radius:22px;background:rgba(17,17,19,.06)}
+.pb-seg button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:18px;background:none;font:600 14px/1 var(--font);color:#6b6b74}
+.pb-seg button.on{color:#111113}.pb-seg em{font-style:normal;display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:9px;background:rgba(17,17,19,.08);font:700 11px/1 var(--font)}
+.pb-seg button.on em{background:#d4ff3a}
+.pb-ind{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:transform .35s cubic-bezier(.2,.9,.3,1.1)}
+.pb-sum{display:flex;gap:8px;margin:16px 0 12px}.pb-sum span{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:14px;background:#fff;border:1px solid #e2e2e8;font:600 12px/1 var(--font);color:#4a4a52}
+.pb-it{background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px -16px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05)}
+.pb-it p{margin:12px 0;font:500 14px/1.45 var(--font);color:#111113}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4816,14 +4832,14 @@ function dzLookup(s) {
     + '<div class="pk-t day"><span class="pk-ti">' + ic.sun + '</span><small>상대 · 뉴욕</small><b>13:10</b><em>낮 · 점심 먹고 졸릴 때</em></div></div>'
     + '<button class="pk-send">' + ic.hand + '뉴욕으로 콕 보내기</button></div>'
     /* received */
-    + '<div class="pk-sh"><h2>받은 콕 <span class="pk-n">12</span></h2></div>'
+    + '<div class="pk-sh"><h2>받은 콕 <span class="pk-n">12</span></h2><button class="pk-boxbtn" data-tab="recv">콕 모음 ›</button></div>'
     + RECV.map(function (r) { var s = SONGS[r.s]; return '<div class="pk-rc" data-open="11_2980"><div class="pk-rh"><span class="pk-gl">' + ic.globe + '</span><div><b>' + r.c + '</b><small>' + r.t + '</small></div>' + (r.n ? '<span class="pk-new">NEW</span>' : '') + '</div><p>' + r.m + '</p><div class="pk-song"><div class="art pk-art" data-art="' + r.s + '"></div><div class="pk-tx"><b>' + s.t + '</b><small>' + s.a + '</small></div>' + play(r.s) + '</div></div>'; }).join('')
     + '<button class="pk-all">받은 메시지 전체 보기 <span>12</span> ›</button>'
     /* collection */
     + '<div class="pk-sh"><h2>콕으로 받은 노래 모음</h2><button class="mall js-play pk-allp" data-song="' + BOX[0][0] + '"><i></i>모두 재생</button></div>'
     + '<div class="pk-box">' + BOX.map(function (x) { var s = SONGS[x[0]]; return '<button class="pk-bx" data-song="' + x[0] + '"><div class="pk-bw"><div class="art pk-bart" data-art="' + x[0] + '"></div><span class="pk-from">' + x[1] + '에서</span></div><b>' + s.t + '</b><small>' + s.a + '</small></button>'; }).join('') + '</div>'
     /* sent */
-    + '<div class="pk-sh"><h2>보낸 콕</h2></div><div class="pk-sent">' + SENT.map(function (x) { var s = SONGS[x[1]]; return '<div class="pk-sr"><div class="art pk-sart" data-art="' + x[1] + '"></div><div class="pk-tx"><b>' + x[0] + '</b><small>' + s.t + ' · ' + s.a + '</small></div><span class="pk-st ' + x[3] + '">' + x[2] + '</span></div>'; }).join('') + '</div>'
+    + '<div class="pk-sh"><h2>보낸 콕</h2><button class="pk-boxbtn" data-tab="sent">콕 모음 ›</button></div><div class="pk-sent">' + SENT.map(function (x) { var s = SONGS[x[1]]; return '<div class="pk-sr"><div class="art pk-sart" data-art="' + x[1] + '"></div><div class="pk-tx"><b>' + x[0] + '</b><small>' + s.t + ' · ' + s.a + '</small></div><span class="pk-st ' + x[3] + '">' + x[2] + '</span></div>'; }).join('') + '</div>'
     + '</div>';
   fgc.querySelectorAll('.fh').forEach(function (b) { b.remove(); });
   fgc.insertAdjacentHTML('beforeend', html);
@@ -4836,8 +4852,44 @@ function dzLookup(s) {
     var g = function (id) { e.stopPropagation(); __synco.figGo(id); };
     if (e.target.closest('.pk-send')) return g('11_4207');
     if (e.target.closest('.pk-other')) return g('11_4329');
-    if (e.target.closest('.pk-all')) return g('11_3388');
+    var bb = e.target.closest('.pk-boxbtn'); if (bb) { e.stopPropagation(); return openBox(bb.dataset.tab); }
+    if (e.target.closest('.pk-all')) { e.stopPropagation(); return openBox('recv'); }
     var rc = e.target.closest('[data-open]'); if (rc) return g(rc.dataset.open);
+  });
+
+  /* ---- 콕 모음 page: received + sent together ---- */
+  var ALLR = [
+    ['뉴욕', '오후 2:04', '점심 먹고 졸릴 때 들어요. 힘내요!', 5, 1], ['런던', '오전 7:30', '퇴근길에 생각나서 보내요', 0, 1], ['도쿄', '어제 오후 11:12', '야근 중이면 이거 들어요', 17, 0],
+    ['서울', '어제 오후 9:40', '오늘 하루 수고했어요', 16, 0], ['상파울루', '어제 오후 3:02', '여긴 아직 오후예요 ☀️', 19, 0], ['파리', '12월 9일', '산책하면서 들었던 곡', 0, 0],
+    ['뉴욕', '12월 9일', '출근길 지하철에서', 5, 0], ['도쿄', '12월 8일', '새벽 감성 한 곡', 17, 0], ['런던', '12월 8일', '비 오는 날엔 이거', 16, 0],
+    ['부산', '12월 7일', '바다 보면서 들어봐요', 19, 0], ['서울', '12월 6일', '잠 안 올 때', 17, 0], ['인천', '12월 5일', '공항 가는 길에', 5, 0]];
+  var ALLS = [['뉴욕', '오늘 오전 3:12', 19, '도착함', ''], ['도쿄', '어제 오후 11:40', 17, '들었어요 ♪', 'on'], ['런던', '12월 9일', 0, '들었어요 ♪', 'on'], ['서울', '12월 8일', 16, '도착함', ''], ['상파울루', '12월 6일', 5, '들었어요 ♪', 'on']];
+  var pg = document.createElement('div'); pg.id = 'pkBox';
+  pg.innerHTML = '<div class="pb-top"><button class="pb-back" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>콕 모음</b><span></span></div>'
+    + '<div class="pb-seg"><button data-pt="recv">받은 콕 <em>' + ALLR.length + '</em></button><button data-pt="sent">보낸 콕 <em>' + ALLS.length + '</em></button><i class="pb-ind"></i></div>'
+    + '<div class="pb-sum"></div><div class="pb-list"></div>';
+  phone.appendChild(pg);
+  var ptab = 'recv';
+  function renderBox() {
+    pg.querySelectorAll('[data-pt]').forEach(function (b, k) { b.classList.toggle('on', b.dataset.pt === ptab); if (b.dataset.pt === ptab) pg.querySelector('.pb-ind').style.transform = 'translateX(' + (k * 100) + '%)'; });
+    var L = pg.querySelector('.pb-list'), S = pg.querySelector('.pb-sum');
+    if (ptab === 'recv') {
+      var cities = {}; ALLR.forEach(function (r) { cities[r[0]] = 1; });
+      S.innerHTML = '<span>' + Object.keys(cities).length + '개 도시에서</span><span>새 콕 ' + ALLR.filter(function (r) { return r[4]; }).length + '개</span>';
+      L.innerHTML = ALLR.map(function (r) { var s = SONGS[r[3]]; return '<div class="pb-it"><div class="pk-rh"><span class="pk-gl">' + ic.globe + '</span><div><b>' + r[0] + '</b><small>' + r[1] + '에 보냄</small></div>' + (r[4] ? '<span class="pk-new">NEW</span>' : '') + '</div><p>' + r[2] + '</p><div class="pk-song"><div class="art pk-art" data-art="' + r[3] + '"></div><div class="pk-tx"><b>' + s.t + '</b><small>' + s.a + '</small></div>' + play(r[3]) + '</div></div>'; }).join('');
+    } else {
+      S.innerHTML = '<span>들은 사람 ' + ALLS.filter(function (r) { return r[4]; }).length + '명</span><span>답장 기다리는 중 ' + ALLS.filter(function (r) { return !r[4]; }).length + '개</span>';
+      L.innerHTML = '<div class="pk-sent">' + ALLS.map(function (x) { var s = SONGS[x[2]]; return '<div class="pk-sr"><div class="art pk-sart" data-art="' + x[2] + '"></div><div class="pk-tx"><b>' + x[0] + ' <small style="display:inline">· ' + x[1] + '</small></b><small>' + s.t + ' · ' + s.a + '</small></div><span class="pk-st ' + x[4] + '">' + x[3] + '</span></div>'; }).join('') + '</div>';
+    }
+    if (typeof paintArt === 'function') paintArt(L);
+    if (typeof syncPlay === 'function') try { syncPlay(); } catch (e) {}
+  }
+  function openBox(t) { ptab = t || 'recv'; renderBox(); pg.scrollTop = 0; pg.classList.add('on'); }
+  pg.addEventListener('click', function (e) {
+    if (e.target.closest('.js-play')) return;
+    e.stopPropagation();
+    var t = e.target.closest('[data-pt]'); if (t) { ptab = t.dataset.pt; renderBox(); pg.scrollTop = 0; return; }
+    if (e.target.closest('.pb-back')) pg.classList.remove('on');
   });
 
   /* intro popup */
@@ -4858,7 +4910,7 @@ function dzLookup(s) {
     var on = document.querySelector('.screen.on'), id = on && on.dataset.s; if (id === prev) return;
     var p = prev && document.querySelector('[data-s="' + prev + '"]'); prev = id;
     if (id === 'F11_4706') { fit(); if (!pkShown) { pkShown = true; var never = false; try { never = localStorage.getItem('synco.pkintro') === '0'; } catch (er) {} if (!never) setTimeout(function () { intro.querySelector('input').checked = false; intro.classList.add('on'); }, 250); } }
-    else intro.classList.remove('on');
+    else { intro.classList.remove('on'); pg.classList.remove('on'); }
   }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 })();
 
