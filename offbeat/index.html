@@ -2021,6 +2021,28 @@ body.bk-ready-state .bk-skip{display:none}
 .rt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
 .rt-stats div{padding:12px;border-radius:16px;background:#f4f4f6;display:flex;flex-direction:column;gap:4px}
 .rt-stats small{font:500 12px var(--font);color:#8e8e97}.rt-stats b{font:700 20px 'Space Grotesk',var(--font);color:#111113;font-variant-numeric:tabular-nums}
+
+#bkDone{position:absolute;inset:0;z-index:25;background:#fcfcfc;display:none;flex-direction:column;align-items:center;padding:96px 24px 0}
+#bkDone.on{display:flex;animation:bkfade .3s ease-out}
+.dn-rip{position:relative;width:184px;height:184px;display:grid;place-items:center;margin-bottom:34px}
+.dn-rip i{position:absolute;inset:0;border-radius:50%;background:#e6f2fd;border:1px solid #d3e3f2}
+.dn-rip i:nth-child(2){inset:24px;background:#cfe6fb;border:0}
+.dn-rip i:nth-child(3){inset:46px;background:#9dcdf6;border:0;box-shadow:0 10px 24px -10px rgba(60,120,200,.5)}
+#bkDone.on .dn-rip i:nth-child(1){animation:dnr 1.6s ease-out infinite}#bkDone.on .dn-rip i:nth-child(2){animation:dnr 1.6s .2s ease-out infinite}
+@keyframes dnr{0%,100%{transform:scale(1)}30%{transform:scale(1.04)}}
+.dn-w{position:relative;width:34px;height:34px}.dn-w svg{width:100%;height:100%}
+#bkDone.on .dn-w{animation:dnv .9s ease-in-out 3}
+@keyframes dnv{0%,100%{transform:none}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}}
+#bkDone h2{margin:0 0 10px;font:700 24px var(--font);color:#111113}
+.dn-p{margin:0;text-align:center;font:500 14px/1.6 var(--font);color:#8e8e97}
+.dn-chips{display:flex;gap:8px;margin-top:20px}
+.dn-c{height:32px;line-height:30px;padding:0 13px;border-radius:16px;border:1px solid #dcdce2;background:#fff;font:600 12px var(--font);color:#111113}
+.dn-c.dark{background:#111113;border-color:#111113;color:#fff}.dn-keep.on{background:#d4ff3a;border-color:#d4ff3a}
+.dn-btns{position:absolute;left:24px;right:24px;top:600px;display:flex;flex-direction:column;gap:14px}
+.dn-btns .bk-primary{height:56px;border-radius:28px}
+.dn-save{height:56px;border-radius:28px;background:#fff;border:1px solid #d6d6dc;font:700 16px var(--font);color:#111113}
+.dn-save.on{color:#9a9aa2;background:#fafafa}
+@media (prefers-reduced-motion:reduce){#bkDone.on .dn-rip i,#bkDone.on .dn-w{animation:none}}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4635,9 +4657,38 @@ function dzLookup(s) {
   }
   ret.addEventListener('click', function (e) {
     e.stopPropagation();
-    if (e.target.closest('.rt-go')) { ret.classList.remove('on'); st.run = false; window.__brkRun = false; playing = false; syncPlay(); resetBreak(); st.heard = {}; selectTab('home'); toast('휴게 기록을 저장했어요'); return; }
+    if (e.target.closest('.rt-go')) { ret.classList.remove('on'); playing = false; syncPlay(); openDone(true); return; }
     if (e.target.closest('.rt-stay') || e.target === ret) ret.classList.remove('on');
   });
+
+  /* ---- B11 복귀할 시간이에요 / B12 하이라이트 저장됨 ---- */
+  var done = document.createElement('div'); done.id = 'bkDone';
+  done.innerHTML = '<div class="dn-rip"><i></i><i></i><i></i><span class="dn-w"><svg viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="6.5" width="10" height="11" rx="3"/><path d="M9.5 6.5l.6-3h3.8l.6 3M9.5 17.5l.6 3h3.8l.6-3"/></svg></span></div>'
+    + '<h2>복귀할 시간이에요</h2><p class="dn-p"></p><div class="dn-chips"><span class="dn-c dark"></span><button class="dn-c dn-keep">끝까지 재생</button></div>'
+    + '<div class="dn-btns"><button class="bk-primary dn-go">업무로 돌아가기</button><button class="dn-save">이 하이라이트 저장하기</button></div>';
+  phone.appendChild(done);
+  var bpmOf = function (s) { return Math.round(60 / ((s && s.beat) || .8)); };
+  function openDone(early) {
+    var S = window.__brk ? window.__brk.get() : { rem: 0, tot: 0 }, el = Math.max(60, S.tot - S.rem);
+    var ids = Object.keys(st.heard).map(Number); if (!ids.length) ids = [window.__cur()];
+    var bs = ids.map(function (i) { return bpmOf(SONGS[i]); }), lo = Math.min.apply(0, bs), hi = Math.max.apply(0, bs);
+    st.hl = ids;
+    done.querySelector('.dn-p').innerHTML = (early ? '휴게를 조금 일찍 마쳤어요.' : '손목 진동으로 알려드렸어요.') + '<br>' + Math.round(el / 60) + '분 동안 하이라이트 ' + ids.length + '곡을 들었어요.';
+    done.querySelector('.dn-c.dark').textContent = '평균 템포 ' + lo + ' → ' + (hi === lo ? hi + 6 : hi) + ' BPM';
+    var sv = done.querySelector('.dn-save'); sv.classList.remove('on'); sv.disabled = false; sv.textContent = '이 하이라이트 저장하기';
+    done.querySelector('.dn-keep').classList.toggle('on', !!playing);
+    st.run = false; window.__brkRun = false; paintBreak();
+    done.classList.add('on');
+    try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
+  }
+  done.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (e.target.closest('.dn-go')) { done.classList.remove('on'); playing = false; syncPlay(); resetBreak(); st.heard = {}; selectTab('home'); return; }
+    if (e.target.closest('.dn-keep')) { var k = e.target.closest('.dn-keep'); playing = !playing; syncPlay(); k.classList.toggle('on', !!playing); toast(playing ? '지금 곡을 끝까지 들려드릴게요' : '재생을 멈췄어요'); return; }
+    var sv = e.target.closest('.dn-save');
+    if (sv && !sv.disabled) { sv.disabled = true; sv.classList.add('on'); sv.textContent = '저장됨 ✓'; (st.hl || []).forEach(function (i) { st.saved[i] = 1; }); try { localStorage.setItem('synco.saved', JSON.stringify(st.saved)); } catch (er) {} toast('하이라이트 ' + (st.hl || []).length + '곡을 Mine에 저장했어요'); }
+  });
+  new MutationObserver(function () { if (done.classList.contains('on') && !document.querySelector('section[data-g="11_5352"].on, section[data-g="11_5456"].on')) done.classList.remove('on'); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 
   /* ---- clicks ---- */
   function startBreak() {
@@ -4685,7 +4736,7 @@ function dzLookup(s) {
     }
     paintBreak();
   }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
-  setInterval(function () { if (st.run && window.__brk && window.__brk.get().rem <= 0) { st.run = false; window.__brkRun = false; paintBreak(); playing = false; syncPlay(); openRet(true); } }, 1000);
+  setInterval(function () { if (st.run && window.__brk && window.__brk.get().rem <= 0) { st.run = false; window.__brkRun = false; paintBreak(); playing = false; syncPlay(); openDone(false); } }, 1000);
   paintBreak();
 })();
 
