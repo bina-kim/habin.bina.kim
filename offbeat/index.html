@@ -2109,6 +2109,15 @@ body.bk-ready-state .bk-skip{display:none}
 .pb-sum{display:flex;gap:8px;margin:16px 0 12px}.pb-sum span{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:14px;background:#fff;border:1px solid #e2e2e8;font:600 12px/1 var(--font);color:#4a4a52}
 .pb-it{background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px -16px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05)}
 .pb-it p{margin:12px 0;font:500 14px/1.45 var(--font);color:#111113}
+
+.pk-ent{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pk-eb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border-radius:22px;background:#fff;text-align:left;box-shadow:0 8px 22px -16px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05)}
+.pk-eb.dark{background:#111113;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.pk-ei{width:36px;height:36px;border-radius:50%;background:#f2f2f5;display:grid;place-items:center;color:#111113;margin-bottom:10px}.pk-ei svg{width:19px;height:19px}
+.pk-eb.dark .pk-ei{background:#d4ff3a}
+.pk-eb b{font:700 16px var(--font);color:#111113}.pk-eb small{font:500 12px var(--font);color:#8e8e97}
+.pk-eb.dark b{color:#fff}.pk-eb.dark small{color:#b8b8c0}
+.pk-ent+.pk-sh{margin-top:28px}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4831,15 +4840,12 @@ function dzLookup(s) {
     + '<div class="pk-gap"><span>+10h</span></div>'
     + '<div class="pk-t day"><span class="pk-ti">' + ic.sun + '</span><small>상대 · 뉴욕</small><b>13:10</b><em>낮 · 점심 먹고 졸릴 때</em></div></div>'
     + '<button class="pk-send">' + ic.hand + '뉴욕으로 콕 보내기</button></div>'
-    /* received */
-    + '<div class="pk-sh"><h2>받은 콕 <span class="pk-n">12</span></h2><button class="pk-boxbtn" data-tab="recv">콕 모음 ›</button></div>'
-    + RECV.map(function (r) { var s = SONGS[r.s]; return '<div class="pk-rc" data-open="11_2980"><div class="pk-rh"><span class="pk-gl">' + ic.globe + '</span><div><b>' + r.c + '</b><small>' + r.t + '</small></div>' + (r.n ? '<span class="pk-new">NEW</span>' : '') + '</div><p>' + r.m + '</p><div class="pk-song"><div class="art pk-art" data-art="' + r.s + '"></div><div class="pk-tx"><b>' + s.t + '</b><small>' + s.a + '</small></div>' + play(r.s) + '</div></div>'; }).join('')
-    + '<button class="pk-all">받은 메시지 전체 보기 <span>12</span> ›</button>'
+    /* two entry buttons */
+    + '<div class="pk-ent"><button class="pk-eb pk-boxbtn2" data-tab="recv"><span class="pk-ei">' + ic.globe + '</span><b>콕 모음</b><small>받은 12 · 보낸 5</small></button>'
+    + '<button class="pk-eb dark pk-listen"><span class="pk-ei">' + ic.hand + '</span><b>받은 콕 듣기</b><small>새 콕 2개 도착</small></button></div>'
     /* collection */
     + '<div class="pk-sh"><h2>콕으로 받은 노래 모음</h2><button class="mall js-play pk-allp" data-song="' + BOX[0][0] + '"><i></i>모두 재생</button></div>'
     + '<div class="pk-box">' + BOX.map(function (x) { var s = SONGS[x[0]]; return '<button class="pk-bx" data-song="' + x[0] + '"><div class="pk-bw"><div class="art pk-bart" data-art="' + x[0] + '"></div><span class="pk-from">' + x[1] + '에서</span></div><b>' + s.t + '</b><small>' + s.a + '</small></button>'; }).join('') + '</div>'
-    /* sent */
-    + '<div class="pk-sh"><h2>보낸 콕</h2><button class="pk-boxbtn" data-tab="sent">콕 모음 ›</button></div><div class="pk-sent">' + SENT.map(function (x) { var s = SONGS[x[1]]; return '<div class="pk-sr"><div class="art pk-sart" data-art="' + x[1] + '"></div><div class="pk-tx"><b>' + x[0] + '</b><small>' + s.t + ' · ' + s.a + '</small></div><span class="pk-st ' + x[3] + '">' + x[2] + '</span></div>'; }).join('') + '</div>'
     + '</div>';
   fgc.querySelectorAll('.fh').forEach(function (b) { b.remove(); });
   fgc.insertAdjacentHTML('beforeend', html);
@@ -4852,7 +4858,8 @@ function dzLookup(s) {
     var g = function (id) { e.stopPropagation(); __synco.figGo(id); };
     if (e.target.closest('.pk-send')) return g('11_4207');
     if (e.target.closest('.pk-other')) return g('11_4329');
-    var bb = e.target.closest('.pk-boxbtn'); if (bb) { e.stopPropagation(); return openBox(bb.dataset.tab); }
+    var bb = e.target.closest('.pk-boxbtn2'); if (bb) { e.stopPropagation(); return openBox('recv'); }
+    if (e.target.closest('.pk-listen')) return g('11_2980');
     if (e.target.closest('.pk-all')) { e.stopPropagation(); return openBox('recv'); }
     var rc = e.target.closest('[data-open]'); if (rc) return g(rc.dataset.open);
   });
