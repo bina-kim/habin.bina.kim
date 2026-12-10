@@ -1928,18 +1928,6 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .mos{gap:0}
 .screen:not(.on) .fv-ic,.screen.fv:not(.on),.screen.fv:not(.on) *{pointer-events:none!important}
 
-/* YouTube player box */
-#ytbox{position:absolute;z-index:60;overflow:hidden;background:#000;border-radius:20px;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);transition:left .45s var(--spring,cubic-bezier(.2,.9,.3,1.1)),top .45s var(--spring,cubic-bezier(.2,.9,.3,1.1)),width .45s,height .45s,border-radius .45s,opacity .25s}
-#ytbox.big{left:24px;top:268px;width:345px;height:224px}
-#ytbox.pip{left:177px;top:470px;width:200px;height:200px;border-radius:18px}
-#ytbox.off{opacity:0;pointer-events:none;transform:scale(.9)}
-#ytbox #ytv,#ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#ytbox .ytx{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:600 16px/26px var(--font);text-align:center;z-index:2}
-#ytbox .ytexp{display:none;position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/13px no-repeat;z-index:2}
-#ytbox.pip .ytexp{display:block}#ytbox.big .ytx{display:none}
-#ytbox .ythint{display:none;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.65);color:#fff;font:500 11px var(--font);pointer-events:none;z-index:2}
-#ytbox.tap .ythint{display:block}
-body.yt-on #p1d .p1v{opacity:0;transition:opacity .3s}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -2894,9 +2882,8 @@ function covBoot() { const m = covLoad(); SONGS.forEach(s => { const c = m[s.a +
 function setPlayerBg() { const s = SONGS[cur]; $('#pcover').style.backgroundImage = s.cover ? `url("${s.cover}")` : 'none'; $('#pcover').classList.toggle('on', !!s.cover); }
 setTimeout(covBoot, 0);
 function playAudio() {
-  if (window.ytPlay && window.ytPlay(cur)) return;
   const s = SONGS[cur];
-  if (!s.preview) { $('#pstate').textContent = '미리듣기 불러오는 중'; lookup(s).then(() => { if (SONGS[cur] === s && playing && s.preview) playAudio(); else if (!s.preview && SONGS[cur] === s && playing) { $('#pstate').textContent = '미리듣기 없음'; playing = false; syncPlay(); noSound(); } }); return; }
+  if (!s.preview) { $('#pstate').textContent = '미리듣기 불러오는 중'; lookup(s).then(() => s.preview || dzLookup(s)).then(() => { if (SONGS[cur] === s && playing && s.preview) playAudio(); else if (!s.preview && SONGS[cur] === s && playing) { $('#pstate').textContent = '미리듣기 없음'; playing = false; syncPlay(); noSound(); } }); return; }
   if (audio.src !== s.preview) { audio.src = s.preview; }
   $('#pstate').textContent = '미리듣기 30초';
   audio.play().catch(err => { playing = false; syncPlay(); if (!err || err.name !== 'AbortError') noSound(); });
@@ -4369,51 +4356,23 @@ function musicHTML(k) {
   setInterval(function () { t++; var on = document.querySelector('section[data-g="11_6078"].on'); if (on) paint(); }, 2200);
 })();
 
-/* ===================== real playback: YouTube IFrame player, always visible (YouTube's embed rules) =====================
-   on the player screen the video sits where the record is; elsewhere it shrinks to a picture-in-picture card */
-(function () {
-  var phone = document.getElementById('phone') || document.body;
-  var box = document.createElement('div'); box.id = 'ytbox'; box.className = 'off';
-  box.innerHTML = '<div id="ytv"></div><button class="ytx tap" aria-label="닫기">×</button><button class="ytexp tap" aria-label="플레이어 열기"></button><span class="ythint">영상을 한 번 탭하면 소리가 나요</span>';
-  phone.appendChild(box);
-  var ytp = null, ready = false, failed = false, pending = null, curId = null, started = false;
-  var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true;
-  sc.onerror = function () { failed = true; };
-  window.onYouTubeIframeAPIReady = function () {
-    try {
-      ytp = new YT.Player('ytv', { width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
-        events: {
-          onReady: function () { ready = true; if (pending != null) go(pending); },
-          onStateChange: function (e) { if (e.data === 1) { box.classList.remove('tap'); started = true; } if (e.data === 0) { var n = document.querySelector('[data-next]'); if (n) n.click(); } },
-          onError: function () { box.classList.add('off'); if (typeof noSound === 'function') noSound(); }
-        } });
-    } catch (err) { failed = true; }
-  };
-  document.head.appendChild(sc);
-  setTimeout(function () { if (!window.YT || !window.YT.Player) failed = failed || !ready; }, 8000);
-  function layout() {
-    var big = !!document.querySelector('section[data-g="11_6078"].on:not([data-s="F11_6296"])');
-    box.classList.toggle('big', big); box.classList.toggle('pip', !big);
-    document.body.classList.toggle('yt-on', big && !box.classList.contains('off'));
-  }
-  function go(i) {
-    pending = null; var id = YTID[i]; box.classList.remove('off'); layout();
-    try { audio.pause(); } catch (e) {}
-    if (curId !== id) { ytp.loadVideoById(id); curId = id; } else ytp.playVideo();
-    setTimeout(function () { try { if (playing && ytp.getPlayerState() !== 1) box.classList.add('tap'); } catch (e) {} }, 2000);
-  }
-  window.ytPlay = function (i) {
-    if (failed || !YTID[i]) return false;
-    box.classList.remove('off'); layout();
-    if (!ready) { pending = i; setTimeout(function () { if (!ready && pending === i) { box.classList.add('off'); layout(); if (typeof noSound === 'function') noSound(); } }, 7000); return true; }
-    go(i); return true;
-  };
-  window.ytPause = function () { try { if (ready) ytp.pauseVideo(); } catch (e) {} };
-  box.querySelector('.ytx').addEventListener('click', function (e) { e.stopPropagation(); window.ytPause(); box.classList.add('off'); layout(); if (playing) { playing = false; syncPlay(); } });
-  box.querySelector('.ytexp').addEventListener('click', function (e) { e.stopPropagation(); if (typeof openPlayer === 'function') openPlayer(); });
-  new MutationObserver(layout).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
-  layout();
-})();
+/* ===================== audio only: 30-second previews (Apple, then Deezer as backup) ===================== */
+function dzLookup(s) {
+  if (s.dz) return s.dz;
+  return s.dz = new Promise(function (res) {
+    var cb = 'dz' + Math.random().toString(36).slice(2), sc = document.createElement('script');
+    var done = function () { try { delete window[cb]; } catch (e) {} sc.remove(); res(); };
+    var t = setTimeout(done, 7000);
+    window[cb] = function (d) { clearTimeout(t);
+      var norm = function (x) { return (x || '').toLowerCase().replace(/[^a-z0-9가-힣ぁ-んァ-ン一-龥]/g, ''); };
+      var want = norm(s.t).slice(0, 6), list = (d && d.data) || [];
+      var hit = list.filter(function (x) { return x.preview && norm(x.title).indexOf(want) > -1; })[0] || list.filter(function (x) { return x.preview; })[0];
+      if (hit) s.preview = hit.preview; done(); };
+    sc.onerror = function () { clearTimeout(t); done(); };
+    sc.src = 'https://api.deezer.com/search?q=' + encodeURIComponent((s.q2 || (s.a + ' ' + s.t))) + '&limit=8&output=jsonp&callback=' + cb;
+    document.head.appendChild(sc);
+  });
+}
 
 window.__cur = () => cur;
 /* ===================== v18j · Awake page + vertical feed ===================== */
