@@ -3299,7 +3299,7 @@ $('#laClose').addEventListener('click', e => { e.stopPropagation(); $('#island')
 $('#laWatch').addEventListener('click', e => { e.stopPropagation(); snack('워치로 휴게 알림을 보냈어요'); });
 $('#laGo').addEventListener('click', e => { e.stopPropagation(); $('#island').classList.remove('open'); selectTab('time'); });
 $('#lsNotifs').addEventListener('click', e => { const b = e.target.closest('[data-lsn]'); if (!b) return; const k = b.dataset.lsn; b.classList.add('gone');
-  setTimeout(() => { if (k === 'body') { setSong(0); playing = true; syncPlay(); setHome('wake'); selectTab('home'); } else if (k === 'kok') { selectTab('kok'); setTimeout(() => show('pokes'), 50); } else selectTab('time'); }, 300); });
+  setTimeout(() => { if (k === 'body') { setSong(0); setHome('wake'); selectTab('home'); } else if (k === 'kok') { selectTab('kok'); setTimeout(() => show('pokes'), 50); } else selectTab('time'); }, 300); });
 $('#lsUnlock').addEventListener('click', () => { $('#lsLock').classList.add('off'); $('#lsHome').classList.remove('off'); setTimeout(() => $('#island').classList.add('open'), 500); });
 $('#lsLockBack').addEventListener('click', () => { $('#lsHome').classList.add('off'); $('#lsLock').classList.remove('off'); $('#island').classList.remove('open'); });
 $('#openApp').addEventListener('click', () => { $('#island').classList.remove('open'); selectTab('home'); });
@@ -3850,9 +3850,7 @@ function figGo(id, noPush) {
   const curS = ($('.screen.on') || {}).dataset; if (!noPush && curS && curS.s) figStack.push(curS.s);
   if (figStack.length > 40) figStack.shift();
   show('F' + id); const sc = $(`[data-s="F${id}"] .fgs`); if (sc) sc.scrollTop = 0;
-  if (['11_6078', '11_6224', '11_6411', '11_6488'].includes(id)) { if (!playing) { playing = true; syncPlay(); } }
   if (id === '11_6150' || id === '11_5403') { playing = false; syncPlay(); }
-  if (id === '11_5352' && !playing && figStack[figStack.length - 1] === 'F11_5403') { playing = true; syncPlay(); }
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-fd]'); if (!b) return; e.stopPropagation(); const d = b.dataset.fd;
