@@ -2007,6 +2007,8 @@ body.bk-ready-state .bk-now,body:not(.bk-ready-state) .bk-ready,body:not(.bk-rea
 .bld .bv{left:65px;top:266px;width:260px;height:260px;box-shadow:0 14px 30px rgba(40,40,80,.22)}
 .bld .bknob{width:20px;height:20px;margin:-10px 0 0 -10px;border-width:3px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .bld .bring{left:45px;top:246px;width:300px;height:300px}
+.bk-skip{position:absolute;width:44px;height:44px;border-radius:50%;background:transparent;z-index:31}
+body.bk-ready-state .bk-skip{display:none}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4501,7 +4503,7 @@ function dzLookup(s) {
 /* ===================== v18r · Break flow: intro popup → 쉴 시간 정하기 (+ 스케줄 연동) → 휴게 시작 → countdown + music ===================== */
 (function () {
   var phone = document.getElementById('phone') || document.body;
-  var BREAK_SONGS = [16, 19, 17, 0, 5];
+  var BREAK_SONGS = [12, 4, 8, 7, 13, 20];
   var st = { mins: 30, run: false, saved: {}, cal: null, bi: 0 };
   try { st.saved = JSON.parse(localStorage.getItem('synco.saved') || '{}'); st.cal = localStorage.getItem('synco.cal'); } catch (e) {}
   window.__brkRun = false;
@@ -4521,7 +4523,8 @@ function dzLookup(s) {
       + '<div class="bk-sub">휴게를 시작하기 전이에요</div>'
       + '<i class="p1patch bk-cardp" style="left:31px;top:154px;width:331px;height:72px;background:#fff"></i>'
       + '<div class="bk-card"><div class="bk-ready"><span class="bk-ic"></span><div class="bk-tx"><b class="bk-t1">휴게 30분</b><small>눌러서 쉴 시간 조정하기</small></div><span class="bk-chev">›</span></div>'
-      + '<div class="bk-now"><div class="art bk-art" data-art="16"></div><div class="bk-tx"><b class="bk-song">Square (2017)</b><small class="bk-art2">백예린</small></div><span class="bk-eq"><i></i><i></i><i></i></span><button class="bk-save" aria-label="현재 듣는 곡 저장하기"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div>'
+      + '<div class="bk-now"><div class="art bk-art" data-art="12"></div><div class="bk-tx"><b class="bk-song">Clair de Lune</b><small class="bk-art2">Claude Debussy</small></div><span class="bk-eq"><i></i><i></i><i></i></span><button class="bk-save" aria-label="현재 듣는 곡 저장하기"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div>'
+      + '<button class="bk-skip" data-sk="-1" style="left:104px;top:664px" aria-label="이전 곡"></button><button class="bk-skip" data-sk="1" style="left:248px;top:664px" aria-label="다음 곡"></button>'
       + '<div class="bk-go"><i class="p1patch" style="left:-4px;top:-14px;width:353px;height:96px"></i><button class="bk-start">휴게 시작</button><small class="bk-hint">시작하면 타이머와 휴게 음악이 함께 시작돼요</small></div>';
     var fh = fgc.querySelector('.fh'); fh ? fh.insertAdjacentHTML('beforebegin', html) : fgc.insertAdjacentHTML('beforeend', html);
     fgc.querySelectorAll('.fh[data-fd="11_5889"]').forEach(function (b) { if (parseFloat(b.style.top) < 100) b.remove(); });
@@ -4596,6 +4599,8 @@ function dzLookup(s) {
   function resetBreak() { st.run = false; window.__brkRun = false; if (window.__brk) window.__brk.set(st.mins); paintBreak(); }
   document.addEventListener('click', function (e) {
     var t = e.target;
+    var sk = t.closest('.bk-skip');
+    if (sk) { e.stopPropagation(); e.preventDefault(); if (!st.run) return; var c0 = window.__cur(), k = BREAK_SONGS.indexOf(c0); k = (k < 0 ? 0 : k) + (+sk.dataset.sk); k = (k + BREAK_SONGS.length) % BREAK_SONGS.length; st.bi = k + 1; setSong(BREAK_SONGS[k]); playing = true; syncPlay(); paintBreak(); return; }
     if (t.closest('.bk-start')) { e.stopPropagation(); e.preventDefault(); startBreak(); return; }
     if (t.closest('.bk-save')) {
       e.stopPropagation(); e.preventDefault(); var c = window.__cur(), s = SONGS[c];
