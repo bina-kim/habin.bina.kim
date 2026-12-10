@@ -3205,7 +3205,8 @@ renderDG('sit');
   const haze = x.createLinearGradient(0, hy - 8, 0, hy + 90); haze.addColorStop(0, 'rgba(255,255,255,.9)'); haze.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = haze; x.fillRect(0, hy - 8, W, 100); })();
 const LSN = [
   { k: 'body', t: '당신의 몸은 지금 아침 7시', p: '런던도 아침 7시예요. 출근길 노래로 깨어나요.', when: '지금' },
-  { k: 'kok', t: '뉴욕에서 콕이 도착했어요', p: '“점심 먹고 졸릴 때 들어요. 힘내요!” · Englishman In New York', when: '2분 전' }];
+  { k: 'kok', t: '뉴욕에서 콕이 도착했어요', p: '“점심 먹고 졸릴 때 들어요. 힘내요!” · Englishman In New York', when: '2분 전' },
+  { k: 'break', t: '곧 휴게 시간이에요', p: '01:30부터 30분 · 하이라이트 8곡이 준비됐어요', when: '19분 전' }];
 let laTimer = null, laLeft = 42 * 60, laTotal = 60 * 60;
 function renderLS() { const now = new Date(); $('#lsDate').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일`;
   $('#lsNotifs').innerHTML = ''; LSN.forEach((n, i) => setTimeout(() => { if (!$('[data-s=lock]').classList.contains('on')) return;
