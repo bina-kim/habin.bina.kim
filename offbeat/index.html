@@ -1948,6 +1948,8 @@ body.p1-playing #p1d .p1v{animation-play-state:running}
 .mos{gap:0}
 .screen:not(.on) .fv-ic,.screen.fv:not(.on),.screen.fv:not(.on) *{pointer-events:none!important}
 
+.mos.one{display:block}.mos.one .art{position:absolute;inset:0;width:100%;height:100%}
+.mpt{position:absolute;left:10px;top:10px;height:20px;line-height:20px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.85);font:700 10px var(--font);letter-spacing:.06em;color:#111113}
 /* v18r · Break flow */
 .bld .bt i.tick{animation:none!important;transform:none!important}
 .bk-sub{position:absolute;left:24px;top:116px;font:500 13px var(--font);color:#8e8e97;z-index:3}
@@ -4384,10 +4386,10 @@ function musicHTML(k) {
   var MREC = { first: [0, 19, 11, 9, 15], wake: [0, 9, 15, 10, 2], tired: [5, 16, 17, 6, 13], wrap: [16, 4, 19, 12, 7] };
   var MBODY = { first: '아침 7시', wake: '아침 7시', tired: '오후 3시', wrap: '밤 10시' };
   var MPL = [
-    { t: '아침 7시 출근길', d: '몸이 막 깨어날 때', s: [0, 9, 15, 10], c: '#ffd6b8' },
-    { t: '오후 졸음 깨우기', d: '심박을 살짝 올려요', s: [5, 10, 14, 6], c: '#d4ff3a' },
-    { t: '휴게 30분 리셋', d: '숨 고르기 좋은 곡', s: [12, 8, 4, 19], c: '#cdeedd' },
-    { t: '밤 산책 시티팝', d: '도쿄 · 서울의 밤', s: [17, 6, 16, 5], c: '#e0c8f5' }
+    { t: '아침 7시 출근길', d: '몸이 막 깨어날 때', s: [0, 9, 15, 10], c: '#ffd6b8', g: 0, k: 'MORNING' },
+    { t: '오후 졸음 깨우기', d: '심박을 살짝 올려요', s: [5, 10, 14, 6], c: '#d4ff3a', g: 10, k: 'AFTERNOON' },
+    { t: '휴게 30분 리셋', d: '숨 고르기 좋은 곡', s: [12, 8, 4, 19], c: '#cdeedd', g: 8, k: 'BREAK' },
+    { t: '밤 산책 시티팝', d: '도쿄 · 서울의 밤', s: [17, 6, 16, 5], c: '#e0c8f5', g: 6, k: 'NIGHT' }
   ];
   var MRECENT = [5, 16, 17, 19, 0, 2];
   
@@ -4396,7 +4398,7 @@ function musicHTML(k) {
   return '<section class="msec"><div class="mhead"><h2 class="t2">몸 시각 맞춤 추천</h2><button class="mall tap js-play" data-song="' + rec[0] + '"><i></i>전체 재생</button></div>'
     + '<div class="mlist glass">' + rec.map(function (i, n) { return row(i, n + 1); }).join('') + '</div></section>'
     + '<section class="msec"><div class="mhead"><h2 class="t2">플레이리스트</h2></div><div class="mpl">'
-    + MPL.map(function (p) { return '<button class="mpc tap" data-song="' + p.s[0] + '"><div class="mos" style="--c:' + p.c + '">' + p.s.map(function (i) { return '<div class="art" data-art="' + i + '"></div>'; }).join('') + '<span class="mpb">' + svg('play', 14) + '</span></div><b>' + p.t + '</b><small>' + p.d + ' · ' + p.s.length * 3 + '곡</small></button>'; }).join('') + '</div></section>'
+    + MPL.map(function (p) { return '<button class="mpc tap" data-song="' + p.s[0] + '"><div class="mos one" style="--c:' + p.c + '"><div class="art">' + (typeof ART !== 'undefined' && ART[p.g] ? ART[p.g] : artSVG(p.g)) + '</div><span class="mpt">' + p.k + '</span><span class="mpb">' + svg('play', 14) + '</span></div><b>' + p.t + '</b><small>' + p.d + ' · ' + p.s.length * 3 + '곡</small></button>'; }).join('') + '</div></section>'
     + '<section class="msec"><div class="mhead"><h2 class="t2">최근 들은 곡</h2></div><div class="mpl mrc">'
     + MRECENT.map(function (i) { var s = SONGS[i]; return '<button class="mrc1 tap" data-song="' + i + '"><div class="art" data-art="' + i + '"></div><b>' + s.t + '</b><small>' + s.a + '</small></button>'; }).join('') + '</div></section>';
 }
