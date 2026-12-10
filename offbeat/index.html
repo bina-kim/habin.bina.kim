@@ -2119,6 +2119,25 @@ body.bk-ready-state .bk-skip{display:none}
 .pk-eb.dark b{color:#fff}.pk-eb.dark small{color:#b8b8c0}
 .pk-ent+.pk-sh{margin-top:28px}
 .pk-bx.js-play.playing .pk-bart{box-shadow:0 0 0 3px #d4ff3a,0 8px 20px -12px rgba(0,0,0,.4)}
+section[data-s="F11_4706"] .fgc{overflow:hidden}
+/* poke intro popup — centered card */
+.pk-pop{align-items:center;justify-content:center;padding:0 18px}
+.pp-card{width:100%;background:#fff;border-radius:30px;padding:28px 24px 14px;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.pk-pop.on .pp-card{animation:ppin .45s cubic-bezier(.2,.9,.3,1.15)}@keyframes ppin{from{opacity:0;transform:scale(.9) translateY(12px)}}
+.pp-hero{position:relative;align-self:center;width:150px;height:150px;display:grid;place-items:center;margin-bottom:12px}
+.pp-ring{position:absolute;inset:0;border-radius:50%;background:#fde6e8}
+.pp-core{position:relative;width:100px;height:100px;border-radius:50%;background:#e8505b;color:#fff;display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(232,80,91,.7)}.pp-core svg{width:40px;height:40px}
+.pk-pop.on .pp-core{animation:pppoke 1.8s ease-in-out .3s infinite}@keyframes pppoke{0%,60%,100%{transform:none}70%{transform:scale(.92)}80%{transform:scale(1.04)}}
+.pp-note{position:absolute;right:6px;top:4px;width:30px;height:30px;color:#e8505b}.pp-note svg{width:100%;height:100%}
+.pk-pop.on .pp-note{animation:ppnote 2.4s ease-in-out infinite}@keyframes ppnote{50%{transform:translateY(-6px) rotate(8deg)}}
+.pp-d1,.pp-d2{position:absolute;width:8px;height:8px;border-radius:50%;background:#f39aa1}.pp-d1{left:8px;top:96px}.pp-d2{right:20px;bottom:6px;width:6px;height:6px}
+.pp-card h3{margin:0 0 18px;text-align:center;font:800 24px var(--font);color:#111113}
+.pp-card ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:14px}
+.pp-card li{display:flex;gap:12px;align-items:flex-start}.pp-card li p{margin:2px 0 0;font:500 14.5px/1.5 var(--font);color:#3a3a42}
+.pp-i{width:34px;height:34px;border-radius:50%;background:#fde6e8;color:#e8505b;display:grid;place-items:center;flex:none}.pp-i svg{width:18px;height:18px}
+.pp-never{margin:2px 0 16px;font-size:14px}
+.pp-go{background:#e8505b!important;color:#111113;height:56px;border-radius:28px}
+.pp-close{height:44px;margin-top:6px;background:none;font:600 14px var(--font);color:#6b6b74}
 /* v18t · 콕 보내기 */
 .ps{position:absolute;left:24px;top:220px;width:345px;height:600px;z-index:3}
 .ps-card{padding:14px}
@@ -2185,6 +2204,34 @@ body.bk-ready-state .bk-skip{display:none}
 .psd-cap{margin:18px 0 0;font:600 14px var(--font);color:#4a4a52}
 @media (prefers-reduced-motion:reduce){.ps-city,.ps-it,.psd-card.in{animation:none}}
 #phone{overflow:clip!important}
+/* v18u · globes */
+.aw-globe{position:relative;display:block;margin:18px 0 0;height:214px;border-radius:26px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#2a2f6e 0%,#15183a 55%,#0d0f26 100%);box-shadow:0 18px 36px -20px rgba(20,24,70,.7)}
+.aw-globe:before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 30% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 72% 18%,#fff7,transparent),radial-gradient(1px 1px at 88% 34%,#fff5,transparent),radial-gradient(1px 1px at 52% 8%,#fff6,transparent)}
+.aw-gc{position:absolute;inset:0;width:100%;height:100%}
+.aw-live{position:absolute;left:16px;top:14px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 11.5px/1 var(--font);color:#fff}
+.aw-live i{width:7px;height:7px;border-radius:50%;background:#d4ff3a;box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:awlive 1.6s ease-out infinite}
+@keyframes awlive{70%{box-shadow:0 0 0 7px rgba(212,255,58,0)}100%{box-shadow:0 0 0 0 rgba(212,255,58,0)}}
+.aw-globe em.aw-mapbtn{position:absolute;right:14px;bottom:14px;left:auto;top:auto;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:20px;background:#d4ff3a;color:#111113;font:700 13.5px/1 var(--font);font-style:normal;box-shadow:0 8px 20px -8px rgba(212,255,58,.8),0 0 0 3px rgba(212,255,58,.18);-webkit-backdrop-filter:none;backdrop-filter:none;animation:awbtn 2.6s ease-in-out infinite}
+.aw-mapbtn svg{width:17px;height:17px}
+@keyframes awbtn{0%,100%{box-shadow:0 8px 20px -8px rgba(212,255,58,.8),0 0 0 3px rgba(212,255,58,.18)}50%{box-shadow:0 8px 20px -8px rgba(212,255,58,.8),0 0 0 8px rgba(212,255,58,0)}}
+/* map page */
+.mp-q{position:absolute;left:24px;top:124px;width:345px;height:50px;z-index:4;display:flex;align-items:center;gap:10px;padding:0 18px;box-sizing:border-box;border-radius:25px;background:#fff;box-shadow:0 8px 22px -14px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05);transition:box-shadow .2s}
+.mp-q:focus-within{box-shadow:0 0 0 1.5px #111113,0 0 0 6px rgba(212,255,58,.5)}
+.mp-q svg{width:19px;height:19px;color:#8e8e97}.mp-q input{flex:1;min-width:0;border:0;background:none;outline:none;font:500 15px var(--font);color:#111113}.mp-q input::-webkit-search-cancel-button{display:none}
+.mp{position:absolute;left:0;top:186px;width:393px;height:544px;z-index:3}
+.mp-gc{position:absolute;inset:0;width:100%;height:100%;cursor:grab}.mp-gc:active{cursor:grabbing}
+.mp-ctl{position:absolute;right:18px;top:16px;display:flex;flex-direction:column;gap:10px}
+.mp-ctl button{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.05);font:500 22px/1 var(--font);color:#111113;display:grid;place-items:center}.mp-ctl svg{width:20px;height:20px}
+.mp-hint{position:absolute;left:50%;top:330px;transform:translateX(-50%);height:30px;line-height:30px;padding:0 14px;border-radius:15px;background:rgba(17,17,19,.78);color:#fff;font:600 12px var(--font);white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.mp-hint.off{opacity:0}
+.mp-card{position:absolute;left:28px;right:28px;top:392px;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:20px;background:rgba(255,255,255,.95);box-shadow:0 14px 30px -16px rgba(20,24,70,.5),0 0 0 1px rgba(0,0,0,.05)}
+.mp-card.in{animation:mpin .45s cubic-bezier(.2,.9,.3,1.15)}@keyframes mpin{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.mp-dot{width:38px;height:38px;border-radius:12px;background:#151838 radial-gradient(circle at 50% 50%,#d4ff3a 0 5px,transparent 6px);flex:none}
+.mp-tx{flex:1;min-width:0}.mp-tx b{display:block;font:700 15px var(--font);color:#111113}.mp-tx small{font:500 12px var(--font);color:#8e8e97}
+.mp-more{height:34px;padding:0 14px;border-radius:17px;background:#111113;color:#fff;font:600 12.5px/1 var(--font)}
+.mp-rot{position:absolute;left:18px;top:16px;display:flex;align-items:center;gap:6px;height:44px;padding:0 6px;border-radius:22px;background:#fff;box-shadow:0 8px 20px -12px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.05)}
+.mp-rot button{width:36px;height:32px;border-radius:16px;font:700 14px/1 var(--font);color:#111113}.mp-rot button:active{background:#f2f2f5}
+.mp-deg{min-width:48px;text-align:center;font:600 13px "Space Grotesk",var(--font);color:#111113;font-variant-numeric:tabular-nums}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -2517,7 +2564,7 @@ body.fgon .home-ind{display:none}</style>
           <span class="aw-lab">Awake Now</span>
           <span class="aw-cnt"><b class="js-count" data-to="1095" data-comma>1,095</b><small>명</small></span>
           <span class="aw-sub">같은 시간에 일하는, 비슷한 템포의 사람들</span>
-          <span class="aw-globe"><img src="fig/globe.webp" alt="" draggable="false"><i style="left:17%;top:22%"></i><i style="left:37%;top:37%;--d:.6s"></i><i style="left:58%;top:48%;--d:1.2s"></i><i style="left:79%;top:34%;--d:.3s"></i><i style="left:66%;top:68%;--d:.9s"></i><i style="left:27%;top:56%;--d:1.5s"></i><em>지도에서 보기 ›</em></span>
+          <span class="aw-globe"><canvas class="aw-gc"></canvas><span class="aw-live"><i></i>지금 9개 도시가 깨어 있어요</span><em class="aw-mapbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>지도에서 보기</em></span>
         </button>
       </div>
       <div class="aw-sec aw-pad"><h2>Night Moods</h2><button class="aw-more tap" data-feed="0">피드 보기 ›</button></div>
@@ -4982,16 +5029,19 @@ function dzLookup(s) {
 
   /* intro popup */
   var intro = document.createElement('div'); intro.id = 'pkIntro'; intro.className = 'bk-modal';
-  intro.innerHTML = '<div class="bk-sheet"><span class="bk-badge">Poke</span><h3>다른 시간을 사는 누군가에게<br>노래 한 곡, 콕</h3>'
-    + '<ol><li><b>1</b><div><strong>시각 비교하기</strong><small>내 도시와 상대 도시의 지금 시각을 나란히 보여줘요</small></div></li>'
-    + '<li><b>2</b><div><strong>콕 보내기</strong><small>그 사람의 시간에 어울리는 노래를 골라 한 줄과 함께 보내요</small></div></li>'
-    + '<li><b>3</b><div><strong>받은 노래 듣기</strong><small>받은 콕과 노래는 아래에 모아 두고 바로 들을 수 있어요</small></div></li></ol>'
-    + '<label class="bk-never"><input type="checkbox"><span class="bx"></span>앞으로 보지 않기</label>'
-    + '<button class="bk-primary">시작하기</button></div>';
+  intro.className = 'bk-modal pk-pop';
+  var mi = function (p) { return '<span class="pp-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg></span>'; };
+  intro.innerHTML = '<div class="pp-card"><div class="pp-hero"><span class="pp-ring"></span><span class="pp-core">' + ic.hand + '</span><span class="pp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><i class="pp-d1"></i><i class="pp-d2"></i></div>'
+    + '<h3>콕 찌르기란?</h3>'
+    + '<ul><li>' + mi('<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>') + '<p>지금 나와 시차가 반대인 도시의 누군가에게 노래 한 곡과 짧은 메시지를 보내요.</p></li>'
+    + '<li>' + mi('<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>') + '<p>이름은 보이지 않아요. 서로의 도시와 몸의 시각만 전해져요.</p></li>'
+    + '<li>' + mi('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>') + '<p>내가 받은 콕은 받은 콕 보관함에서 다시 들을 수 있어요.</p></li></ul>'
+    + '<label class="bk-never pp-never"><input type="checkbox"><span class="bx"></span>다시 보지 않기</label>'
+    + '<button class="bk-primary pp-go">콕 찌르러 가기</button><button class="pp-close">닫기</button></div>';
   phone.appendChild(intro);
   intro.addEventListener('click', function (e) {
     e.stopPropagation();
-    if (e.target.closest('.bk-primary')) { if (intro.querySelector('input').checked) { try { localStorage.setItem('synco.pkintro', '0'); } catch (er) {} } intro.classList.remove('on'); }
+    if (e.target.closest('.bk-primary') || e.target.closest('.pp-close') || e.target === intro) { if (intro.querySelector('input').checked) { try { localStorage.setItem('synco.pkintro', '0'); } catch (er) {} } intro.classList.remove('on'); }
   });
   var prev = null, pkShown = false;
   new MutationObserver(function () {
@@ -5116,6 +5166,127 @@ function dzLookup(s) {
   paint(); paintSent();
   window.__psOpenPick = function () { __synco.figGo('11_4207'); setTimeout(openPick, 250); };
   new MutationObserver(function () { if (!sec.classList.contains('on')) pk.classList.remove('on'); }).observe(sec, { attributes: true, attributeFilter: ['class'] });
+})();
+
+/* ===================== v18u · dotted globe (canvas): drag to rotate, inertia, city markers ===================== */
+var SyncoGlobe = (function () {
+  var LAND = [
+    [[-168,66],[-162,70],[-140,70],[-125,72],[-95,72],[-80,75],[-62,68],[-55,52],[-66,45],[-70,41],[-76,35],[-81,31],[-80,25],[-82,30],[-90,29],[-97,27],[-97,22],[-92,18],[-87,21],[-83,15],[-78,8],[-80,8],[-86,12],[-92,15],[-105,20],[-110,24],[-112,30],[-118,33],[-124,40],[-124,48],[-130,55],[-140,60],[-152,59],[-165,62]],
+    [[-52,60],[-44,60],[-22,70],[-18,77],[-30,83],[-60,82],[-70,78],[-55,70]],
+    [[-80,8],[-72,12],[-62,10],[-50,0],[-35,-5],[-39,-15],[-41,-22],[-48,-26],[-58,-35],[-63,-42],[-68,-52],[-74,-52],[-73,-40],[-71,-30],[-70,-18],[-76,-12],[-81,-5],[-80,0]],
+    [[-10,36],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[8,57],[5,62],[12,66],[18,70],[30,71],[40,68],[45,62],[60,60],[60,50],[50,45],[40,42],[30,41],[26,38],[22,37],[20,40],[16,38],[12,44],[8,44],[3,43],[-1,37]],
+    [[-17,15],[-17,21],[-13,28],[-6,36],[10,37],[20,32],[32,31],[34,28],[43,12],[51,12],[42,-1],[40,-11],[35,-24],[27,-34],[18,-35],[12,-17],[9,-1],[5,5],[-8,4],[-15,10]],
+    [[26,38],[36,36],[35,30],[43,13],[52,16],[57,23],[60,25],[67,24],[72,20],[77,8],[80,15],[87,22],[92,21],[98,16],[100,13],[103,1],[105,10],[109,12],[108,21],[117,24],[122,31],[121,40],[126,38],[129,35],[129,42],[135,44],[141,52],[143,59],[160,61],[170,65],[180,68],[180,72],[140,74],[110,77],[80,73],[68,69],[60,69],[60,60],[45,62],[40,68],[30,71],[45,55],[50,45],[40,42],[30,41]],
+    [[130,31],[132,34],[136,34],[140,35],[142,39],[141,43],[145,44],[142,46],[140,42],[139,38],[135,35],[130,33]],
+    [[95,5],[105,-6],[115,-8],[125,-9],[135,-4],[141,-3],[150,-10],[141,-9],[130,-2],[120,1],[109,2],[100,0]],
+    [[114,-22],[114,-34],[118,-35],[129,-32],[138,-35],[146,-39],[150,-37],[153,-28],[153,-25],[146,-19],[142,-11],[136,-12],[130,-12],[122,-17]],
+    [[-5,50],[1,51],[2,53],[-2,56],[-3,58],[-6,58],[-5,55],[-3,54],[-5,52]],
+    [[172,-34],[178,-38],[174,-41],[171,-44],[167,-46],[170,-42],[174,-38]],
+    [[44,-25],[47,-25],[50,-15],[49,-12],[44,-16]],
+    [[120,22],[122,25],[121,18],[124,12],[126,7],[122,8],[120,14]]
+  ];
+  function inPoly(x, y, p) { var c = false; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { var xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; }
+  var PTS = null;
+  function points() {
+    if (PTS) return PTS; PTS = [];
+    for (var lat = -56; lat <= 80; lat += 2.6) { var step = 2.6 / Math.max(.25, Math.cos(lat * Math.PI / 180));
+      for (var lon = -180; lon < 180; lon += step) { for (var k = 0; k < LAND.length; k++) if (inPoly(lon, lat, LAND[k])) { PTS.push([lon * Math.PI / 180, lat * Math.PI / 180]); break; } } }
+    return PTS;
+  }
+  function G(canvas, o) {
+    var g = this; g.c = canvas; g.x = canvas.getContext('2d'); g.o = o || {};
+    g.lon = (o.lon != null ? o.lon : 127) * Math.PI / 180; g.lat = (o.lat != null ? o.lat : 20) * Math.PI / 180;
+    g.vl = 0; g.vt = 0; g.zoom = 1; g.sel = o.sel || null; g.drag = null; g.t0 = 0; g.idle = 0;
+    g.pts = points();
+    var ro = new ResizeObserver(function () { g.size(); }); ro.observe(canvas); g.size();
+    if (o.drag) {
+      canvas.style.touchAction = 'none';
+      canvas.addEventListener('pointerdown', function (e) { g.drag = { x: e.clientX, y: e.clientY, mx: 0, t: performance.now() }; g.vl = g.vt = 0; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} e.stopPropagation(); });
+      canvas.addEventListener('pointermove', function (e) { if (!g.drag) return; var dx = e.clientX - g.drag.x, dy = e.clientY - g.drag.y, R = g.R(); g.drag.mx += Math.abs(dx) + Math.abs(dy);
+        g.lon -= dx / R; g.lat = Math.max(-1.2, Math.min(1.2, g.lat + dy / R)); g.vl = -dx / R; g.vt = dy / R; g.drag.x = e.clientX; g.drag.y = e.clientY; g.idle = performance.now(); });
+      var up = function (e) { var d = g.drag; g.drag = null; if (d && d.mx < 6 && e.type === 'pointerup') g.tap(e); };
+      canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+      canvas.addEventListener('wheel', function (e) { e.preventDefault(); g.zoom = Math.max(.7, Math.min(1.8, g.zoom * (e.deltaY > 0 ? .94 : 1.06))); }, { passive: false });
+    }
+    var loop = function (t) { requestAnimationFrame(loop); if (!canvas.isConnected || !canvas.offsetParent) return; g.step(t); g.draw(); };
+    requestAnimationFrame(loop);
+  }
+  G.prototype.size = function () { var r = this.c.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); this.W = r.width; this.H = r.height; this.c.width = Math.max(1, r.width * d); this.c.height = Math.max(1, r.height * d); this.x.setTransform(d, 0, 0, d, 0, 0); };
+  G.prototype.R = function () { var o = this.o; return (o.r ? o.r(this.W, this.H) : Math.min(this.W, this.H) * .42) * this.zoom; };
+  G.prototype.C = function () { var o = this.o; return o.center ? o.center(this.W, this.H) : [this.W / 2, this.H / 2]; };
+  G.prototype.step = function (t) {
+    var dt = this.t0 ? Math.min(.05, (t - this.t0) / 1000) : 0; this.t0 = t;
+    if (this.goal) { var dl = ((this.goal[0] - this.lon + Math.PI * 3) % (Math.PI * 2)) - Math.PI, dtt = this.goal[1] - this.lat; this.lon += dl * .12; this.lat += dtt * .12; if (Math.abs(dl) + Math.abs(dtt) < .002) this.goal = null; return; }
+    if (!this.drag) { this.lon += this.vl; this.lat = Math.max(-1.2, Math.min(1.2, this.lat + this.vt)); this.vl *= .93; this.vt *= .9;
+      if (this.o.auto && Math.abs(this.vl) < .001 && t - this.idle > 2500) this.lon += this.o.auto * dt; }
+  };
+  G.prototype.proj = function (lon, lat) {
+    var R = this.R(), C = this.C(), l = lon - this.lon, cl = Math.cos(lat), sl = Math.sin(lat), c0 = Math.cos(this.lat), s0 = Math.sin(this.lat);
+    var x = cl * Math.sin(l), y = c0 * sl - s0 * cl * Math.cos(l), z = s0 * sl + c0 * cl * Math.cos(l);
+    return [C[0] + R * x, C[1] - R * y, z];
+  };
+  G.prototype.draw = function () {
+    var x = this.x, o = this.o, R = this.R(), C = this.C(); x.clearRect(0, 0, this.W, this.H);
+    var glow = x.createRadialGradient(C[0], C[1], R * .9, C[0], C[1], R * 1.25); glow.addColorStop(0, o.glow || 'rgba(124,200,255,.28)'); glow.addColorStop(1, 'rgba(124,200,255,0)');
+    x.fillStyle = glow; x.beginPath(); x.arc(C[0], C[1], R * 1.25, 0, Math.PI * 2); x.fill();
+    var sea = x.createRadialGradient(C[0] - R * .35, C[1] - R * .4, R * .1, C[0], C[1], R); sea.addColorStop(0, o.sea0 || '#2f3a7a'); sea.addColorStop(1, o.sea1 || '#141838');
+    x.fillStyle = sea; x.beginPath(); x.arc(C[0], C[1], R, 0, Math.PI * 2); x.fill();
+    var ds = Math.max(1, R / 130);
+    for (var i = 0; i < this.pts.length; i++) { var p = this.proj(this.pts[i][0], this.pts[i][1]); if (p[2] < 0) continue;
+      x.globalAlpha = .25 + p[2] * .75; x.fillStyle = o.dot || '#b9c6ff'; x.fillRect(p[0] - ds * .9, p[1] - ds * .9, ds * 1.8, ds * 1.8); }
+    x.globalAlpha = 1;
+    x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 1; x.beginPath(); x.arc(C[0], C[1], R, 0, Math.PI * 2); x.stroke();
+    var M = (o.markers || []).slice().sort(function (a, b) { return (b.c === this.sel) - (a.c === this.sel) || b.n - a.n; }.bind(this)), t = performance.now() / 1000; this.hits = []; var LB = [];
+    for (var k = 0; k < M.length; k++) { var m = M[k], q = this.proj(m.lon * Math.PI / 180, m.lat * Math.PI / 180); if (q[2] < .05) continue;
+      var on = this.sel === m.c, a = Math.min(1, q[2] * 2.2), pr = (on ? 9 : 6) * Math.max(.8, R / 180), pulse = (t * .8 + k * .37) % 1;
+      x.globalAlpha = a * (1 - pulse) * .6; x.fillStyle = '#d4ff3a'; x.beginPath(); x.arc(q[0], q[1], pr + pulse * pr * 2.2, 0, Math.PI * 2); x.fill();
+      x.globalAlpha = a; x.fillStyle = on ? '#d4ff3a' : '#e9ff8a'; x.beginPath(); x.arc(q[0], q[1], pr, 0, Math.PI * 2); x.fill();
+      x.lineWidth = 2; x.strokeStyle = '#111113'; x.stroke();
+      if (o.labels && (on || R > 150) && !LB.some(function (L) { return Math.abs(L[0] - q[0]) < 70 && Math.abs(L[1] - q[1]) < 26; })) { LB.push([q[0], q[1]]); var lb = m.c + (m.n ? ' ' + m.n : ''); x.font = '700 ' + (on ? 12 : 11) + 'px "Noto Sans KR",sans-serif'; var w = x.measureText(lb).width + 14;
+        x.fillStyle = on ? '#d4ff3a' : 'rgba(255,255,255,.92)'; var bx = q[0] + pr + 4, by = q[1] - 11; x.beginPath(); if (x.roundRect) x.roundRect(bx, by, w, 22, 11); else x.rect(bx, by, w, 22); x.fill();
+        x.fillStyle = '#111113'; x.fillText(lb, bx + 7, by + 15); }
+      this.hits.push([q[0], q[1], m]); }
+    x.globalAlpha = 1;
+  };
+  G.prototype.tap = function (e) { var r = this.c.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, best = null, bd = 30;
+    (this.hits || []).forEach(function (h) { var d = Math.hypot(h[0] - px, h[1] - py); if (d < bd) { bd = d; best = h[2]; } }); if (best && this.o.onPick) this.o.onPick(best); };
+  G.prototype.focus = function (m) { this.sel = m.c; this.goal = [m.lon * Math.PI / 180, Math.max(-1.1, Math.min(1.1, m.lat * Math.PI / 180 * .8))]; this.vl = this.vt = 0; this.idle = performance.now(); };
+  G.prototype.spin = function (deg) { this.goal = [this.lon + deg * Math.PI / 180, this.lat]; this.idle = performance.now(); };
+  G.prototype.deg = function () { return Math.round(((this.lon * 180 / Math.PI) % 360 + 360) % 360); };
+  return G;
+})();
+var SYNCO_CITIES = [
+  { c: '서울', lon: 127, lat: 37.5, n: 412, t: '새벽 3:10' }, { c: '도쿄', lon: 139.7, lat: 35.7, n: 98, t: '새벽 3:10' }, { c: '부산', lon: 129, lat: 35.1, n: 76, t: '새벽 3:10' },
+  { c: '인천', lon: 126.4, lat: 37.6, n: 41, t: '새벽 3:10' }, { c: '뉴욕', lon: -74, lat: 40.7, n: 188, t: '오후 1:10' }, { c: '런던', lon: -0.1, lat: 51.5, n: 132, t: '오후 6:10' },
+  { c: '파리', lon: 2.3, lat: 48.9, n: 64, t: '오후 7:10' }, { c: '상파울루', lon: -46.6, lat: -23.5, n: 57, t: '오후 3:10' }, { c: '시드니', lon: 151.2, lat: -33.9, n: 27, t: '새벽 5:10' }];
+
+/* ===================== v18u · globes: Awake card (auto-rotating) + Map page (drag to rotate) ===================== */
+(function () {
+  var cv = document.querySelector('.aw-gc');
+  if (cv) new SyncoGlobe(cv, { auto: .16, lon: 110, lat: 22, markers: SYNCO_CITIES, sel: '서울', center: function (W, H) { return [W / 2, H * 1.02]; }, r: function (W) { return W * .5; } });
+  var fgc = document.querySelector('section[data-s="F11_2323"] .fgc'); if (!fgc) return;
+  fgc.insertAdjacentHTML('beforeend', '<i class="p1patch" style="left:16px;top:118px;width:362px;height:64px"></i><label class="mp-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="도시 검색..." autocomplete="off"></label>'
+    + '<i class="p1patch" style="left:0;top:186px;width:393px;height:544px;background:#f6f7fb"></i><div class="mp"><canvas class="mp-gc"></canvas>'
+    + '<div class="mp-ctl"><button data-mp="home" aria-label="내 위치"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="currentColor"/></svg></button><button data-mp="in" aria-label="확대">+</button><button data-mp="out" aria-label="축소">−</button></div>'
+    + '<span class="mp-hint">드래그해서 지구를 돌려 보세요</span>'
+    + '<div class="mp-card"><div class="mp-dot"></div><div class="mp-tx"><b></b><small></small></div><button class="mp-more">자세히</button></div>'
+    + '<div class="mp-rot"><button data-mp="l" aria-label="왼쪽으로">‹‹</button><span class="mp-deg">127°</span><button data-mp="r" aria-label="오른쪽으로">››</button></div></div>');
+  var root = fgc.querySelector('.mp'), card = root.querySelector('.mp-card');
+  function show(m) { card.querySelector('b').textContent = m.c + ' · ' + m.t; card.querySelector('small').textContent = m.n + '명 깨어 있어요'; card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); }
+  var g = new SyncoGlobe(root.querySelector('.mp-gc'), { drag: true, auto: .05, lon: 127, lat: 28, labels: true, markers: SYNCO_CITIES, sel: '서울',
+    center: function (W, H) { return [W / 2, H * .46]; }, r: function (W, H) { return Math.min(W * .48, H * .4); }, onPick: function (m) { g.focus(m); show(m); root.querySelector('.mp-hint').classList.add('off'); } });
+  show(SYNCO_CITIES[0]);
+  setInterval(function () { var d = root.querySelector('.mp-deg'); if (d) d.textContent = g.deg() + '°'; }, 120);
+  root.addEventListener('pointerdown', function () { root.querySelector('.mp-hint').classList.add('off'); }, true);
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mp]'); if (!b) return; e.stopPropagation(); var k = b.dataset.mp;
+    if (k === 'in') g.zoom = Math.min(1.8, g.zoom * 1.18); if (k === 'out') g.zoom = Math.max(.7, g.zoom / 1.18);
+    if (k === 'l') g.spin(-30); if (k === 'r') g.spin(30); if (k === 'home') { g.focus(SYNCO_CITIES[0]); show(SYNCO_CITIES[0]); }
+    b.animate([{ transform: 'scale(.88)' }, { transform: 'none' }], { duration: 220 });
+  });
+  var q = fgc.querySelector('.mp-q input');
+  q.addEventListener('input', function () { var t = q.value.trim(); if (!t) return; var m = SYNCO_CITIES.filter(function (c) { return c.c.indexOf(t) === 0 || c.c.indexOf(t) > -1; })[0]; if (m) { g.focus(m); show(m); } });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') q.blur(); });
 })();
 
 window.__cur = () => cur;
