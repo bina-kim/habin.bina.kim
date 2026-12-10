@@ -1494,9 +1494,9 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .fg .fs.press{scale:.965;filter:brightness(.97)}
 .fg .fk{position:absolute;z-index:5;pointer-events:none}
 .fg .fk img{display:block;width:100%;height:100%}
-.fg .fs.lz{opacity:0}
+.fg .fs.lz{opacity:1}
 .fg .fs.lz.seen0{opacity:1}
-.fg .fs.lz.seen{opacity:1;animation:fsRise .7s cubic-bezier(.2,.85,.25,1.08) both}
+
 @keyframes fsRise{from{opacity:0;transform:translateY(22px) scale(.97)}60%{opacity:1}to{opacity:1;transform:none}}
 @keyframes fsPop{from{opacity:0;transform:scale(.6)}55%{opacity:1;transform:scale(1.06)}to{opacity:1;transform:none}}
 @keyframes fsSlide{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
@@ -1513,34 +1513,24 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 @keyframes floaty{from{translate:0 0}to{translate:0 -6px}}
 @keyframes pulse{from{scale:1}to{scale:1.07}}
 @keyframes tabPop{from{transform:scale(.4)}to{transform:none}}
-.fg.fx:not(.same) .fs:not(.lz){animation:fsRise .72s cubic-bezier(.2,.85,.25,1.08) both;animation-delay:calc(var(--i) * 42ms + 40ms)}
-.fg.fx:not(.same) .fs.k-pop:not(.lz){animation-name:fsPop;animation-duration:.7s}
-.fg.fx:not(.same) .fs.k-slide{animation-name:fsSlide;animation-duration:.9s}
-.fg.fx:not(.same) .fs.k-globe{animation:fsGlobe 1.1s cubic-bezier(.2,.8,.2,1) both .05s,floaty 3.6s ease-in-out 1.2s infinite alternate}
-.fg.fx:not(.same) .fs.k-bld{transform-origin:50% 100%;animation:fsGrow .8s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--i) * 30ms + 200ms)}
-.fg.fx:not(.same) .fs.k-dot{animation:fsPop .6s cubic-bezier(.2,.9,.3,1.3) both calc(var(--i) * 45ms + 250ms),twinkle 2.2s ease-in-out calc(var(--i) * 170ms + 900ms) infinite alternate}
-.fg.fx:not(.same) .fs.k-pin{animation:fsPop .6s cubic-bezier(.2,.9,.3,1.3) both calc(var(--i) * 70ms + 300ms),pulse 1.6s ease-in-out calc(var(--i) * 200ms + 1s) infinite alternate}
-.fg.fx:not(.same) .fs.k-spin{animation:fsSpinIn .9s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--i) * 42ms + 40ms)}
-.fg.fx:not(.same) .fs.k-dial{animation:fsDial .95s cubic-bezier(.2,.9,.25,1.1) both;animation-delay:calc(var(--i) * 75ms + 120ms)}
-.fg.fx:not(.same) .fs.k-up{animation:fsUp .8s cubic-bezier(.2,.9,.25,1.1) both .55s}
+.fg .fs.k-globe{animation:floaty 3.6s ease-in-out infinite alternate}
+.fg .fs.k-dot{animation:twinkle 2.2s ease-in-out calc(var(--i) * -170ms) infinite alternate}
+.fg .fs.k-pin{animation:pulse 1.6s ease-in-out calc(var(--i) * -200ms) infinite alternate}
 .fg.fx.same .fs.k-new{animation:fsPop .55s cubic-bezier(.2,.9,.3,1.3) both .05s}
 .fg.fx .fk.k-toast{animation:fsToast .65s cubic-bezier(.2,.9,.3,1.2) both .12s}
 .fg.fx .fk.k-toastt{animation:fsToastT .65s cubic-bezier(.2,.9,.3,1.2) both .12s}
 .fg.fx .fk.k-sheet{animation:fsSheet .6s cubic-bezier(.2,.9,.25,1.04) both .02s}
-.fg.fx:not(.same) .ftab{animation:fsUp .7s cubic-bezier(.2,.9,.25,1.1) both .15s}
-.fg.fx:not(.same) .fgb>img{animation:fsUp .7s cubic-bezier(.2,.9,.25,1.1) both .1s}
 .fg.fx .ft.on .fi{animation:tabPop .55s cubic-bezier(.3,1.6,.5,1) both .3s}
 @media (prefers-reduced-motion:reduce){.fg .fs,.fg .fk,.fg .ftab,.fg .fgb>img,.fg .ft .fi{animation:none!important}.fg .fs.lz{opacity:1}}
 
 @keyframes fsSide{from{opacity:0;transform:translateX(var(--dx,30px))}to{opacity:1;transform:none}}
-.fg.fx.tabslide:not(.same) .fs:not(.lz):not(.k-spin):not(.k-bld):not(.k-dot):not(.k-pin){animation-name:fsSide;animation-duration:.62s;animation-delay:calc(var(--i) * 30ms + 120ms)}
 .fg .fk.k-toast{translate:0 -30px}
 #tabs .tab{transition:color .35s,transform .45s cubic-bezier(.3,1.5,.5,1)}
 #tabs .tab:active{transform:scale(.9)!important}
 /* ===== v18b · Pokes dial (live, from Figma D5) ===== */
 .pkd{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--S));transform-origin:0 0;pointer-events:none;z-index:2;font-family:"Space Grotesk","Noto Sans KR","Noto Sans JP",sans-serif}
 .pkd *{box-sizing:border-box}
-.pkclip{position:absolute;left:0;top:112px;width:390px;height:504px;overflow:hidden;pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.pkclip{position:absolute;left:0;top:112px;width:390px;height:504px;overflow:hidden;pointer-events:none;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .pkclip.drag{cursor:grabbing}
 .pkcard{position:absolute;left:18px;top:180px;width:356px;height:124px;border-radius:62px;background:#fff;box-shadow:0 1px 2px rgba(70,70,120,.06),0 16px 40px rgba(70,70,120,.12);will-change:opacity,transform}
 .pkct{position:absolute;left:150px;top:0;bottom:0;width:119px;display:flex;flex-direction:column;justify-content:center;transition:opacity .16s,transform .22s cubic-bezier(.2,.9,.3,1.2)}
@@ -1557,7 +1547,7 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .pkl{display:flex;flex-direction:column;white-space:nowrap}
 .pkl b{font:700 20.24px/28.34px "Space Grotesk","Noto Sans JP","Noto Sans KR",sans-serif;letter-spacing:-.61px;color:#111}
 .pkl span{font:400 13.8px/19.32px "Noto Sans KR",sans-serif;letter-spacing:-.06px;color:#a6a6af}
-.pkmemo{position:absolute;left:20px;top:622px;width:350px;height:103px;border-radius:24px;background:#fff;border:1px solid #fff;box-shadow:0 1px 2px rgba(70,70,120,.05),0 14px 34px rgba(70,70,120,.09);padding:16px 18px;pointer-events:auto;will-change:transform,opacity}
+.pkmemo{position:absolute;left:20px;top:622px;width:350px;height:103px;border-radius:24px;background:#fff;border:1px solid #fff;box-shadow:0 1px 2px rgba(70,70,120,.05),0 14px 34px rgba(70,70,120,.09);padding:16px 18px;pointer-events:none;will-change:transform,opacity}
 .pkmemo .pkq{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:400 16px/23.2px "Noto Sans KR",sans-serif;letter-spacing:-.065px;color:#111;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pkrow{display:flex;align-items:center;gap:8px;margin-top:0;padding-top:12px;height:46px}
 .pkav{flex:none;width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font:700 12px/1 "Space Grotesk",sans-serif;color:#0b0b0c}
@@ -1569,8 +1559,17 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .pkrep:active,.pkhrt:active{transform:scale(.92)}
 .pkmemo .pksw{transition:opacity .18s,transform .25s cubic-bezier(.2,.9,.3,1.2)}
 .pkmemo.swap .pksw{opacity:0;transform:translateY(5px)}
-.fg.fx:not(.same) .pkmemo{animation:fsUp .8s cubic-bezier(.2,.9,.25,1.1) both .45s}
-.fg.fx:not(.same) .pkcard{animation:fsPop .7s cubic-bezier(.2,.9,.3,1.2) both .25s}
+.screen.on .pkclip,.screen.on .pkmemo{pointer-events:auto}
+/* ===== v18d · instant page switch, drag-scroll, home card carousel ===== */
+.screen,.screen.on,.screen.push,.screen.push.on{transition:none!important;transform:none!important}
+[data-r],.screen.on [data-r]{opacity:1!important;transform:none!important;animation:none!important}
+.dragscroll{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+#deck{overflow:visible!important;scroll-snap-type:none!important;touch-action:pan-y;cursor:grab;position:relative}
+#deck.dkgrab{cursor:grabbing}
+#deck .dcard{transition:none!important;will-change:transform,opacity;scroll-snap-align:none}
+#deck .dcard .dimg{will-change:transform}
+#deck .dcard .dpanel{will-change:transform}
+#deckdots i{transition:width .4s cubic-bezier(.3,1.5,.5,1),background .3s}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -2611,7 +2610,7 @@ function show(id) {
   onEnter[id] && onEnter[id]();
 }
 const onEnter = {
-  home() { countUp($('[data-s=home]')); },
+  home() { countUp($('[data-s=home]')); if (typeof dkReset === 'function') dkReset(true); },
   comm() { countUp($('[data-s=comm]')); $$('#dist i').forEach(i => { i.style.width = 0; requestAnimationFrame(() => setTimeout(() => i.style.width = i.dataset.w + '%', 350)); }); },
   my() { drawChart(); moveSeg($('#bioseg')); },
   time() { moveSeg($('#seg')); }
@@ -2768,11 +2767,11 @@ const FRAMES = ['linear-gradient(160deg,#ffffff,#eceef7)', 'linear-gradient(160d
 function renderDeck(k) { const d = DECK[k]; if (!$('#deck')) return;
   $('#deck').innerHTML = d.map(([c, tm, tag, si, match, desc], n) => { const sg = SONGS[si]; return `<article class="dcard" style="--g:${FRAMES[n % FRAMES.length]}"><div class="dimg art" data-art="${si}"></div><div class="dchips"><span>${c}</span><span>${tm}</span><span>${tag}</span></div>
     <div class="dpanel"><div class="dtop"><span class="dav art" data-art="${si}"></span><div style="flex:1;min-width:0"><b>${sg.t}</b><small>${sg.a}</small></div><span class="match"><i></i><i></i><i></i>${match}% 리듬 매치</span></div><p>${desc}</p><button class="dbtn tap" data-song="${si}">지금 듣기</button></div></article>`; }).join('');
-  $('#deckdots').innerHTML = d.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join(''); paintArt($('#deck')); $('#deck').scrollLeft = 0; deckFx(); }
+  $('#deckdots').innerHTML = d.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join(''); paintArt($('#deck')); dkReset(); }
 function deckFx() { const dk = $('#deck'); if (!dk) return; const mid = dk.scrollLeft + dk.clientWidth / 2; let best = 0, bd = 1e9;
   $$('.dcard', dk).forEach((c, i) => { const cm = c.offsetLeft + c.offsetWidth / 2, dd = Math.abs(cm - mid); if (dd < bd) { bd = dd; best = i; } const k = Math.min(1, dd / c.offsetWidth); c.style.transform = `scale(${1 - k * .07})`; c.style.opacity = 1 - k * .35; });
   $$('#deckdots i').forEach((x, i) => x.classList.toggle('on', i === best)); }
-$('#deck').addEventListener('scroll', () => requestAnimationFrame(deckFx), { passive: true });
+
 
 /* ---------- Home states (B0–B3) ---------- */
 let rhythm = false, HS = 'first';
@@ -3195,7 +3194,7 @@ $('#pkClose').addEventListener('click', () => { closeSheets(); show('kok'); });
 onEnter.pokes = () => { paintArt($('#witems')); wIdx = -1; wpos = -1.5; wvel = 0; cancelAnimationFrame(wRAF); wheelLoop(); setTimeout(() => wheelGo(2), 60); };
 
 /* ---------- v11: every horizontal row is swipeable — touch, mouse drag, trackpad, keys ---------- */
-const HSEL = '.deck,.carousel,.gtiles,.mchips,.hlrow,.cities,.statepick,.dgrid-x';
+const HSEL = '.carousel,.gtiles,.mchips,.hlrow,.cities,.statepick,.dgrid-x';
 function snapTarget(el) { const kids = [...el.children].filter(c => c.offsetWidth); if (!kids.length) return null;
   const align = getComputedStyle(kids[0]).scrollSnapAlign; const center = /center/.test(align);
   const ref = el.scrollLeft + (center ? el.clientWidth / 2 : parseFloat(getComputedStyle(el).paddingLeft) || 0);
@@ -3222,8 +3221,8 @@ function hDrag(el) { if (el.dataset.hd) return; el.dataset.hd = 1; el.style.curs
 function bindHDrag(root = document) { $$(HSEL, root).forEach(hDrag); }
 bindHDrag(); new MutationObserver(() => bindHDrag()).observe($('#screens'), { childList: true, subtree: true });
 /* deck: tap the peeking card to bring it in, tap a dot to jump */
-$('#deck').addEventListener('click', e => { if (e.target.closest('button')) return; const c = e.target.closest('.dcard'); if (!c) return; const t = snapTarget($('#deck')); if (t && c !== t.best) { e.stopPropagation(); scrollToKid($('#deck'), c, true); } }, true);
-$('#deckdots').addEventListener('click', e => { const d = e.target.closest('i'); if (!d) return; const i = [...$('#deckdots').children].indexOf(d); const c = $$('#deck .dcard')[i]; if (c) scrollToKid($('#deck'), c, true); });
+
+
 
 $('#sbIsland').addEventListener('click', () => { if (playing) openPlayer(); });
 
@@ -3509,7 +3508,7 @@ document.addEventListener('pointerdown', e => {
 const TAB_ORDER = ['home', 'brk', 'pk', 'comm', 'my2'];
 const TAB_OF = { home: 'home', cities: 'home', search: 'home', daylog: 'home', rhythm: 'my2', shift: 'my2' };
 function tabOf(el) { return el ? (el.dataset.tab || TAB_OF[el.dataset.s] || '') : ''; }
-function tabSlide(target, prevS) {
+function tabSlide(target, prevS) { return;
   const prev = prevS && document.querySelector(`[data-s="${prevS}"]`);
   if (!target || !prev || prev === target || reduce) return;
   const a = TAB_ORDER.indexOf(tabOf(prev)), b = TAB_ORDER.indexOf(tabOf(target));
@@ -3604,8 +3603,101 @@ window.__PKART=["<svg viewBox=\"0 0 248 248\" xmlns=\"http://www.w3.org/2000/svg
   const sec = root.closest('section');
   addEventListener('keydown', e => { if (!sec.classList.contains('on')) return; if (e.key === 'ArrowDown') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowUp') { e.preventDefault(); go(cur - 1); } });
   new MutationObserver(() => { if (sec.classList.contains('on')) start(); else stop(); }).observe(sec, { attributes: true, attributeFilter: ['class'] });
-  window.__pkEnter = same => { if (same) return; pos = reduce ? 2 : -1.6; vel = 0; cur = -1; draw(); start(); setTimeout(() => go(2), 80); };
+  window.__pkEnter = same => { if (same) return; start(); };
   draw();
+})();
+
+/* ===================== v18d · home card carousel ===================== */
+var DK;
+function dkInit() { if (!DK) DK = { pos: 0, vel: 0, drag: null, raf: 0, n: 0, cur: 0 }; }
+function dkCards() { return $$('#deck .dcard'); }
+function dkStep() { const c = dkCards()[0]; return c ? c.offsetWidth + 12 : 300; }
+function dkDraw() { dkInit();
+  const cards = dkCards(), W = dkStep(); DK.n = cards.length;
+  cards.forEach((c, i) => {
+    const d = i - DK.pos, ad = Math.min(Math.abs(d), 1.6);
+    const sc = 1 - Math.min(1, ad) * .075, ty = Math.min(1, ad) * 10, rot = Math.max(-1, Math.min(1, d)) * 1.6;
+    c.style.transform = `translateX(${(-DK.pos * W).toFixed(2)}px) translateY(${ty.toFixed(2)}px) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(3)}deg)`;
+    c.style.opacity = (1 - Math.min(1, ad) * .32).toFixed(3);
+    c.style.zIndex = 10 - Math.round(ad * 3);
+    const im = c.querySelector('.dimg'); if (im) im.style.transform = `translateX(${(d * -46).toFixed(2)}px) scale(1.12)`;
+    const pn = c.querySelector('.dpanel'); if (pn) pn.style.transform = `translateX(${(d * 18).toFixed(2)}px)`;
+  });
+  const near = Math.max(0, Math.min(DK.n - 1, Math.round(DK.pos)));
+  if (near !== DK.cur) { DK.cur = near; if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) {} }
+  $$('#deckdots i').forEach((x, i) => x.classList.toggle('on', i === near));
+}
+function dkSpring(to) { dkInit();
+  cancelAnimationFrame(DK.raf); to = Math.max(0, Math.min(DK.n - 1, to));
+  let v = DK.vel; const k = 170, c = 22; let last = performance.now();
+  (function f(now) { const dt = Math.min(.032, (now - last) / 1000); last = now;
+    const a = -k * (DK.pos - to) - c * v; v += a * dt; DK.pos += v * dt; DK.vel = v;
+    if (Math.abs(v) < .01 && Math.abs(DK.pos - to) < .001) { DK.pos = to; DK.vel = 0; dkDraw(); return; }
+    dkDraw(); DK.raf = requestAnimationFrame(f); })(last);
+}
+function dkReset(intro) { dkInit(); DK.pos = intro && !reduce ? -.38 : 0; DK.vel = 0; DK.cur = -1; dkDraw(); if (intro && !reduce) setTimeout(() => dkSpring(0), 40); }
+function deckFx() {}
+(function () {
+  dkInit(); const dk = $('#deck'); if (!dk) return;
+  dk.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return; cancelAnimationFrame(DK.raf);
+    DK.drag = { x: e.clientX, y: e.clientY, p0: DK.pos, lx: e.clientX, lt: performance.now(), v: 0, axis: '', moved: 0, id: e.pointerId };
+  });
+  addEventListener('pointermove', e => {
+    const d = DK.drag; if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; d.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; if (d.axis === 'x') { dk.classList.add('dkgrab'); try { dk.setPointerCapture(e.pointerId); } catch (_) {} } }
+    if (d.axis !== 'x') return;
+    e.preventDefault(); d.moved = Math.abs(dx);
+    const W = dkStep(); let p = d.p0 - dx / W;
+    if (p < 0) p = p * .35; if (p > DK.n - 1) p = DK.n - 1 + (p - DK.n + 1) * .35;
+    DK.pos = p; const now = performance.now(); d.v = -(e.clientX - d.lx) / W / Math.max(1, now - d.lt) * 1000; d.lx = e.clientX; d.lt = now; dkDraw();
+  }, { passive: false });
+  const end = e => {
+    const d = DK.drag; if (!d || (e && e.pointerId !== d.id)) return; DK.drag = null; dk.classList.remove('dkgrab');
+    if (d.axis !== 'x') return;
+    dk.dataset.block = 1; setTimeout(() => delete dk.dataset.block, 60);
+    let to = Math.round(DK.pos); if (Math.abs(d.v) > .9 && to === Math.round(d.p0)) to += d.v > 0 ? 1 : -1;
+    DK.vel = Math.max(-6, Math.min(6, d.v)); dkSpring(to);
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  dk.addEventListener('click', e => {
+    if (dk.dataset.block) { e.stopImmediatePropagation(); e.preventDefault(); return; }
+    if (e.target.closest('button')) return; const c = e.target.closest('.dcard'); if (!c) return;
+    const i = dkCards().indexOf(c); if (i !== DK.cur) { e.stopImmediatePropagation(); DK.vel = 0; dkSpring(i); }
+  }, true);
+  let wl = 0;
+  dk.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
+    cancelAnimationFrame(DK.raf); DK.pos = Math.max(-.3, Math.min(DK.n - .7, DK.pos + e.deltaX / dkStep())); dkDraw();
+    clearTimeout(wl); wl = setTimeout(() => { DK.vel = 0; dkSpring(Math.round(DK.pos)); }, 90); }, { passive: false });
+  $('#deckdots').addEventListener('click', e => { const t = e.target.closest('i'); if (!t) return; e.stopImmediatePropagation(); DK.vel = 0; dkSpring([...$('#deckdots').children].indexOf(t)); }, true);
+  dk.tabIndex = 0;
+  dk.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopImmediatePropagation(); DK.vel = 0; dkSpring(DK.cur + (e.key === 'ArrowRight' ? 1 : -1)); } }, true);
+  addEventListener('resize', dkDraw);
+})();
+
+/* ===================== v18d · drag to scroll pages with a mouse (touch already scrolls) ===================== */
+(function () {
+  const NO = '.pkclip,#deck,.deck,.carousel,.gtiles,.mchips,.hlrow,.cities,.statepick,.dgrid-x,#dock,input,textarea,select,#scrub,.sheet,.sheetwrap,#player';
+  let st = null, raf = 0;
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest(NO)) return;
+    let sc = e.target.closest('.screen.on .fgs, .screen.on');
+    if (sc && sc.classList.contains('fg')) sc = sc.querySelector('.fgs');
+    if (!sc || sc.scrollHeight <= sc.clientHeight + 2) return;
+    cancelAnimationFrame(raf); st = { sc, y: e.clientY, t0: sc.scrollTop, ly: e.clientY, lt: performance.now(), v: 0, moved: 0 };
+  });
+  addEventListener('pointermove', e => {
+    if (!st) return; const dy = e.clientY - st.y; st.moved = Math.max(st.moved, Math.abs(dy));
+    if (st.moved < 6) return; document.body.classList.add('dragscroll');
+    st.sc.scrollTop = st.t0 - dy; const now = performance.now(); st.v = (e.clientY - st.ly) / Math.max(1, now - st.lt); st.ly = e.clientY; st.lt = now;
+  });
+  addEventListener('pointerup', () => {
+    if (!st) return; const s = st; st = null; document.body.classList.remove('dragscroll');
+    if (s.moved < 6) return;
+    const blk = ev => { ev.stopImmediatePropagation(); ev.preventDefault(); }; window.addEventListener('click', blk, true); setTimeout(() => window.removeEventListener('click', blk, true), 0);
+    let v = -s.v * 16; (function glide() { if (Math.abs(v) < .4) return; s.sc.scrollTop += v; v *= .94; raf = requestAnimationFrame(glide); })();
+  });
 })();
 
 window.__synco = { show, selectTab, openPlayer, figGo };
