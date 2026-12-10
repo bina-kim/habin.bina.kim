@@ -2118,6 +2118,7 @@ body.bk-ready-state .bk-skip{display:none}
 .pk-eb b{font:700 16px var(--font);color:#111113}.pk-eb small{font:500 12px var(--font);color:#8e8e97}
 .pk-eb.dark b{color:#fff}.pk-eb.dark small{color:#b8b8c0}
 .pk-ent+.pk-sh{margin-top:28px}
+.pk-bx.js-play.playing .pk-bart{box-shadow:0 0 0 3px #d4ff3a,0 8px 20px -12px rgba(0,0,0,.4)}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4845,7 +4846,7 @@ function dzLookup(s) {
     + '<button class="pk-eb dark pk-listen"><span class="pk-ei">' + ic.hand + '</span><b>받은 콕 듣기</b><small>새 콕 2개 도착</small></button></div>'
     /* collection */
     + '<div class="pk-sh"><h2>콕으로 받은 노래 모음</h2><button class="mall js-play pk-allp" data-song="' + BOX[0][0] + '"><i></i>모두 재생</button></div>'
-    + '<div class="pk-box">' + BOX.map(function (x) { var s = SONGS[x[0]]; return '<button class="pk-bx" data-song="' + x[0] + '"><div class="pk-bw"><div class="art pk-bart" data-art="' + x[0] + '"></div><span class="pk-from">' + x[1] + '에서</span></div><b>' + s.t + '</b><small>' + s.a + '</small></button>'; }).join('') + '</div>'
+    + '<div class="pk-box">' + BOX.map(function (x) { var s = SONGS[x[0]]; return '<button class="pk-bx js-play" data-song="' + x[0] + '"><div class="pk-bw"><div class="art pk-bart" data-art="' + x[0] + '"></div><span class="pk-from">' + x[1] + '에서</span></div><b>' + s.t + '</b><small>' + s.a + '</small></button>'; }).join('') + '</div>'
     + '</div>';
   fgc.querySelectorAll('.fh').forEach(function (b) { b.remove(); });
   fgc.insertAdjacentHTML('beforeend', html);
@@ -4859,7 +4860,7 @@ function dzLookup(s) {
     if (e.target.closest('.pk-send')) return g('11_4207');
     if (e.target.closest('.pk-other')) return g('11_4329');
     var bb = e.target.closest('.pk-boxbtn2'); if (bb) { e.stopPropagation(); return openBox('recv'); }
-    if (e.target.closest('.pk-listen')) return g('11_2980');
+    if (e.target.closest('.pk-listen')) { e.stopPropagation(); var r0 = RECV[0]; if (window.__cur() !== r0.s) setSong(r0.s); playing = true; syncPlay(); var t = document.getElementById('nsToast'); if (!t) { t = document.createElement('div'); t.id = 'nsToast'; phone.appendChild(t); } t.textContent = r0.c + '에서 온 콕 · ' + SONGS[r0.s].t + ' 재생 중'; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2200); return; }
     if (e.target.closest('.pk-all')) { e.stopPropagation(); return openBox('recv'); }
     var rc = e.target.closest('[data-open]'); if (rc) return g(rc.dataset.open);
   });
