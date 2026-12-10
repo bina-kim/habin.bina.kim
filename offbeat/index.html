@@ -1689,6 +1689,127 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .v3 .lbl{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;border-radius:50%;background:#d7ff3a;display:grid;place-items:center}
 .v3 .lbl svg{width:30px;height:26px;margin-top:-18px}
 .v3 .lbl em{position:absolute;bottom:13px;font:700 8px/1 "Space Grotesk",sans-serif;letter-spacing:.14em;color:#111113;font-style:normal}
+/* ===== v18j · Awake (Together) + vertical feed ===== */
+.aw{background:#fcfcfc;padding:62px 0 190px!important}
+.aw-pad{padding:0 24px}
+.aw-head{display:flex;align-items:center;justify-content:space-between;height:52px;margin-top:6px}
+.aw-head h1{font:700 40px/44px "Space Grotesk",sans-serif;letter-spacing:-.04em;color:#111113;position:relative;margin:0}
+.aw-head h1 i{position:absolute;right:-16px;top:2px;width:12px;height:12px;border-radius:50%;background:#d7ff3a;box-shadow:inset 0 0 0 2px #111113;animation:awdot 2.4s ease-in-out infinite}
+@keyframes awdot{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.aw-ib{width:44px;height:44px;border-radius:22px;border:0;background:#fff;display:grid;place-items:center;box-shadow:0 1px 2px rgba(70,70,120,.06),0 8px 20px rgba(70,70,120,.08);cursor:pointer;padding:0}
+.aw-now{display:block;width:100%;text-align:left;border:0;background:none;padding:0;margin-top:20px;cursor:pointer;font:inherit;color:inherit}
+.aw-lab{display:block;font:500 14px/18px "Space Grotesk",sans-serif;color:#8e8e97}
+.aw-cnt{display:flex;align-items:baseline;gap:6px;margin-top:8px}
+.aw-cnt b{font:300 48px/52px "Space Grotesk",sans-serif;letter-spacing:-.03em;color:#111113;font-variant-numeric:tabular-nums}
+.aw-cnt small{font:500 16px/20px "Noto Sans KR",sans-serif;color:#8e8e97}
+.aw-sub{display:block;margin-top:6px;font:400 14px/20px "Noto Sans KR",sans-serif;color:#8e8e97}
+.aw-globe{position:relative;display:block;margin:18px -24px 0;height:195px;overflow:hidden}
+.aw-globe img{display:block;width:100%;height:100%;object-fit:cover;animation:awfloat 6s ease-in-out infinite alternate}
+@keyframes awfloat{from{transform:translateY(0) scale(1.02)}to{transform:translateY(-6px) scale(1.04)}}
+.aw-globe i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#ffe36b;box-shadow:0 0 10px 4px rgba(255,227,107,.55);animation:awping 2.2s ease-in-out var(--d,0s) infinite}
+@keyframes awping{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.aw-globe em{position:absolute;right:24px;bottom:14px;font:600 12px/1 "Noto Sans KR",sans-serif;font-style:normal;color:#fff;background:rgba(17,17,19,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:8px 12px;border-radius:14px}
+.aw-sec{display:flex;align-items:center;justify-content:space-between;margin-top:32px;margin-bottom:14px}
+.aw-sec h2{font:700 20px/26px "Space Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#111113;margin:0}
+.aw-more{border:0;background:none;font:500 13px/18px "Noto Sans KR",sans-serif;color:#8e8e97;cursor:pointer;padding:6px 0}
+.aw-note{font:500 13px/18px "Noto Sans KR",sans-serif;color:#111113}
+.aw-moods{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 8px;scrollbar-width:none;scroll-padding:0 24px}
+.aw-moods::-webkit-scrollbar{display:none}
+.aw-mood{flex:none;width:156px;height:196px;border-radius:22px;position:relative;overflow:hidden;scroll-snap-align:start;cursor:pointer;border:0;padding:0;text-align:left;box-shadow:0 12px 26px rgba(40,40,80,.16);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.aw-mood:active{transform:scale(.96)}
+.aw-mood img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s linear}
+.aw-mood:hover img{transform:scale(1.08)}
+.aw-mood::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,50,.05) 30%,rgba(20,18,50,.78))}
+.aw-mood .t{position:absolute;left:14px;bottom:30px;z-index:1;font:700 17px/22px "Noto Sans KR",sans-serif;color:#fff}
+.aw-mood .s{position:absolute;left:14px;bottom:12px;z-index:1;font:400 11px/14px "Noto Sans KR",sans-serif;color:rgba(255,255,255,.78)}
+.aw-mood .p{position:absolute;right:10px;top:10px;z-index:1;width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.92);display:grid;place-items:center;border:0;cursor:pointer;padding:0}
+.aw-mood .p.playing{background:#d7ff3a}
+.aw-tabs{position:relative;display:flex;margin-top:28px;border-bottom:1px solid rgba(17,17,19,.1)}
+.aw-tabs button{flex:1;height:44px;border:0;background:none;font:500 15px/20px "Noto Sans KR",sans-serif;color:#a6a6af;cursor:pointer;transition:color .25s}
+.aw-tabs button.on{color:#111113;font-weight:700}
+.aw-ul{position:absolute;left:24px;bottom:-1px;height:2px;width:calc(50% - 24px);background:#111113;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.aw-tabs.f .aw-ul{transform:translateX(100%)}
+.aw-feed{margin-top:16px;display:flex;flex-direction:column;gap:14px;transition:opacity .2s}
+.aw-feed.swap{opacity:0}
+.aw-post{border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(70,70,120,.05),0 14px 34px rgba(70,70,120,.09);border:1px solid rgba(17,17,19,.05);cursor:pointer}
+.aw-post .top{position:relative;height:150px;padding:14px;display:flex;align-items:flex-end;gap:14px;overflow:hidden}
+.aw-post .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) saturate(1.3);opacity:.9}
+.aw-post .top::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,24,70,.25),rgba(28,24,70,.6));z-index:1}
+.aw-post .cv{position:relative;z-index:2;width:104px;height:104px;border-radius:10px;object-fit:cover;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.aw-post .mt{position:relative;z-index:2;flex:1;min-width:0;color:#fff;padding-bottom:4px}
+.aw-post .mt b{display:block;font:700 17px/22px "Space Grotesk","Noto Sans KR","Noto Sans JP",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw-post .mt span{display:block;font:400 12px/16px "Noto Sans KR",sans-serif;opacity:.8}
+.aw-post .tm{position:absolute;right:14px;top:14px;z-index:2;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 12px/26px "Noto Sans KR",sans-serif}
+.aw-post .act{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;gap:10px}
+.aw-post .act button{border:0;background:none;color:#fff;font:500 11px/1 "Space Grotesk",sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:0}
+.aw-post .act button.on svg{fill:#ff5a73;stroke:#ff5a73;animation:awpop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes awpop{from{transform:scale(1.5)}to{transform:none}}
+.aw-post .who{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.aw-post .av{width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font:700 12px/1 "Noto Sans KR",sans-serif;color:#fff;flex:none}
+.aw-post .who b{display:block;font:700 13px/17px "Noto Sans KR",sans-serif;color:#111113}
+.aw-post .who small{display:block;font:400 11px/14px "Noto Sans KR",sans-serif;color:#8e8e97}
+.aw-post .who .go{margin-left:auto;font:500 12px/1 "Noto Sans KR",sans-serif;color:#8e8e97}
+.aw-chart{border-radius:22px;background:#fff;border:1px solid rgba(17,17,19,.06);box-shadow:0 14px 34px rgba(70,70,120,.08);padding:18px 16px 16px}
+.aw-chips{display:flex;gap:6px;flex-wrap:wrap}
+.aw-chips button{height:30px;padding:0 12px;border-radius:15px;border:1px solid #d6d6dc;background:#fff;font:500 12px/1 "Noto Sans KR",sans-serif;color:#111113;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.aw-chips button.on{background:#ffe8d6;border-color:#ff9a5a;color:#d4621a;font-weight:700}
+.aw-bars{position:relative;height:150px;margin-top:34px;display:flex;align-items:flex-end;gap:5px}
+.aw-bars i{flex:1;border-radius:4px 4px 2px 2px;background:#ececf1;height:0;transition:height .7s cubic-bezier(.2,.9,.3,1.1),background .3s}
+.aw-bars i.pk{background:#ff9a5a}
+.aw-tip{position:absolute;top:-30px;transform:translateX(-50%);white-space:nowrap;background:#111113;color:#fff;font:600 11px/1 "Space Grotesk","Noto Sans KR",sans-serif;padding:7px 9px;border-radius:8px;transition:left .5s cubic-bezier(.3,1.3,.5,1)}
+.aw-ax{display:flex;justify-content:space-between;margin-top:8px;font:500 10px/1 "Space Grotesk",sans-serif;color:#a6a6af}
+.aw-cap{margin-top:14px;font:400 13px/18px "Noto Sans KR",sans-serif;color:#55555c}
+.aw-cap b{color:#d4621a}
+.aw-list{border-radius:22px;background:#fff;border:1px solid rgba(17,17,19,.06);box-shadow:0 14px 34px rgba(70,70,120,.08);padding:6px 16px}
+.aw-row{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer}
+.aw-row+.aw-row{border-top:1px solid rgba(17,17,19,.06)}
+.aw-row img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.aw-row b{display:block;font:600 15px/20px "Space Grotesk","Noto Sans KR","Noto Sans JP",sans-serif;color:#111113}
+.aw-row small{display:block;font:400 12px/16px "Noto Sans KR",sans-serif;color:#8e8e97}
+.aw-row .pp{margin-left:auto;width:34px;height:34px;border-radius:17px;background:#111113;color:#fff;display:grid;place-items:center;border:0;cursor:pointer;flex:none}
+.aw-row .pp.playing{background:#ff5a73}
+/* vertical feed */
+.fv{background:#fcfcfc;padding:0!important;overflow:hidden!important}
+.fv-head{position:absolute;left:0;right:0;top:56px;height:52px;padding:0 24px;display:flex;align-items:center;gap:12px;z-index:3}
+.fv-head b{flex:1;text-align:center;font:700 17px/22px "Noto Sans KR",sans-serif;color:#111113;transition:opacity .2s}
+.fv-ctr{width:44px;text-align:right;font:600 12px/1 "Space Grotesk",sans-serif;color:#8e8e97}
+.fv-s{position:absolute;left:0;right:0;top:112px;bottom:112px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.fv-s::-webkit-scrollbar{display:none}
+.fv-p{height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 12px 8px;box-sizing:border-box}
+.fv-c{position:relative;height:100%;border-radius:30px;overflow:hidden;color:#fff;transform:scale(.94);opacity:.6;transition:transform .5s cubic-bezier(.2,.9,.3,1.05),opacity .5s}
+.fv-p.cur .fv-c{transform:none;opacity:1}
+.fv-c .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.3)}
+.fv-c::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,42,102,.82),rgba(122,90,160,.55) 55%,rgba(231,154,176,.72));z-index:1}
+.fv-c>*:not(.bg){position:relative;z-index:2}
+.fv-fl{position:absolute!important;inset:0;pointer-events:none}
+.fv-fl i{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffe36b;box-shadow:0 0 10px 3px rgba(255,227,107,.6);animation:fvfly 4s ease-in-out infinite alternate}
+@keyframes fvfly{0%{transform:translate(0,0);opacity:.5}50%{opacity:1}100%{transform:translate(var(--x,10px),var(--y,-14px));opacity:.4}}
+.fv-tab{display:flex;justify-content:center;padding-top:20px}
+.fv-tab span{height:30px;padding:0 14px;border-radius:15px;background:rgba(255,255,255,.18);font:600 12px/30px "Noto Sans KR",sans-serif}
+.fv-mid{position:absolute!important;left:0;right:0;top:30%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fv-cv{width:148px;height:148px;border-radius:14px;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.fv-pl{display:flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;height:40px;padding:0 16px;border-radius:20px;font:600 13px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+.fv-pl.playing{background:#d7ff3a;color:#111113}
+.fv-side{position:absolute!important;right:14px;bottom:150px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.fv-side button{border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11px/1 "Space Grotesk","Noto Sans KR",sans-serif;cursor:pointer;padding:0}
+.fv-side button.on svg{fill:#ff5a73;stroke:#ff5a73;animation:awpop .4s cubic-bezier(.3,1.6,.5,1)}
+.fv-info{position:absolute!important;left:16px;right:70px;bottom:92px}
+.fv-loc{display:inline-flex;height:28px;align-items:center;padding:0 12px;border-radius:14px;border:1px solid rgba(255,255,255,.6);font:600 12px/1 "Noto Sans KR",sans-serif}
+.fv-info p{margin:10px 0 4px;font:500 13px/18px "Noto Sans KR",sans-serif}
+.fv-info small{font:400 12px/16px "Noto Sans KR",sans-serif;opacity:.8}
+.fv-song{position:absolute!important;left:12px;right:12px;bottom:12px;height:68px;border-radius:18px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;gap:12px;padding:0 12px;cursor:pointer}
+.fv-song img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.fv-song b{display:block;font:700 16px/20px "Space Grotesk","Noto Sans JP",sans-serif}
+.fv-song small{display:block;font:400 12px/16px "Noto Sans KR",sans-serif;opacity:.8}
+.fv-song .eq{margin-left:auto;display:flex;gap:3px;align-items:flex-end;height:16px;opacity:0;transition:opacity .2s}
+.fv-song .eq i{width:3px;background:#fff;border-radius:2px;animation:bmEq .8s ease-in-out infinite alternate}
+.fv-song .eq i:nth-child(2){animation-delay:-.3s}.fv-song .eq i:nth-child(3){animation-delay:-.55s}
+.fv-p.playing .fv-song .eq{opacity:1}
+.fv-hint{position:absolute;left:50%;bottom:296px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:18px;background:#111113;color:#fff;font:600 12px/1 "Noto Sans KR",sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:fvhint 1.4s ease-in-out infinite;transition:opacity .35s,transform .35s;pointer-events:none}
+.fv-hint svg{animation:fvarr 1.4s ease-in-out infinite}
+@keyframes fvhint{0%,100%{margin-bottom:0}50%{margin-bottom:6px}}
+@keyframes fvarr{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+.fv-hint.gone{opacity:0}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -2012,6 +2133,34 @@ body.fgon .home-ind{display:none}</style>
 <section class="screen fg" data-s="F11_6296"  data-g="11_6078" data-nodock style="background:#929293;--fsimg:url(fig/11_6296.webp);--fsw:393.00px"><div class="fgs"><div class="fgc" style="height:850.5px"><img src="fig/11_6296-e.webp" alt="" draggable="false" decoding="async"><div class="fs k-rise" style="left:16.12px;top:56.43px;width:360.75px;height:60.46px;background-position:-16.12px -56.43px;--i:0"></div><div class="fs k-rise" style="left:65.50px;top:114.88px;width:262.00px;height:115.88px;background-position:-65.50px -114.88px;--i:1"></div><div class="fs k-spin" style="left:90.69px;top:270.06px;width:211.62px;height:211.62px;background-position:-90.69px -270.06px;--i:2"></div><div class="fs k-rise" style="left:16.12px;top:520.98px;width:360.75px;height:107.82px;background-position:-16.12px -520.98px;--i:3"></div><div class="fs k-rise" style="left:16.12px;top:624.77px;width:360.75px;height:53.41px;background-position:-16.12px -624.77px;--i:4"></div><div class="fs k-rise" style="left:16.12px;top:674.15px;width:360.75px;height:88.68px;background-position:-16.12px -674.15px;--i:5"></div><div class="fs k-rise" style="left:90.69px;top:758.79px;width:211.62px;height:48.37px;background-position:-90.69px -758.79px;--i:6"></div><button class="fh tap" data-fd="11_6078" style="left:0.00px;top:0.00px;width:393.00px;height:388.97px" aria-label="11_6078"></button><button class="fh tap" data-fd="11_6078" style="left:24.18px;top:476.64px;width:344.63px;height:58.45px" aria-label="11_6078"></button><button class="fh tap" data-fd="11_6078" style="left:24.18px;top:544.15px;width:344.63px;height:58.45px" aria-label="11_6078"></button><button class="fh tap" data-fd="11_6078" style="left:24.18px;top:611.67px;width:344.63px;height:58.45px" aria-label="11_6078"></button><button class="fh tap" data-fd="11_6078" style="left:24.18px;top:679.18px;width:344.63px;height:58.45px" aria-label="11_6078"></button><button class="fh tap" data-fd="11_4207" style="left:24.18px;top:746.70px;width:344.63px;height:58.45px" aria-label="11_4207"></button><div class="fk k-sheet" style="left:0.00px;top:324.48px;width:393.00px;height:526.02px"><img src="fig/11_6296-k0.webp" alt="" draggable="false"></div></div></div></section>
 <section class="screen fg" data-s="F11_6411"  data-g="11_6078" data-nodock style="background:#fcfcfc;--fsimg:url(fig/11_6411.webp);--fsw:393.00px"><div class="fgs"><div class="fgc" style="height:850.5px"><img src="fig/11_6411-e.webp" alt="" draggable="false" decoding="async"><div class="fs k-rise" style="left:16.12px;top:56.43px;width:360.75px;height:60.46px;background-position:-16.12px -56.43px;--i:0"></div><div class="fs k-rise" style="left:65.50px;top:114.88px;width:262.00px;height:115.88px;background-position:-65.50px -114.88px;--i:1"></div><div class="fs k-spin" style="left:90.69px;top:270.06px;width:211.62px;height:211.62px;background-position:-90.69px -270.06px;--i:2"></div><div class="fs k-rise" style="left:16.12px;top:520.98px;width:360.75px;height:107.82px;background-position:-16.12px -520.98px;--i:3"></div><div class="fs k-rise" style="left:16.12px;top:624.77px;width:360.75px;height:53.41px;background-position:-16.12px -624.77px;--i:4"></div><div class="fs k-rise" style="left:16.12px;top:674.15px;width:360.75px;height:88.68px;background-position:-16.12px -674.15px;--i:5"></div><div class="fs k-rise" style="left:90.69px;top:758.79px;width:211.62px;height:48.37px;background-position:-90.69px -758.79px;--i:6"></div><button class="fh tap" data-fd="BACK" style="left:24.18px;top:64.49px;width:44.34px;height:44.34px" aria-label="BACK"></button><button class="fh tap" data-fd="11_6150" style="left:160.22px;top:682.21px;width:72.55px;height:72.55px" aria-label="11_6150"></button><button class="fh tap" data-fd="11_6224" style="left:270.06px;top:703.37px;width:30.23px;height:30.23px" aria-label="11_6224"></button><button class="fh tap" data-fd="11_6296" style="left:324.48px;top:64.49px;width:44.34px;height:44.34px" aria-label="11_6296"></button><div class="fk k-toastt" style="left:11.08px;top:36.28px;width:371.84px;height:112.86px"><img src="fig/11_6411-k0.webp" alt="" draggable="false"></div></div></div></section>
 <section class="screen fg" data-s="F11_6488"  data-g="11_6078" data-nodock style="background:#fcfcfc;--fsimg:url(fig/11_6488.webp);--fsw:393.00px"><div class="fgs"><div class="fgc" style="height:850.5px"><img src="fig/11_6488-e.webp" alt="" draggable="false" decoding="async"><div class="fs k-rise" style="left:16.12px;top:56.43px;width:360.75px;height:60.46px;background-position:-16.12px -56.43px;--i:0"></div><div class="fs k-rise k-new" style="left:121.93px;top:114.88px;width:149.14px;height:115.88px;background-position:-121.93px -114.88px;--i:1"></div><div class="fs k-spin" style="left:90.69px;top:270.06px;width:211.62px;height:211.62px;background-position:-90.69px -270.06px;--i:2"></div><div class="fs k-rise" style="left:16.12px;top:520.98px;width:360.75px;height:107.82px;background-position:-16.12px -520.98px;--i:3"></div><div class="fs k-rise" style="left:16.12px;top:624.77px;width:360.75px;height:53.41px;background-position:-16.12px -624.77px;--i:4"></div><div class="fs k-rise" style="left:16.12px;top:674.15px;width:360.75px;height:88.68px;background-position:-16.12px -674.15px;--i:5"></div><div class="fs k-rise" style="left:90.69px;top:758.79px;width:211.62px;height:48.37px;background-position:-90.69px -758.79px;--i:6"></div><button class="fh tap" data-fd="BACK" style="left:24.18px;top:64.49px;width:44.34px;height:44.34px" aria-label="BACK"></button><button class="fh tap" data-fd="11_6150" style="left:160.22px;top:682.21px;width:72.55px;height:72.55px" aria-label="11_6150"></button><button class="fh tap" data-fd="11_6296" style="left:324.48px;top:64.49px;width:44.34px;height:44.34px" aria-label="11_6296"></button><button class="fh tap" data-fd="11_6078" style="left:270.06px;top:703.37px;width:30.23px;height:30.23px" aria-label="11_6078"></button></div></div></section>
+    <!-- v18j · Awake (Together) — rebuilt live from Figma D1 -->
+    <section class="screen aw" data-s="awake" data-tab="comm">
+      <div class="aw-pad">
+        <header class="aw-head"><h1>Awake<i></i></h1><button class="aw-ib tap" data-fd="11_2323" aria-label="지도로 보기"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM2.5 10h15M10 2.5c2.08 2.25 3.17 4.75 3.17 7.5S12.08 15.25 10 17.5M10 2.5C7.92 4.75 6.83 7.25 6.83 10s1.09 5.25 3.17 7.5"/></svg></button></header>
+        <button class="aw-now tap" data-fd="11_2323">
+          <span class="aw-lab">Awake Now</span>
+          <span class="aw-cnt"><b class="js-count" data-to="1095" data-comma>1,095</b><small>명</small></span>
+          <span class="aw-sub">같은 시간에 일하는, 비슷한 템포의 사람들</span>
+          <span class="aw-globe"><img src="fig/globe.webp" alt="" draggable="false"><i style="left:17%;top:22%"></i><i style="left:37%;top:37%;--d:.6s"></i><i style="left:58%;top:48%;--d:1.2s"></i><i style="left:79%;top:34%;--d:.3s"></i><i style="left:66%;top:68%;--d:.9s"></i><i style="left:27%;top:56%;--d:1.5s"></i><em>지도에서 보기 ›</em></span>
+        </button>
+      </div>
+      <div class="aw-sec aw-pad"><h2>Night Moods</h2><button class="aw-more tap" data-feed="0">피드 보기 ›</button></div>
+      <div class="aw-moods" id="awMoods"></div>
+      <div class="aw-tabs aw-pad"><button class="on" data-at="0">발견</button><button data-at="1">팔로잉</button><i class="aw-ul"></i></div>
+      <div class="aw-pad aw-feed" id="awFeed"></div>
+      <div class="aw-sec aw-pad"><h2>Who's Awake</h2></div>
+      <div class="aw-pad"><div class="aw-chart" id="awChart"></div></div>
+      <div class="aw-sec aw-pad"><h2>Played Tonight</h2><span class="aw-note">아침에 저장</span></div>
+      <div class="aw-pad"><div class="aw-list" id="awPlayed"></div></div>
+    </section>
+
+    <!-- v18j · Feed — swipe up for the next one -->
+    <section class="screen fv" data-s="feedv" data-tab="comm" data-nomini>
+      <header class="fv-head"><button class="aw-ib tap" data-back-aw aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="fvTitle">#새벽 재즈</b><span class="fv-ctr" id="fvCtr">1 / 5</span></header>
+      <div class="fv-s" id="fvS"></div>
+      <div class="fv-hint" id="fvHint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><span>위로 밀어서 다음 피드 보기</span></div>
+    </section>
+
     <section class="screen" data-s="comm">
       <div class="pad stack">
         <div class="bigt" data-r><h1>Awake</h1><button class="ib2 tap" data-go="globe" aria-label="지도" data-ic="globe"></button></div>
@@ -2718,7 +2867,7 @@ function markTab(id) {
 /* ---------- Screens ---------- */
 function show(id) {
   const prevS = ($('.screen.on') || { dataset: {} }).dataset.s;
-  id = ({ time: 'F11_5352', timeset: 'F11_5456', ret: 'F11_6016', kok: 'F11_4207', inbox: 'F11_3388', my: 'F11_4919', brk: 'F11_5352', brkset: 'F11_5456', brkret: 'F11_6016', pk: 'F11_4706', pksend: 'F11_4207', pksent: 'F11_4594', pkin: 'F11_3388', my2: 'F11_4919', mylist: 'F11_4919', comm: 'F11_1478', globe: 'F11_2323', feed: 'F11_2823', pokes: 'F11_2980' })[id] || id;
+  id = ({ time: 'F11_5352', timeset: 'F11_5456', ret: 'F11_6016', kok: 'F11_4207', inbox: 'F11_3388', my: 'F11_4919', brk: 'F11_5352', brkset: 'F11_5456', brkret: 'F11_6016', pk: 'F11_4706', pksend: 'F11_4207', pksent: 'F11_4594', pkin: 'F11_3388', my2: 'F11_4919', mylist: 'F11_4919', comm: 'awake', F11_1478: 'awake', globe: 'F11_2323', feed: 'feedv', F11_2823: 'feedv', pokes: 'F11_2980' })[id] || id;
   document.body.classList.toggle('fgon', id.charAt(0) === 'F');
   let target;
   $$('.screen').forEach(s => {
@@ -3981,6 +4130,82 @@ window.__P1ART=["<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg
   render();
   const sec = root.closest('section');
   let wasOn = false; new MutationObserver(() => { const on = sec.classList.contains('on'); if (on && !wasOn && !reduce) { v = 24; shown = ''; render(); go(30); } wasOn = on; }).observe(sec, { attributes: true, attributeFilter: ['class'] });
+})();
+
+window.__cur = () => cur;
+/* ===================== v18j · Awake page + vertical feed ===================== */
+(function () {
+  const C = i => SONGS[i] && SONGS[i].local ? SONGS[i].cover : 'fig/cov/abbey.jpg';
+  const HEART = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  const PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>';
+  const MOODS = [
+    { tag: '#새벽 재즈', n: 21, c: '부산', s: 17 }, { tag: '#야간 근무', n: 48, c: '인천', s: 5 }, { tag: '#밤샘', n: 33, c: '서울', s: 16 },
+    { tag: '#첫차', n: 17, c: '서울', s: 19 }, { tag: '#아침 퇴근', n: 26, c: '런던', s: 0 }];
+  const FEED = [
+    { m: 0, who: '부산물류', av: '#8a8aff', city: '부산', tm: '새벽 3:12', job: '물류', msg: '새벽 3시 부산에서 가장 많이 들었어요', tags: '#새벽재즈 #시티팝 #항구', likes: 128 },
+    { m: 1, who: 'nightdriver', av: '#3ec4a0', city: '인천', tm: '새벽 4:40', job: '첫차기사', msg: '공항 고속도로 위에서 제일 많이 재생된 곡', tags: '#드라이브 #신스팝', likes: 341 },
+    { m: 2, who: '새벽간호사', av: '#ff8a9a', city: '서울', tm: '새벽 3:10', job: '간호', msg: '야간 병동에서 조용히 듣는 노래', tags: '#밤샘 #인디', likes: 420 },
+    { m: 3, who: '편의점야간', av: '#ffa24a', city: '서울', tm: '새벽 4:55', job: '편의점', msg: '첫차 기다리면서 한 곡 더', tags: '#로파이 #첫차', likes: 158 },
+    { m: 4, who: 'Olivia', av: '#ffc46b', city: '런던', tm: '오전 7:12', job: '출근길', msg: '서울은 지금 퇴근길, 런던은 막 아침이에요', tags: '#아침 #클래식록', likes: 212 }];
+  const FOLLOW = [{ m: 4, who: 'Olivia', av: '#ffc46b', city: '런던', tm: '오전 7:12', likes: 212 }, { m: 0, who: '부산물류', av: '#8a8aff', city: '부산', tm: '새벽 3:12', likes: 128 }];
+  const liked = new Set();
+  const moods = $('#awMoods'); if (!moods) return;
+  moods.innerHTML = MOODS.map((m, i) => `<div class="aw-mood" data-feed="${i}" role="button"><img src="${C(m.s)}" alt="" draggable="false"><button class="p js-play" data-song="${m.s}" aria-label="재생">${PLAY}</button><span class="t">${m.tag}</span><span class="s">${m.c} · ${m.n}명이 듣는 중</span></div>`).join('');
+  function posts(list) {
+    return list.map(p => { const mo = MOODS[p.m], s = SONGS[mo.s]; const fi = FEED.findIndex(f => f.m === p.m);
+      return `<article class="aw-post" data-feed="${fi}"><div class="top"><div class="bg" style="background-image:url('${C(mo.s)}')"></div><img class="cv" src="${C(mo.s)}" alt=""><div class="mt"><b>${s.t}</b><span>${s.a}</span></div><span class="tm">${p.tm} ▸</span><div class="act"><button class="lk${liked.has(fi) ? ' on' : ''}" data-like="${fi}">${HEART}<span>${p.likes + (liked.has(fi) ? 1 : 0)}</span></button></div></div>
+        <div class="who"><span class="av" style="background:${p.av}">${p.who[0]}</span><div><b>${p.who}</b><small>${p.city} · ${p.tm}</small></div><span class="go">피드에서 보기 ›</span></div></article>`; }).join('');
+  }
+  const feedEl = $('#awFeed');
+  function renderFeed(tab) { feedEl.classList.add('swap'); setTimeout(() => { feedEl.innerHTML = posts(tab ? FOLLOW : FEED.slice(0, 4)); feedEl.classList.remove('swap'); }, 160); }
+  feedEl.innerHTML = posts(FEED.slice(0, 4));
+  $$('.aw-tabs button').forEach(b => b.addEventListener('click', () => { const t = +b.dataset.at; $$('.aw-tabs button').forEach(x => x.classList.toggle('on', x === b)); $('.aw-tabs').classList.toggle('f', t === 1); renderFeed(t); }));
+  // Who's Awake chart
+  const HRS = ['20', '22', '00', '02', '04', '06', '08'];
+  const JOBS = { '간호': [120, 170, 240, 300, 360, 400, 420, 410, 380, 330, 260, 190, 120], '물류': [80, 110, 160, 230, 300, 360, 390, 410, 400, 350, 280, 200, 140], '편의점': [150, 180, 210, 240, 260, 270, 280, 270, 260, 240, 230, 220, 210], '대리운전': [200, 260, 330, 380, 350, 290, 220, 160, 110, 80, 60, 50, 40] };
+  const chart = $('#awChart');
+  chart.innerHTML = `<div class="aw-chips">${Object.keys(JOBS).map((k, i) => `<button class="${i ? '' : 'on'}" data-job="${k}">${k}</button>`).join('')}</div><div class="aw-bars">${'<i></i>'.repeat(13)}<span class="aw-tip"></span></div><div class="aw-ax">${HRS.map(h => `<span>${h}</span>`).join('')}</div><p class="aw-cap"></p>`;
+  function drawChart(job) { const d = JOBS[job], mx = Math.max(...d), pk = d.indexOf(mx); const bars = $$('.aw-bars i', chart);
+    bars.forEach((b, i) => { b.style.height = (d[i] / 440 * 100).toFixed(1) + '%'; b.classList.toggle('pk', i === pk); b.style.transitionDelay = (i * 25) + 'ms'; });
+    const hh = (20 + pk) % 24; const tip = $('.aw-tip', chart); tip.textContent = `최다 ${String(hh).padStart(2, '0')}:00 · ${mx}명`; tip.style.left = ((pk + .5) / 13 * 100) + '%';
+    $('.aw-cap', chart).innerHTML = `지금 가장 많이 깨어 있는 직군: <b>${job}</b> ${d[5]}명`; }
+  chart.addEventListener('click', e => { const b = e.target.closest('[data-job]'); if (!b) return; $$('[data-job]', chart).forEach(x => x.classList.toggle('on', x === b)); drawChart(b.dataset.job); });
+  $('#awPlayed').innerHTML = [[5, 'M83 · 부산, 인천과 함께'], [17, '松原みき · 도쿄와 함께'], [19, 'keshi · 서울과 함께']].map(([i, sub]) => `<div class="aw-row" data-song="${i}"><img src="${C(i)}" alt=""><div><b>${SONGS[i].t}</b><small>${sub}</small></div><button class="pp js-play" data-song="${i}" aria-label="재생">${PLAY}</button></div>`).join('');
+  // likes / open feed
+  document.addEventListener('click', e => {
+    const lk = e.target.closest('[data-like]'); if (lk) { e.stopPropagation(); const i = +lk.dataset.like, on = !liked.has(i); on ? liked.add(i) : liked.delete(i); $$(`[data-like="${i}"]`).forEach(b => { b.classList.toggle('on', on); const s = b.querySelector('span'); s.textContent = FEED[i].likes + (on ? 1 : 0); }); return; }
+    if (e.target.closest('.js-play')) return;
+    const f = e.target.closest('[data-feed]'); if (f && f.closest('[data-s="awake"]')) { e.stopPropagation(); openFeed(+f.dataset.feed); return; }
+    if (e.target.closest('[data-back-aw]')) { e.stopPropagation(); show('awake'); }
+  }, true);
+  // vertical feed
+  const fs = $('#fvS'), hint = $('#fvHint');
+  const FL = () => Array.from({ length: 9 }, () => `<i style="left:${(8 + Math.random() * 84).toFixed(0)}%;top:${(8 + Math.random() * 60).toFixed(0)}%;--x:${(Math.random() * 30 - 15).toFixed(0)}px;--y:${(-6 - Math.random() * 20).toFixed(0)}px;animation-delay:${(-Math.random() * 4).toFixed(2)}s"></i>`).join('');
+  fs.innerHTML = FEED.map((p, i) => { const mo = MOODS[p.m], s = SONGS[mo.s];
+    return `<div class="fv-p" data-i="${i}"><div class="fv-c"><div class="bg" style="background-image:url('${C(mo.s)}')"></div><div class="fv-fl">${FL()}</div>
+      <div class="fv-tab"><span>${mo.tag} · ${mo.n}명</span></div>
+      <div class="fv-mid"><img class="fv-cv" src="${C(mo.s)}" alt=""><button class="fv-pl js-play" data-song="${mo.s}">${PLAY}<span>탭해서 미리듣기</span></button></div>
+      <div class="fv-side"><button data-like="${i}">${HEART}<span>${p.likes}</span></button><button data-fd="11_4207"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 9.2V4.6a1.25 1.25 0 0 1 2.5 0v4.6m0-1.3a1.25 1.25 0 0 1 2.5 0V10m0-.8a1.25 1.25 0 0 1 2.5 0v3.7a5 5 0 0 1-5 5h-.5a4.6 4.6 0 0 1-3.2-1.6l-2.4-3.6a1.3 1.3 0 0 1 2-1.8l1.7 1.6"/></svg><span>콕</span></button></div>
+      <div class="fv-info"><span class="fv-loc">📍 ${p.city} · ${p.tm} · ${p.job}</span><p>${p.msg}</p><small>${p.tags}</small></div>
+      <div class="fv-song js-play" data-song="${mo.s}"><img src="${C(mo.s)}" alt=""><div><b>${s.t}</b><small>${s.a}</small></div><span class="eq"><i></i><i></i><i></i></span></div></div></div>`; }).join('');
+  const pages = $$('.fv-p', fs); let cur = -1, seen = false;
+  function mark() { const h = fs.clientHeight || 1, i = Math.round(fs.scrollTop / h); if (i === cur) return; cur = i;
+    pages.forEach((p, k) => p.classList.toggle('cur', k === i)); const mo = MOODS[FEED[i].m];
+    $('#fvTitle').textContent = mo.tag; $('#fvCtr').textContent = `${i + 1} / ${FEED.length}`;
+    if (i > 0 && !seen) { seen = true; hint.classList.add('gone'); } }
+  function syncFeedPlay() { pages.forEach(p => { const s = +p.querySelector('.fv-song').dataset.song; p.classList.toggle('playing', playing && s === window.__cur()); }); }
+  fs.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+  function goPage(i) { i = Math.max(0, Math.min(pages.length - 1, i)); fs.scrollTo({ top: i * fs.clientHeight, behavior: 'smooth' }); }
+  let dr = null;
+  fs.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('button,.js-play')) return; dr = { y: e.clientY, t: fs.scrollTop, i: cur }; fs.style.scrollSnapType = 'none'; });
+  addEventListener('pointermove', e => { if (!dr) return; fs.scrollTop = dr.t - (e.clientY - dr.y); });
+  addEventListener('pointerup', e => { if (!dr) return; const d = dr; dr = null; fs.style.scrollSnapType = ''; const dy = e.clientY - d.y; goPage(Math.abs(dy) > 40 ? d.i + (dy < 0 ? 1 : -1) : d.i); });
+  addEventListener('keydown', e => { if (!fs.closest('.screen').classList.contains('on')) return; if (e.key === 'ArrowDown') { e.preventDefault(); goPage(cur + 1); } if (e.key === 'ArrowUp') { e.preventDefault(); goPage(cur - 1); } });
+  function openFeed(i) { show('feedv'); requestAnimationFrame(() => { fs.style.scrollBehavior = 'auto'; fs.scrollTop = i * fs.clientHeight; fs.style.scrollBehavior = ''; cur = -1; mark(); }); }
+  window.__openFeed = openFeed;
+  setInterval(syncFeedPlay, 400);
+  onEnter.awake = () => { countUp($('[data-s=awake]')); const j = $('.aw-chips .on', chart); $$('.aw-bars i', chart).forEach(b => { b.style.transitionDelay = '0ms'; b.style.height = '0'; }); setTimeout(() => drawChart(j ? j.dataset.job : '간호'), 60); };
+  onEnter.feedv = () => { if (!seen) hint.classList.remove('gone'); };
 })();
 
 window.__synco = { show, selectTab, openPlayer, figGo };
