@@ -1872,6 +1872,8 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 #hbody2 .bar{height:6px;border-radius:3px;background:rgba(17,17,19,.08);margin-top:10px;overflow:hidden}
 #hbody2 .bar i{display:block;height:100%;border-radius:3px;background:var(--c,#7cc8ff);width:0;transition:width 1.1s cubic-bezier(.2,.9,.3,1)}
 #hbody2 .foot{margin-top:10px;font:400 12px/17px "Noto Sans KR",sans-serif;color:#8e8e97;display:flex;align-items:center;gap:6px}
+[data-s=home] .fhead,[data-s=home] .fgrid,[data-s=home] div:has(> .js-songlist){display:none!important}
+#hbody2{margin-top:8px}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -1888,7 +1890,7 @@ body.fgon .home-ind{display:none}</style>
     <section class="screen" data-s="home">
       <div class="pad homehead">
         <div class="bigt" data-r><h1>Now</h1><div style="display:flex;gap:8px"><button class="ib2 tap" data-go="lock" aria-label="알림" data-ic="bell"></button><button class="ib2 tap" data-go="search" aria-label="디스커버" data-ic="sliders"></button></div></div>
-        <div class="nowline" data-r><span class="chip bodyt"><i class="dot live"></i><b>몸의 시각</b><span id="hchip2">오전 7:12</span></span><b id="hstate2" hidden></b></div>
+        <div class="nowline" data-r><span class="chip"><i class="dot live"></i><span id="hchip2">런던 · 오전 7:12</span></span><b id="hstate2" hidden></b></div>
       </div>
       <div class="deck" id="deck" data-r></div>
       <div class="deckdots" id="deckdots"></div>
@@ -2795,7 +2797,9 @@ const ART = {};
 function paintArt(root = document) { $$('[data-art]', root).forEach(el => { const i = +el.dataset.art, sg = SONGS[i]; if (!sg) return; const key = i + '|' + (sg.cover || ''); if (el.dataset.painted === key) return; el.innerHTML = (ART[i] || (ART[i] = artSVG(i))) + (sg.cover ? `<img src="${sg.cover}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()">` : ''); el.dataset.painted = key; }); }
 
 /* Apple(iTunes) 30-second previews, looked up by JSONP */
-const audio = new Audio(); audio.preload = 'auto';
+const audio = new Audio(); audio.preload = 'auto'; audio.playsInline = true; audio.setAttribute('playsinline', '');
+/* iOS/Safari only lets audio start inside a tap: unlock the element on the first touch so later play() calls work */
+(function () { let done = false; const SIL = 'data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq'; const u = () => { if (done) return; done = true; if (!audio.src) { audio.src = SIL; audio.play().then(() => { if (!playing) audio.pause(); }).catch(() => {}); } }; addEventListener('pointerdown', u, { once: true, capture: true }); addEventListener('touchstart', u, { once: true, capture: true }); })();
 function lookup(s) {
   if (s.q) return s.q;
   return s.q = new Promise(res => {
@@ -2809,7 +2813,7 @@ function lookup(s) {
       if (hit && score(hit) >= 3) { s.preview = hit.previewUrl; s.url = hit.trackViewUrl; if (hit.artworkUrl100 && !s.local) { s.cover = hit.artworkUrl100.replace('100x100bb', '600x600bb'); s.album = hit.collectionName; } covSave(s); coverReady(SONGS.indexOf(s)); }
       done(hit || null); };
     sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent((s.q2 || (s.a + ' ' + s.t)))}&entity=song&limit=10&country=${s.cc || 'KR'}&callback=${cb}`;
-    sc.onerror = () => { clearTimeout(t); done(null); };
+    sc.onerror = () => { clearTimeout(t); fetch(sc.src.replace(/&callback=[^&]+/, '')).then(r => r.json()).then(d => window[cb] ? window[cb](d) : done(null)).catch(() => done(null)); };
     document.head.appendChild(sc);
   });
 }
@@ -3146,7 +3150,7 @@ function deco(root) { $$('[data-ic]', root).forEach(el => { if (!el.querySelecto
   $$('.play', root).forEach(b => { if (b.querySelector('.i-play')) return; const sz = Math.round(parseFloat(b.style.width) * .45) || 18; b.innerHTML = svg('play', sz).replace('<svg', '<svg class="i-play"') + svg('pause', sz).replace('<svg', '<svg class="i-pause"'); });
   paintArt(root); }
 function setHome(k, anim) {
-  HS = k; const h = HOME[k]; renderDeck(k); if ($('#hstate2')) { $('#hstate2').textContent = h.label; $('#hchip2').textContent = `${h.ap === 'AM' ? '오전' : '오후'} ${h.h}:${String(h.m).padStart(2, '0')}`; }
+  HS = k; const h = HOME[k]; renderDeck(k); if ($('#hstate2')) { $('#hstate2').textContent = h.label; $('#hchip2').textContent = `${h.city} · ${h.ap === 'AM' ? '오전' : '오후'} ${h.h}:${String(h.m).padStart(2, '0')}`; }
   $$('#statepick button').forEach(b => b.classList.toggle('on', b.dataset.hs === k));
   $('#hchip').textContent = `${h.city} · ${h.ap === 'AM' ? '오전' : '오후'} ${h.h}:${String(h.m).padStart(2, '0')}`;
   $('#hh').textContent = h.h; mm = h.m; const ms = String(h.m).padStart(2, '0'); $('#m1').textContent = ms[0]; $('#m2').textContent = ms[1];
