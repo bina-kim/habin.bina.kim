@@ -2001,6 +2001,11 @@ body.bk-ready-state .bk-now,body:not(.bk-ready-state) .bk-ready,body:not(.bk-rea
 @media (prefers-reduced-motion:reduce){.bk-now.playing .bk-eq i,.bk-modal.on,.bk-modal.on .bk-sheet{animation:none}}
 .bld .bknob{transition:none!important}
 .bld .bv{overflow:hidden}
+.bld .barc{transition:none!important}
+/* simpler hero: one progress ring + bigger record */
+.bld .bhr,.bld .bdash{display:none!important}
+.bld .bv{left:88px;top:283px;width:214px;height:214px;box-shadow:0 14px 30px rgba(40,40,80,.22)}
+.bld .bknob{width:20px;height:20px;margin:-10px 0 0 -10px;border-width:3px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4276,8 +4281,9 @@ window.__P1ART=["<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg
     if (paused || !window.__brkRun) last = now;
     vel += ((paused || reduce || !window.__brkRun ? 0 : .045) - vel) * Math.min(1, dt * .004); ang = (ang + vel * dt) % 360; dash = (dash + dt * (paused ? 0 : .012)) % 360;
     h.querySelector('.bv').style.transform = `rotate(${ang.toFixed(2)}deg)`;
-    { const run = window.__brkRun && !paused, el = ST.tot - ST.rem + (run ? Math.min(1, (now - last) / 1000) : 0), sa = (-90 + (el % 60) / 60 * 360) * Math.PI / 180;
-      const kn = h.querySelector('.bknob'); kn.style.transform = `translate(${(CX + R * Math.cos(sa)).toFixed(2)}px,${(CY + R * Math.sin(sa)).toFixed(2)}px)`; }
+    { const run = window.__brkRun && !paused, f = Math.max(0, (ST.rem - (run ? Math.min(1, (now - last) / 1000) : 0)) / ST.tot), sa = (-90 + f * 360) * Math.PI / 180;
+      h.querySelector('.barc').setAttribute('stroke-dasharray', `${(f * C).toFixed(2)} ${C.toFixed(2)}`);
+      h.querySelector('.bknob').style.transform = `translate(${(CX + R * Math.cos(sa)).toFixed(2)}px,${(CY + R * Math.sin(sa)).toFixed(2)}px)`; }
     h.querySelector('.bdash').style.transform = `rotate(${dash.toFixed(2)}deg)`;
     // heartbeat on the red ring: quick swell, slow settle
     const per = 60000 / bpm; beatT = (beatT + dt) % per; const ph = beatT / per;
