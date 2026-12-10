@@ -2043,6 +2043,56 @@ body.bk-ready-state .bk-skip{display:none}
 .dn-save{height:56px;border-radius:28px;background:#fff;border:1px solid #d6d6dc;font:700 16px var(--font);color:#111113}
 .dn-save.on{color:#9a9aa2;background:#fafafa}
 @media (prefers-reduced-motion:reduce){#bkDone.on .dn-rip i,#bkDone.on .dn-w{animation:none}}
+/* v18s · Poke page */
+.pk2{position:absolute;left:24px;top:146px;width:345px;z-index:3;display:flex;flex-direction:column}
+.pk-card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 10px 28px -16px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05)}
+.pk-ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pk-ch b{font:700 15px var(--font);color:#111113}
+.pk-other{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:15px;background:rgba(17,17,19,.06);font:600 12px/1 var(--font);color:#111113}
+.pk-tiles{display:grid;grid-template-columns:1fr 34px 1fr;align-items:stretch}
+.pk-t{position:relative;border-radius:18px;padding:14px 14px 13px;display:flex;flex-direction:column;gap:4px;min-height:124px}
+.pk-t.night{background:linear-gradient(160deg,#2b2a5e,#18183a);color:#fff}
+.pk-t.day{background:linear-gradient(160deg,#9fcdfb,#d7ecff);color:#12305a}
+.pk-ti{position:absolute;right:12px;top:12px;width:20px;height:20px}.pk-ti svg{width:100%;height:100%}
+.pk-t small{font:600 12px var(--font);opacity:.78}
+.pk-t b{font:300 38px/1.05 "Space Grotesk",var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:6px}
+.pk-t em{font-style:normal;font:600 12px var(--font);opacity:.9;margin-top:auto}
+.pk-gap{display:flex;align-items:center;justify-content:center}
+.pk-gap span{writing-mode:horizontal-tb;font:700 10px var(--font);color:#8e8e97;background:#f2f2f5;border-radius:10px;padding:4px 3px}
+.pk-send{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;margin-top:14px;border-radius:27px;background:#d4ff3a;font:700 16px/1 var(--font);color:#111113}
+.pk-send svg{width:20px;height:20px}
+.pk-sh{display:flex;align-items:center;justify-content:space-between;margin:30px 0 12px}
+.pk-sh h2{margin:0;font:700 20px var(--font);color:#111113;display:flex;align-items:center;gap:8px}
+.pk-n{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;background:#d4ff3a;font:700 12px/1 var(--font)}
+.pk-rc{background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px -16px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05);cursor:pointer}
+.pk-rh{display:flex;align-items:center;gap:10px}
+.pk-gl{width:34px;height:34px;border-radius:50%;background:#f2f2f5;display:grid;place-items:center;color:#111113;flex:none}.pk-gl svg{width:18px;height:18px}
+.pk-rh>div{flex:1;min-width:0}.pk-rh b{display:block;font:700 15px var(--font);color:#111113}.pk-rh small{font:500 12px var(--font);color:#8e8e97}
+.pk-new{height:22px;line-height:22px;padding:0 9px;border-radius:11px;background:#111113;color:#fff;font:700 10px var(--font)}
+.pk-rc p{margin:12px 0;font:500 14px/1.45 var(--font);color:#111113}
+.pk-song{display:flex;align-items:center;gap:12px}
+.pk-art{width:52px;height:52px;border-radius:12px;position:relative;overflow:hidden;flex:none}
+.pk-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pk-tx b{font:700 15px var(--font);color:#111113;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-tx small{font:500 12px var(--font);color:#8e8e97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-pl{width:40px;height:40px;flex:none}
+.pk-all{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;margin-top:2px;border-radius:24px;background:#fff;border:1px solid #dcdce2;font:600 14px/1 var(--font);color:#111113}
+.pk-all span{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:10px;background:#d4ff3a;font:700 11px/1 var(--font)}
+.pk-box{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;margin:0 -24px;padding:0 24px 6px;scrollbar-width:none}.pk-box::-webkit-scrollbar{display:none}
+.pk-bx{flex:none;width:128px;text-align:left;background:none;padding:0;scroll-snap-align:start}.pk-bx:last-child{margin-right:24px}
+.pk-bart{position:relative;width:128px;height:128px;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px -12px rgba(0,0,0,.4)}
+.pk-from{position:absolute;left:8px;bottom:8px;z-index:2;height:20px;line-height:20px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.9);font:700 10px var(--font);color:#111113}
+.pk-bx b{display:block;margin-top:8px;font:700 13.5px var(--font);color:#111113;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-bx small{display:block;margin-top:2px;font:500 12px var(--font);color:#8e8e97}
+.pk-sent{background:#fff;border-radius:22px;padding:4px 16px;box-shadow:0 8px 22px -16px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05)}
+.pk-sr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.06)}.pk-sr:last-child{border:0}
+.pk-sart{width:42px;height:42px;border-radius:10px;position:relative;overflow:hidden;flex:none}
+.pk-st{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:14px;background:rgba(17,17,19,.06);font:600 11.5px/1 var(--font);color:#6b6b74;flex:none}
+.pk-st.on{background:#d4ff3a;color:#111113}
+.pk-bw{position:relative}
+.pk-t.day small,.pk-t.day b,.pk-t.day em,.pk-t.day .pk-ti{color:#12305a}
+.pk-t.night small,.pk-t.night b,.pk-t.night em{color:#fff}
+.pk-t em{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;font-size:11.5px!important;line-height:1.35}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4729,6 +4779,7 @@ function dzLookup(s) {
     var on = document.querySelector('.screen.on'); var id = on && on.dataset.s; if (id === prev) return;
     var pg = prev && (document.querySelector('[data-s="' + prev + '"]') || {}).dataset; var fromIn = pg && BG.indexOf(pg.g) > -1;
     prev = id;
+    var ing = on && BG.indexOf(on.dataset.g) > -1; if (!ing) { [intro, sheet, ret].forEach(function (m) { m.classList.remove('on'); }); }
     if (id === 'F11_5352' && !fromIn) {
       if (!st.run) resetBreak();
       var never = false; try { never = localStorage.getItem('synco.bkintro') === '0'; } catch (e) {}
@@ -4738,6 +4789,77 @@ function dzLookup(s) {
   }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
   setInterval(function () { if (st.run && window.__brk && window.__brk.get().rem <= 0) { st.run = false; window.__brkRun = false; paintBreak(); playing = false; syncPlay(); openDone(false); } }, 1000);
   paintBreak();
+})();
+
+/* ===================== v18s · Poke page: intro popup, clearer time card, received / 콕으로 받은 노래 / sent ===================== */
+(function () {
+  var sec = document.querySelector('section[data-s="F11_4706"]'); if (!sec) return;
+  var fgc = sec.querySelector('.fgc'), phone = document.getElementById('phone') || document.body;
+  var RECV = [
+    { c: '뉴욕', t: '오후 2:04에 보냄', m: '점심 먹고 졸릴 때 들어요. 힘내요!', s: 5, n: true },
+    { c: '런던', t: '오후 7:30에 보냄', m: '퇴근길에 생각나서 보내요', s: 0 }
+  ];
+  var BOX = [[5, '뉴욕'], [0, '런던'], [17, '도쿄'], [16, '서울'], [19, '서울']];
+  var SENT = [['뉴욕', 19, '도착함', ''], ['도쿄', 17, '들었어요 ♪', 'on']];
+  var ic = {
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg>',
+    hand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a5 5 0 0 1-4.1-2.1L4.6 15.4a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg>'
+  };
+  var play = function (i) { return '<button class="play js-play pk-pl" data-song="' + i + '" aria-label="재생">' + svg('play', 16).replace('<svg', '<svg class="i-play"') + svg('pause', 16).replace('<svg', '<svg class="i-pause"') + '</button>'; };
+  var html = '<i class="p1patch pk-patch" style="left:0;top:140px;width:393px;height:900px"></i><div class="pk2">'
+    /* time comparison card */
+    + '<div class="pk-card"><div class="pk-ch"><b>지금 두 도시의 시각</b><button class="pk-other">다른 도시 ›</button></div>'
+    + '<div class="pk-tiles"><div class="pk-t night"><span class="pk-ti">' + ic.moon + '</span><small>나 · 서울</small><b>03:10</b><em>밤 · 야간 근무 중</em></div>'
+    + '<div class="pk-gap"><span>+10h</span></div>'
+    + '<div class="pk-t day"><span class="pk-ti">' + ic.sun + '</span><small>상대 · 뉴욕</small><b>13:10</b><em>낮 · 점심 먹고 졸릴 때</em></div></div>'
+    + '<button class="pk-send">' + ic.hand + '뉴욕으로 콕 보내기</button></div>'
+    /* received */
+    + '<div class="pk-sh"><h2>받은 콕 <span class="pk-n">12</span></h2></div>'
+    + RECV.map(function (r) { var s = SONGS[r.s]; return '<div class="pk-rc" data-open="11_2980"><div class="pk-rh"><span class="pk-gl">' + ic.globe + '</span><div><b>' + r.c + '</b><small>' + r.t + '</small></div>' + (r.n ? '<span class="pk-new">NEW</span>' : '') + '</div><p>' + r.m + '</p><div class="pk-song"><div class="art pk-art" data-art="' + r.s + '"></div><div class="pk-tx"><b>' + s.t + '</b><small>' + s.a + '</small></div>' + play(r.s) + '</div></div>'; }).join('')
+    + '<button class="pk-all">받은 메시지 전체 보기 <span>12</span> ›</button>'
+    /* collection */
+    + '<div class="pk-sh"><h2>콕으로 받은 노래 모음</h2><button class="mall js-play pk-allp" data-song="' + BOX[0][0] + '"><i></i>모두 재생</button></div>'
+    + '<div class="pk-box">' + BOX.map(function (x) { var s = SONGS[x[0]]; return '<button class="pk-bx" data-song="' + x[0] + '"><div class="pk-bw"><div class="art pk-bart" data-art="' + x[0] + '"></div><span class="pk-from">' + x[1] + '에서</span></div><b>' + s.t + '</b><small>' + s.a + '</small></button>'; }).join('') + '</div>'
+    /* sent */
+    + '<div class="pk-sh"><h2>보낸 콕</h2></div><div class="pk-sent">' + SENT.map(function (x) { var s = SONGS[x[1]]; return '<div class="pk-sr"><div class="art pk-sart" data-art="' + x[1] + '"></div><div class="pk-tx"><b>' + x[0] + '</b><small>' + s.t + ' · ' + s.a + '</small></div><span class="pk-st ' + x[3] + '">' + x[2] + '</span></div>'; }).join('') + '</div>'
+    + '</div>';
+  fgc.querySelectorAll('.fh').forEach(function (b) { b.remove(); });
+  fgc.insertAdjacentHTML('beforeend', html);
+  var box = fgc.querySelector('.pk2');
+  function fit() { var h = 146 + box.offsetHeight + 130; fgc.style.height = h + 'px'; fgc.querySelector('.pk-patch').style.height = (h - 140) + 'px'; }
+  if (typeof paintArt === 'function') paintArt(box);
+  requestAnimationFrame(fit); setTimeout(fit, 400);
+  box.addEventListener('click', function (e) {
+    if (e.target.closest('.js-play')) return;
+    var g = function (id) { e.stopPropagation(); __synco.figGo(id); };
+    if (e.target.closest('.pk-send')) return g('11_4207');
+    if (e.target.closest('.pk-other')) return g('11_4329');
+    if (e.target.closest('.pk-all')) return g('11_3388');
+    var rc = e.target.closest('[data-open]'); if (rc) return g(rc.dataset.open);
+  });
+
+  /* intro popup */
+  var intro = document.createElement('div'); intro.id = 'pkIntro'; intro.className = 'bk-modal';
+  intro.innerHTML = '<div class="bk-sheet"><span class="bk-badge">Poke</span><h3>다른 시간을 사는 누군가에게<br>노래 한 곡, 콕</h3>'
+    + '<ol><li><b>1</b><div><strong>시각 비교하기</strong><small>내 도시와 상대 도시의 지금 시각을 나란히 보여줘요</small></div></li>'
+    + '<li><b>2</b><div><strong>콕 보내기</strong><small>그 사람의 시간에 어울리는 노래를 골라 한 줄과 함께 보내요</small></div></li>'
+    + '<li><b>3</b><div><strong>받은 노래 듣기</strong><small>받은 콕과 노래는 아래에 모아 두고 바로 들을 수 있어요</small></div></li></ol>'
+    + '<label class="bk-never"><input type="checkbox"><span class="bx"></span>앞으로 보지 않기</label>'
+    + '<button class="bk-primary">시작하기</button></div>';
+  phone.appendChild(intro);
+  intro.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (e.target.closest('.bk-primary')) { if (intro.querySelector('input').checked) { try { localStorage.setItem('synco.pkintro', '0'); } catch (er) {} } intro.classList.remove('on'); }
+  });
+  var prev = null, pkShown = false;
+  new MutationObserver(function () {
+    var on = document.querySelector('.screen.on'), id = on && on.dataset.s; if (id === prev) return;
+    var p = prev && document.querySelector('[data-s="' + prev + '"]'); prev = id;
+    if (id === 'F11_4706') { fit(); if (!pkShown) { pkShown = true; var never = false; try { never = localStorage.getItem('synco.pkintro') === '0'; } catch (er) {} if (!never) setTimeout(function () { intro.querySelector('input').checked = false; intro.classList.add('on'); }, 250); } }
+    else intro.classList.remove('on');
+  }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 })();
 
 window.__cur = () => cur;
