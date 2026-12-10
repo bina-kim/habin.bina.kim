@@ -1821,6 +1821,37 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 @keyframes fvtrail{0%{transform:scaleY(0);opacity:0;top:220px}20%{opacity:1}55%{transform:scaleY(1);top:30px;opacity:1}80%,100%{opacity:0}}
 .fv-s.peek .fv-p{animation:fvpeek 2.2s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes fvpeek{0%,15%{transform:none}55%,72%{transform:translateY(-120px)}100%{transform:none}}
+/* ===== v18m · 잠금화면 / 알림 — Figma "GUI · 잠금화면" ===== */
+.ls{background:#0b0b0c!important;font-family:Pretendard,"Noto Sans KR",sans-serif}
+.ls .lswall{display:none!important}
+.ls .lsbg{position:absolute;inset:0;overflow:hidden;background:#0b0b0c}
+.ls .lsbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ls .lsbg{animation:lsbreath 8s ease-in-out infinite alternate}
+@keyframes lsbreath{from{transform:scale(1)}to{transform:scale(1.04)}}
+.ls .lsbg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ls .lsbg .orb{fill:none;stroke:#d7ff3a;transform-box:view-box}
+.ls .lsbg .comet{stroke-width:2.4;stroke-linecap:round;stroke-dasharray:60 520;filter:drop-shadow(0 0 6px #d7ff3a);animation:lscomet 7s linear infinite}
+.ls .lsbg .comet.b{stroke-width:1.2;opacity:.6;stroke-dasharray:40 860;animation-duration:12s;animation-direction:reverse}
+@keyframes lscomet{to{stroke-dashoffset:-580}}
+.ls .lsbg .ring{stroke-width:1;opacity:.0;animation:lsring 4s ease-in-out infinite}
+@keyframes lsring{0%,100%{opacity:0}50%{opacity:.35}}
+.ls .ls-clock{top:110px!important}
+.ls .ls-clock b{font:200 97px/1 Pretendard,"Noto Sans KR","Space Grotesk",sans-serif!important;letter-spacing:-2px;color:#fff!important}
+.ls .ls-clock span{font:500 20px/1.4 Pretendard,"Noto Sans KR",sans-serif!important;color:#fff!important;margin-top:10px}
+.ls .ls-notifs{position:absolute!important;left:12px!important;right:12px!important;top:auto!important;bottom:122px!important;display:flex;flex-direction:column;gap:8px}
+.ls .lsn{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px!important;border-radius:22px!important;background:rgba(245,245,245,.72)!important;-webkit-backdrop-filter:blur(40px)!important;backdrop-filter:blur(40px)!important;border:0!important;text-align:left;box-shadow:none!important;animation:lsin .6s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes lsin{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.ls .lsn .appic,.ls .lsn .art{flex:none;width:38px!important;height:38px!important;border-radius:9px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34.2 34.2'%3E%3Crect width='34.2' height='34.2' rx='7.6' fill='%230B0B0C'/%3E%3Cpath d='M5.82 16.38a9.62 9.62 0 0 1 19.24 0z' fill='%23D7FF3A'/%3E%3Cpath d='M9.67 17.82a9.62 9.62 0 0 0 19.24 0z' fill='%23fff'/%3E%3C/svg%3E") center/cover!important;box-shadow:none!important}
+.ls .lsn .art>*{display:none}
+.ls .lsn b{font:700 15px/21px Pretendard,"Noto Sans KR",sans-serif!important;color:#000!important}
+.ls .lsn small{font:400 12px/18px Pretendard,"Noto Sans KR",sans-serif!important;color:rgba(0,0,0,.45)!important}
+.ls .lsn p{margin:1px 0 0!important;font:400 14px/19px Pretendard,"Noto Sans KR",sans-serif!important;color:rgba(0,0,0,.72)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls .ls-round{width:50px!important;height:50px!important;border-radius:25px!important;bottom:70px!important;top:auto!important;background:rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(25px);backdrop-filter:blur(25px);color:#fff!important;border:0!important}
+.ls .ls-round:first-of-type{left:28px!important}
+.ls .ls-unlock{bottom:30px!important;background:none!important;border:0!important;color:rgba(255,255,255,.75)!important;font:400 13px/1 Pretendard,"Noto Sans KR",sans-serif!important;animation:lsup 2.4s ease-in-out infinite}
+@keyframes lsup{0%,100%{transform:translate(-50%,0);opacity:.75}50%{transform:translate(-50%,-5px);opacity:1}}
+.ls .island{background:#000!important}
+.ls .isl-wave i{background:#d7ff3a!important}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -2353,7 +2384,7 @@ body.fgon .home-ind{display:none}</style>
 
     <!-- E1 잠금화면 · 다이내믹 아일랜드 · 라이브 액티비티 -->
     <section class="screen full ls" data-s="lock" data-nodock data-parent="home">
-      <canvas class="lswall" id="lswall" width="780" height="1688"></canvas>
+      <canvas class="lswall" id="lswall" width="780" height="1688"></canvas><div class="lsbg"><img src="fig/lockbg.jpg" alt=""><svg viewBox="0 0 393 851" preserveAspectRatio="xMidYMid slice"><g transform="rotate(-28.47 221 400.5)"><ellipse class="orb comet" cx="221" cy="400.5" rx="84.3" ry="37.6"/><ellipse class="orb comet b" cx="221" cy="400.5" rx="133.2" ry="59.5"/></g></svg></div>
       <div class="island" id="island" role="button" aria-label="싱코 라이브 액티비티">
         <div class="isl-c"><span class="appic sm"></span><span class="isl-wave"><i></i><i></i><i></i></span><b id="islMin">42분</b></div>
         <div class="isl-x">
@@ -3173,14 +3204,13 @@ renderDG('sit');
   x.restore();
   const haze = x.createLinearGradient(0, hy - 8, 0, hy + 90); haze.addColorStop(0, 'rgba(255,255,255,.9)'); haze.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = haze; x.fillRect(0, hy - 8, W, 100); })();
 const LSN = [
-  { k: 'body', art: 0, t: '당신의 몸은 지금 아침 7시', p: '런던도 아침 7시예요. 출근길 노래로 깨어나요.', when: '지금' },
-  { k: 'kok', art: 2, t: '뉴욕에서 콕이 도착했어요', p: '“점심 먹고 졸릴 때 들어요. 힘내요!” · Englishman In New York', when: '2분 전' },
-  { k: 'break', t: '곧 휴게 시간이에요', p: '01:30부터 30분 · 하이라이트 8곡이 준비됐어요', when: '19분 전' }];
+  { k: 'body', t: '당신의 몸은 지금 아침 7시', p: '런던도 아침 7시예요. 출근길 노래로 깨어나요.', when: '지금' },
+  { k: 'kok', t: '뉴욕에서 콕이 도착했어요', p: '“점심 먹고 졸릴 때 들어요. 힘내요!” · Englishman In New York', when: '2분 전' }];
 let laTimer = null, laLeft = 42 * 60, laTotal = 60 * 60;
 function renderLS() { const now = new Date(); $('#lsDate').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일`;
   $('#lsNotifs').innerHTML = ''; LSN.forEach((n, i) => setTimeout(() => { if (!$('[data-s=lock]').classList.contains('on')) return;
     $('#lsNotifs').insertAdjacentHTML('beforeend', `<button class="lsn tap" data-lsn="${n.k}">${n.art != null ? `<span class="art" data-art="${n.art}"></span>` : '<span class="appic"></span>'}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${n.t}</b><small>${n.when}</small></div><p>${n.p}</p></div></button>`); paintArt($('#lsNotifs')); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }, 700 + i * 1100)); }
-function laTick() { const m = Math.max(0, Math.ceil(laLeft / 60)); $('#islMin').textContent = m + '분'; $('#laMin').textContent = m + '분'; $('#lsTime').textContent = `0:${String(48 + Math.floor((42 * 60 - laLeft) / 60)).padStart(2, '0')}`;
+function laTick() { const m = Math.max(0, Math.ceil(laLeft / 60)); $('#islMin').textContent = m + '분'; $('#laMin').textContent = m + '분'; { const d = new Date(); $('#lsTime').textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; }
   $('#laBar').style.width = (100 - laLeft / laTotal * 100) + '%'; if (laLeft <= 0) { $('#laTitle').textContent = '휴게 시작!'; $('#laSub').textContent = '하이라이트가 재생돼요'; } }
 $('#island').addEventListener('click', e => { if (e.target.closest('button')) return; $('#island').classList.add('open'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (er) {} });
 $('#laClose').addEventListener('click', e => { e.stopPropagation(); $('#island').classList.remove('open'); });
