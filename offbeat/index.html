@@ -1541,8 +1541,8 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .pkplay:active{transform:scale(.92)}
 .pki{position:absolute;left:0;top:0;display:flex;align-items:center;gap:16.56px;transform-origin:57px 57px;will-change:transform,opacity;cursor:pointer}
 .pka{flex:none;width:114px;height:114px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4.6px #fff,0 12.88px 27.6px rgba(30,30,60,.22);background:#ddd}
-.pka svg{display:block;width:100%;height:100%}
-.pki.spin .pka svg{animation:pkspin 9s linear infinite}
+.pka svg,.pka img{display:block;width:100%;height:100%;object-fit:cover}
+.pki.spin .pka svg,.pki.spin .pka img{animation:pkspin 9s linear infinite}
 @keyframes pkspin{to{transform:rotate(360deg)}}
 .pkl{display:flex;flex-direction:column;white-space:nowrap}
 .pkl b{font:700 20.24px/28.34px "Space Grotesk","Noto Sans JP","Noto Sans KR",sans-serif;letter-spacing:-.61px;color:#111}
@@ -4120,29 +4120,31 @@ window.__PKART=["<svg viewBox=\"0 0 248 248\" xmlns=\"http://www.w3.org/2000/svg
   const root = document.getElementById('pkd'); if (!root) return;
   const ART = window.__PKART || [];
   const IT = [
-    { t: 'Englishman In New York', s: '뉴욕 · Julia', a: 'Sting', c: '뉴욕', who: 'Julia', av: '#ffc46b', tm: '오후 2:04', m: '“점심 먹고 졸릴 때 들어요. 힘내요!”' },
-    { t: 'Waterloo Sunset', s: '런던 · Sam', a: 'The Kinks', c: '런던', who: 'Sam', av: '#b89cff', tm: '오후 6:55', m: '“노을 지는 퇴근길이에요 🌇”' },
-    { t: 'The Girl from Ipanema', s: '상파울루 · Bia', a: 'Stan Getz & João Gilberto', c: '상파울루', who: 'Bia', av: '#6bd6c4', tm: '오후 4:12', m: '“여긴 해가 좋아요 ☀️”' },
-    { t: 'La Vie en rose', s: '파리 · Léa', a: 'Édith Piaf', c: '파리', who: 'Léa', av: '#ff8ad5', tm: '오후 9:30', m: '“잠들기 전에 들어요. 편히 쉬어요”' },
-    { t: '真夜中のドア〜stay with me', s: '도쿄 · Yui', a: 'Miki Matsubara', c: '도쿄', who: 'Yui', av: '#7ad8ff', tm: '새벽 1:20', m: '“아직 깨어 있다면 같이 들어요 🌙”' },
-    { t: 'Square (2017)', s: '서울 · 새벽간호사', a: '백예린', c: '서울', who: '새벽간호사', av: '#ff9a8a', tm: '새벽 3:10', m: '“야간 근무 같이 버텨요”' },
-    { t: '부산에 가면', s: '부산 · 부산물류', a: '최백호', c: '부산', who: '부산물류', av: '#ffd36b', tm: '새벽 3:12', m: '“부두에서 듣는 새벽 노래”' },
-    { t: 'Empire State of Mind', s: '뉴욕 · Marcus', a: 'Jay-Z, Alicia Keys', c: '뉴욕', who: 'Marcus', av: '#9ad0ff', tm: '오후 1:10', m: '“뉴욕 점심시간의 에너지 ⚡”' }];
+    { k: 5, s: '뉴욕 · Julia', c: '뉴욕', who: 'Julia', av: '#ffc46b', tm: '오후 2:04', m: '“점심 먹고 졸릴 때 들어요. 힘내요!”' },
+    { k: 0, s: '런던 · Sam', c: '런던', who: 'Sam', av: '#b89cff', tm: '오전 7:12', m: '“런던은 이제 막 해가 떴어요 ☀️”' },
+    { k: 16, s: '서울 · 새벽간호사', c: '서울', who: '새벽간호사', av: '#ff9a8a', tm: '새벽 3:10', m: '“야간 근무 같이 버텨요”' },
+    { k: 17, s: '도쿄 · Yui', c: '도쿄', who: 'Yui', av: '#7ad8ff', tm: '새벽 1:20', m: '“아직 깨어 있다면 같이 들어요 🌙”' },
+    { k: 19, s: '서울 · Jun', c: '서울', who: 'Jun', av: '#9ad0ff', tm: '밤 11:40', m: '“잠 안 오는 밤엔 이 노래”' },
+    { k: 5, s: '인천 · Mina', c: '인천', who: 'Mina', av: '#6bd6c4', tm: '새벽 2:30', m: '“공항 가는 밤 드라이브 🚗”' },
+    { k: 0, s: '상파울루 · Bia', c: '상파울루', who: 'Bia', av: '#ffd36b', tm: '오후 4:12', m: '“여긴 해가 좋아요 ☀️”' },
+    { k: 17, s: '부산 · Hana', c: '부산', who: 'Hana', av: '#ff8ad5', tm: '밤 10:05', m: '“바닷가 산책하면서 들어요”' }].map(x => Object.assign(x, { t: SONGS[x.k].t, a: SONGS[x.k].a }));
+  const COV = k => { const x = SONGS[k] || {}; return x.cover ? `<img src="${x.cover}" alt="" draggable="false">` : (typeof artSVG === 'function' ? artSVG(k) : ''); };
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const HEART = on => `<svg width="18" height="18" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
-  root.innerHTML = `<div class="pkclip" id="pkclip"><div class="pkcard" id="pkcard"><div class="pkct" id="pkct"><b></b><span></span></div><button class="pkplay tap" data-fd="11_6078">Play</button></div>` +
-    IT.map((it, i) => `<div class="pki" data-i="${i}"><div class="pka">${ART[i] || ''}</div><div class="pkl"><b>${esc(it.t)}</b><span>${esc(it.s)}</span></div></div>`).join('') +
+  root.innerHTML = `<div class="pkclip" id="pkclip"><div class="pkcard" id="pkcard"><div class="pkct" id="pkct"><b></b><span></span></div><button class="pkplay tap js-play" data-song="0">Play</button></div>` +
+    IT.map((it, i) => `<div class="pki" data-i="${i}"><div class="pka">${COV(it.k)}</div><div class="pkl"><b>${esc(it.t)}</b><span>${esc(it.s)}</span></div></div>`).join('') +
     `</div><div class="pkmemo" id="pkmemo"><button class="pkq pksw" data-fd="11_3388"></button><div class="pkrow pksw"><span class="pkav"></span><span class="pkmeta"></span><button class="pkhrt" aria-label="좋아요">${HEART(false)}</button><button class="pkrep tap" data-fd="11_4207">답장 콕</button></div></div>`;
   const clip = root.querySelector('#pkclip'), card = root.querySelector('#pkcard'), ct = root.querySelector('#pkct'), memo = root.querySelector('#pkmemo');
   const items = [...root.querySelectorAll('.pki')];
   const N = IT.length, PX = 710.5, PY = 356 - 112, R = 626.5, STEP = 13 * Math.PI / 180;
   const SZ = [124 / 114, 1, 104 / 114, 94 / 114, 87 / 114, 87 / 114, 80 / 114], OP = [1, .8, .6, .4, .2, .06, 0];
   const lerp = (arr, x) => { x = Math.min(arr.length - 1, Math.abs(x)); const i = Math.floor(x), f = x - i; return arr[i] + ((arr[i + 1] ?? arr[i]) - arr[i]) * f; };
+  const wrap = d => { d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; };
   const liked = new Set();
-  let pos = 2, vel = 0, drag = null, cur = -1, raf = 0, active = false;
+  let pos = 2, vel = 0, drag = null, cur = -1, raf = 0, active = false, gliding = false, lastTouch = 0, lastAuto = 0;
   function draw() {
     for (const el of items) {
-      const i = +el.dataset.i, d = i - pos, ad = Math.abs(d);
+      const i = +el.dataset.i, d = wrap(i - pos), ad = Math.abs(d);
       if (ad > 6) { el.style.opacity = 0; el.style.visibility = 'hidden'; continue; }
       el.style.visibility = '';
       const a = d * STEP, cx = PX - R * Math.cos(a), cy = PY + R * Math.sin(a), s = lerp(SZ, d);
@@ -4152,14 +4154,14 @@ window.__PKART=["<svg viewBox=\"0 0 248 248\" xmlns=\"http://www.w3.org/2000/svg
       el.querySelector('.pkl').style.opacity = Math.max(0, Math.min(1, (ad - .3) * 2.6)).toFixed(3);
       el.classList.toggle('spin', ad < .5 && typeof playing !== 'undefined' && playing);
     }
-    const near = Math.round(Math.max(0, Math.min(N - 1, pos))), dn = Math.abs(pos - near);
+    const near = ((Math.round(pos) % N) + N) % N, dn = Math.abs(wrap(pos - near));
     card.style.opacity = Math.max(0, 1 - dn * 2.4).toFixed(3);
     card.style.transform = `scale(${(1 - Math.min(.06, dn * .12)).toFixed(4)})`;
     card.style.zIndex = 40;
     if (near !== cur) pick(near);
   }
   function pick(i) {
-    const first = cur < 0; cur = i; const it = IT[i];
+    const first = cur < 0; cur = i; const it = IT[i]; card.querySelector('.pkplay').dataset.song = it.k;
     const apply = () => {
       ct.querySelector('b').textContent = it.t; ct.querySelector('span').textContent = `${it.a} · ${it.c}에서`;
       memo.querySelector(".pkq").textContent = it.m;
@@ -4175,25 +4177,25 @@ window.__PKART=["<svg viewBox=\"0 0 248 248\" xmlns=\"http://www.w3.org/2000/svg
   function loop() {
     if (!drag) {
       pos += vel; vel *= .9;
-      if (Math.abs(vel) < .004) { vel = 0; const tgt = Math.max(0, Math.min(N - 1, Math.round(pos))); pos += (tgt - pos) * .18; if (Math.abs(tgt - pos) < .0005) pos = tgt; }
-      if (pos < 0 || pos > N - 1) { vel *= .6; pos += ((pos < 0 ? 0 : N - 1) - pos) * .2; }
+      if (Math.abs(vel) < .004) { vel = 0; const tgt = Math.round(pos); pos += (tgt - pos) * .18; if (Math.abs(tgt - pos) < .0005) pos = tgt; }
+      if (!drag && !gliding && performance.now() - lastTouch > 3800 && performance.now() - lastAuto > 2800 && vel === 0) { lastAuto = performance.now(); go(Math.round(pos) + 1); }
     }
     draw();
     raf = active ? requestAnimationFrame(loop) : 0;
   }
   function start() { if (!active) { active = true; raf = requestAnimationFrame(loop); } }
   function stop() { active = false; }
-  function go(i) { const t0 = performance.now(), p0 = pos; vel = 0; const tgt = Math.max(0, Math.min(N - 1, i));
-    (function st(n) { if (drag) return; const k = Math.min(1, (n - t0) / 520); pos = p0 + (tgt - p0) * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(st); })(t0); }
-  clip.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; drag = { y: e.clientY, last: e.clientY, t: performance.now(), moved: 0 }; vel = 0; clip.classList.add('drag'); try { clip.setPointerCapture(e.pointerId); } catch (_) {} });
+  function go(i) { const t0 = performance.now(), p0 = pos; vel = 0; const tgt = p0 + wrap(i - p0); gliding = true;
+    (function st(n) { if (drag) { gliding = false; return; } const k = Math.min(1, (n - t0) / 620); pos = p0 + (tgt - p0) * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(st); else gliding = false; })(t0); }
+  clip.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; drag = { y: e.clientY, last: e.clientY, t: performance.now(), moved: 0 }; lastTouch = performance.now(); vel = 0; clip.classList.add('drag'); try { clip.setPointerCapture(e.pointerId); } catch (_) {} });
   clip.addEventListener('pointermove', e => { if (!drag) return; const sc = root.getBoundingClientRect().height / 844 || 1; const dy = (e.clientY - drag.last) / sc; drag.moved += Math.abs(dy);
-    let np = pos - dy / 118; if (np < 0) np = pos - dy / 118 * .35; if (np > N - 1) np = pos - dy / 118 * .35; pos = np; vel = -dy / 118 * .55; drag.last = e.clientY; });
-  const end = e => { const d = drag; drag = null; clip.classList.remove('drag'); if (d && d.moved < 6 && e && e.type === 'pointerup') { const hit = document.elementFromPoint(e.clientX, e.clientY); const w = hit && hit.closest('.pki'); if (w) { const i = +w.dataset.i; if (i === cur && Math.abs(pos - i) < .05) figGo('11_6078'); else go(i); } } };
+    pos = pos - dy / 118; lastTouch = performance.now(); vel = -dy / 118 * .55; drag.last = e.clientY; });
+  const end = e => { const d = drag; drag = null; clip.classList.remove('drag'); if (d && d.moved < 6 && e && e.type === 'pointerup') { const hit = document.elementFromPoint(e.clientX, e.clientY); const w = hit && hit.closest('.pki'); if (w) { const i = +w.dataset.i; lastTouch = performance.now(); if (i === cur && Math.abs(wrap(pos - i)) < .05) { const k = IT[i].k; if (window.__cur() !== k) { setSong(k); playing = true; } else playing = !playing; syncPlay(); } else go(i); } } };
   clip.addEventListener('pointerup', end); clip.addEventListener('pointercancel', end);
-  clip.addEventListener('wheel', e => { e.preventDefault(); vel += e.deltaY * .0016; vel = Math.max(-.35, Math.min(.35, vel)); }, { passive: false });
+  clip.addEventListener('wheel', e => { e.preventDefault(); lastTouch = performance.now(); vel += e.deltaY * .0016; vel = Math.max(-.35, Math.min(.35, vel)); }, { passive: false });
   memo.querySelector('.pkhrt').addEventListener('click', e => { e.stopPropagation(); const b = e.currentTarget, on = !liked.has(cur); on ? liked.add(cur) : liked.delete(cur); b.classList.toggle('on', on); b.innerHTML = HEART(on); b.animate([{ transform: 'scale(1.35)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
   const sec = root.closest('section');
-  addEventListener('keydown', e => { if (!sec.classList.contains('on')) return; if (e.key === 'ArrowDown') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowUp') { e.preventDefault(); go(cur - 1); } });
+  addEventListener('keydown', e => { if (!sec.classList.contains('on')) return; if (e.key === 'ArrowDown') { e.preventDefault(); lastTouch = performance.now(); go(Math.round(pos) + 1); } if (e.key === 'ArrowUp') { e.preventDefault(); lastTouch = performance.now(); go(Math.round(pos) - 1); } });
   new MutationObserver(() => { if (sec.classList.contains('on')) start(); else stop(); }).observe(sec, { attributes: true, attributeFilter: ['class'] });
   window.__pkEnter = same => { if (same) return; start(); };
   draw();
@@ -4899,6 +4901,18 @@ function dzLookup(s) {
     var t = e.target.closest('[data-pt]'); if (t) { ptab = t.dataset.pt; renderBox(); pg.scrollTop = 0; return; }
     if (e.target.closest('.pb-back')) pg.classList.remove('on');
   });
+
+  /* play buttons on Figma frames: play in place instead of opening the player */
+  var PLAYMAP = { 'F11_3388': { 338: 2, 541: 0, 743: 8 } };
+  window.addEventListener('click', function (e) {
+    var fh = e.target.closest && e.target.closest('.fh[data-fd="11_6078"]'); if (!fh || parseFloat(fh.style.width) > 70) return;
+    e.stopPropagation(); e.preventDefault();
+    var sid = fh.closest('section').dataset.s, m = PLAYMAP[sid], k = m ? m[Math.round(parseFloat(fh.style.top))] : undefined;
+    if (k == null) k = window.__cur();
+    if (window.__cur() !== k) { setSong(k); playing = true; } else playing = !playing;
+    syncPlay(); fh.classList.toggle('playing', !!playing);
+    document.querySelectorAll('.fh[data-fd="11_6078"].playing').forEach(function (b) { if (b !== fh) b.classList.remove('playing'); });
+  }, true);
 
   /* intro popup */
   var intro = document.createElement('div'); intro.id = 'pkIntro'; intro.className = 'bk-modal';
