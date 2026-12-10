@@ -2232,6 +2232,56 @@ section[data-s="F11_4706"] .fgc{overflow:hidden}
 .mp-rot{position:absolute;left:18px;top:16px;display:flex;align-items:center;gap:6px;height:44px;padding:0 6px;border-radius:22px;background:#fff;box-shadow:0 8px 20px -12px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.05)}
 .mp-rot button{width:36px;height:32px;border-radius:16px;font:700 14px/1 var(--font);color:#111113}.mp-rot button:active{background:#f2f2f5}
 .mp-deg{min-width:48px;text-align:center;font:600 13px "Space Grotesk",var(--font);color:#111113;font-variant-numeric:tabular-nums}
+/* v18v · city detail */
+#cityPg{position:absolute;inset:0;z-index:29;display:none;background:#fff;overflow:hidden}
+#cityPg.on{display:block;animation:bkfade .25s ease-out}
+.cp-hero{position:absolute;left:0;right:0;top:0;height:320px;background:radial-gradient(80% 70% at 50% 55%,#fffbe6,#fff 70%)}
+#cityPg.day .cp-hero{background:radial-gradient(80% 70% at 50% 55%,#e6f3ff,#fff 70%)}
+.cp-dots{position:absolute;inset:100px 0 30px}
+.cp-dots i{position:absolute;border-radius:50%;background:#f2dc7a;box-shadow:0 0 10px 3px rgba(242,220,122,.45);animation:cptw 2.6s ease-in-out var(--d) infinite}
+@keyframes cptw{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.cp-big{left:50%!important;top:50%!important;width:36px!important;height:36px!important;margin:-18px;background:#f2dc7a!important;box-shadow:0 0 0 30px rgba(242,220,122,.2),0 0 30px 10px rgba(242,220,122,.4)!important;animation:cpbig 3s ease-in-out infinite!important}
+@keyframes cpbig{50%{box-shadow:0 0 0 44px rgba(242,220,122,.12),0 0 40px 14px rgba(242,220,122,.35)}}
+.cp-back{position:absolute;left:24px;top:58px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center;z-index:2}.cp-back svg{width:20px;height:20px}
+.cp-chip{position:absolute;left:78px;top:64px;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:16px;background:#fff;box-shadow:0 6px 16px -10px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.04);font:600 13px/1 var(--font);color:#111113}
+.cp-chip i{width:7px;height:7px;border-radius:50%;background:#f0566f;animation:awlive 1.6s ease-out infinite}
+.cp-sheet{position:absolute;left:0;right:0;top:276px;bottom:0;border-radius:30px 30px 0 0;background:linear-gradient(170deg,#fbf7fb 0%,#f6f4fc 60%,#f4f4fb 100%);box-shadow:0 -14px 30px -20px rgba(0,0,0,.25);padding:14px 24px 0;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+#cityPg.on .cp-sheet{animation:cpup .5s cubic-bezier(.2,.9,.3,1.05)}@keyframes cpup{from{transform:translateY(60px);opacity:.4}}
+.cp-grab{display:block;width:44px;height:5px;margin:0 auto 18px;border-radius:3px;background:#cfcfd6;cursor:grab;touch-action:none;position:relative}.cp-grab:after{content:"";position:absolute;inset:-14px -30px}
+.cp-h{display:flex;align-items:flex-end;justify-content:space-between}
+.cp-h h2{margin:0;font:800 30px var(--font);color:#111113}.cp-n{display:block;margin-top:4px;font:500 13.5px var(--font);color:#8e8e97}
+.cp-t{font:300 54px/1 "Space Grotesk",var(--font);color:#111113;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cp-jobs{display:flex;gap:8px;margin:18px 0 4px;flex-wrap:wrap}
+.cp-jobs span{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 14px;border-radius:17px;background:rgba(17,17,19,.07);font:600 13px/1 var(--font);color:#111113}.cp-jobs b{font-weight:700}
+.cp-lh{margin:20px 0 6px;font:700 19px var(--font);color:#111113}
+.cp-it{display:flex;align-items:center;gap:12px;padding:5px 0;animation:psin .4s both;animation-delay:var(--d)}
+.cp-rk{width:18px;font:600 18px "Space Grotesk",var(--font);color:#f0566f;text-align:center}
+.cp-play{position:relative;width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;padding:0;background:none}
+.cp-art{position:absolute;inset:0;width:100%;height:100%}
+.cp-pi{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25);opacity:0;transition:opacity .2s;color:#fff}.cp-pi svg{width:16px;height:16px}
+.cp-play.playing .cp-pi,.cp-play:hover .cp-pi{opacity:1}
+.cp-it .pk-tx b{font-size:16px}
+.cp-like{width:40px;height:40px;display:grid;place-items:center;background:none;flex:none}.cp-like svg{width:24px;height:24px;fill:none;stroke:#c9c9d0;stroke-width:1.6;transition:fill .2s,stroke .2s}
+.cp-like.on svg{fill:#f0566f;stroke:#f0566f}
+.cp-go{position:absolute;left:24px;right:24px;bottom:104px;height:56px;border-radius:28px;background:#d4ff3a;font:700 16px/1 var(--font);color:#111113;box-shadow:0 10px 24px -12px rgba(120,160,0,.7)}
+.cp-go:active{transform:scale(.97)}
+.mp-row{position:absolute;left:20px;width:353px;height:62px;z-index:4;background:transparent;border-radius:14px}.mp-row:active{background:rgba(17,17,19,.05)}
+.pks-back{position:absolute;left:24px;top:52px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center;z-index:6}.pks-back svg{width:20px;height:20px}
+/* poke popup in app colours */
+.pk-pop{padding:0 24px}
+.pp-card{border-radius:28px;padding:24px 22px 10px}
+.pp-hero{width:124px;height:124px;margin-bottom:8px}
+.pp-ring{background:#f1fbcc}
+.pp-core{width:82px;height:82px;background:#111113;color:#d4ff3a;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}.pp-core svg{width:34px;height:34px}
+.pp-note{color:#111113;width:26px;height:26px}
+.pp-d1,.pp-d2{background:#d4ff3a;box-shadow:0 0 0 2px #fff}
+.pp-card h3{font-size:22px;margin-bottom:16px}
+.pp-card li p{font-size:14px;color:#4a4a52}
+.pp-i{background:#f1fbcc;color:#111113}
+.pp-go{background:#d4ff3a!important;color:#111113!important;height:54px;border-radius:27px}
+.pks-title{position:absolute;left:78px;top:46px;margin:0;z-index:5}
+.pks-back{top:50px}
+body.cp-open #mini{opacity:0;pointer-events:none;transform:translateY(20px)}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -5164,6 +5214,7 @@ function dzLookup(s) {
     var cd = sent.querySelector('.psd-card'); cd.classList.remove('in'); void cd.offsetWidth; cd.classList.add('in');
   }
   paint(); paintSent();
+  window.__psCity = function (name) { var i = -1; CITIES.forEach(function (c, k) { if (c.c === name) i = k; }); if (i < 0) { CITIES.push({ c: name, o: 0, g: ['#2b2a5e', '#47448e'] }); i = CITIES.length - 1; } sel.city = i; sel.text = ''; paint(); __synco.figGo('11_4207'); };
   window.__psOpenPick = function () { __synco.figGo('11_4207'); setTimeout(openPick, 250); };
   new MutationObserver(function () { if (!sec.classList.contains('on')) pk.classList.remove('on'); }).observe(sec, { attributes: true, attributeFilter: ['class'] });
 })();
@@ -5287,6 +5338,71 @@ var SYNCO_CITIES = [
   var q = fgc.querySelector('.mp-q input');
   q.addEventListener('input', function () { var t = q.value.trim(); if (!t) return; var m = SYNCO_CITIES.filter(function (c) { return c.c.indexOf(t) === 0 || c.c.indexOf(t) > -1; })[0]; if (m) { g.focus(m); show(m); } });
   q.addEventListener('keydown', function (e) { if (e.key === 'Enter') q.blur(); });
+})();
+
+/* ===================== v18v · city detail (from Map · Awake Now), Pokes back button ===================== */
+(function () {
+  var phone = document.getElementById('phone') || document.body;
+  var META = {
+    '서울': { co: '대한민국', jobs: [['간호', 96], ['물류', 84], ['대리운전', 71], ['편의점', 58]], top: [[16, 41], [19, 33], [17, 22]] },
+    '부산': { co: '대한민국', jobs: [['대리운전', 48], ['물류', 36], ['간호', 22], ['편의점', 18]], top: [[17, 21], [5, 14], [16, 9]] },
+    '인천': { co: '대한민국', jobs: [['공항', 31], ['물류', 27], ['간호', 14], ['편의점', 9]], top: [[5, 18], [19, 11], [0, 7]] },
+    '도쿄': { co: '일본', jobs: [['편의점', 22], ['간호', 19], ['택시', 15], ['물류', 12]], top: [[17, 26], [16, 12], [19, 8]] },
+    '뉴욕': { co: '미국', jobs: [['사무', 64], ['카페', 41], ['간호', 30], ['배달', 22]], top: [[5, 38], [0, 24], [19, 17]] },
+    '런던': { co: '영국', jobs: [['사무', 47], ['카페', 33], ['간호', 26], ['배달', 18]], top: [[0, 29], [5, 20], [16, 11]] },
+    '파리': { co: '프랑스', jobs: [['카페', 21], ['사무', 18], ['간호', 14], ['배달', 9]], top: [[0, 15], [17, 9], [5, 7]] },
+    '상파울루': { co: '브라질', jobs: [['사무', 20], ['배달', 16], ['간호', 12], ['카페', 8]], top: [[5, 14], [0, 10], [19, 6]] },
+    '시드니': { co: '호주', jobs: [['간호', 9], ['물류', 7], ['편의점', 6], ['택시', 4]], top: [[19, 8], [16, 6], [17, 4]] }
+  };
+  var DOTS = ''; for (var i = 0; i < 26; i++) { var s = [5, 7, 9, 11, 14, 18][i % 6], x = (i * 37 + 13) % 94 + 3, y = (i * 53 + 7) % 86 + 6; DOTS += '<i style="left:' + x + '%;top:' + y + '%;width:' + s + 'px;height:' + s + 'px;--d:' + ((i * .37) % 2.4).toFixed(2) + 's"></i>'; }
+  var pg = document.createElement('div'); pg.id = 'cityPg';
+  pg.innerHTML = '<div class="cp-hero"><div class="cp-dots">' + DOTS + '<i class="cp-big"></i></div><button class="cp-back" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cp-chip"><i></i><b></b></span></div>'
+    + '<div class="cp-sheet"><span class="cp-grab"></span><div class="cp-h"><div><h2></h2><small class="cp-n"></small></div><b class="cp-t"></b></div><div class="cp-jobs"></div>'
+    + '<h3 class="cp-lh"></h3><div class="cp-list"></div><button class="cp-go"></button></div>';
+  phone.appendChild(pg);
+  var cur = null;
+  var eun = function (c) { var ch = c.charCodeAt(c.length - 1) - 44032; return ch >= 0 && ch % 28 ? (ch % 28 === 8 ? '로' : '으로') : '로'; };
+  function open(name) {
+    var C = (typeof SYNCO_CITIES !== 'undefined' ? SYNCO_CITIES : []).filter(function (c) { return c.c === name; })[0] || { c: name, n: 0, t: '' }, M = META[name] || META['서울']; cur = C;
+    var hm = (C.t.match(/(\d+):(\d+)/) || [0, 3, 10]), h = +hm[1] + (/오후/.test(C.t) && +hm[1] < 12 ? 12 : 0), mm = String(+hm[2] + 2).padStart(2, '0');
+    pg.querySelector('.cp-chip b').textContent = C.t.replace(/\d+:\d+/, hm[1] + ':' + mm) + ' · ' + M.co;
+    pg.querySelector('h2').textContent = C.c; pg.querySelector('.cp-n').textContent = '지금 ' + C.n + '명 깨어 있어요';
+    pg.querySelector('.cp-t').textContent = String(h).padStart(2, '0') + ':' + mm;
+    pg.classList.toggle('day', h >= 7 && h < 19);
+    pg.querySelector('.cp-jobs').innerHTML = M.jobs.map(function (j) { return '<span>' + j[0] + ' <b>' + j[1] + '</b></span>'; }).join('');
+    pg.querySelector('.cp-lh').textContent = C.c + '에서 지금 많이 듣는 곡';
+    pg.querySelector('.cp-list').innerHTML = M.top.map(function (t, k) { var s = SONGS[t[0]]; return '<div class="cp-it" style="--d:' + (k * 70 + 200) + 'ms"><span class="cp-rk">' + (k + 1) + '</span><button class="cp-play js-play" data-song="' + t[0] + '" aria-label="재생"><div class="art cp-art" data-art="' + t[0] + '"></div><span class="cp-pi">' + svg('play', 14) + '</span></button><div class="pk-tx"><b>' + s.t + '</b><small>' + s.a + ' · ' + t[1] + '명</small></div><button class="cp-like" aria-label="좋아요"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'; }).join('');
+    if (typeof paintArt === 'function') paintArt(pg.querySelector('.cp-list'));
+    pg.querySelector('.cp-go').textContent = C.c + eun(C.c) + ' 콕 찌르기';
+    pg.classList.remove('on'); void pg.offsetWidth; pg.classList.add('on'); document.body.classList.add('cp-open'); try { syncPlay(); } catch (e) {}
+  }
+  window.__cityOpen = open;
+  pg.addEventListener('click', function (e) {
+    if (e.target.closest('.js-play')) return; e.stopPropagation();
+    if (e.target.closest('.cp-back')) { pg.classList.remove('on'); return; }
+    var lk = e.target.closest('.cp-like'); if (lk) { lk.classList.toggle('on'); lk.animate([{ transform: 'scale(.7)' }, { transform: 'scale(1.15)' }, { transform: 'none' }], { duration: 350 }); return; }
+    if (e.target.closest('.cp-go')) { pg.classList.remove('on'); if (window.__psCity) window.__psCity(cur.c); }
+  });
+  /* sheet: drag the handle down to close */
+  var dy = null, sh = pg.querySelector('.cp-sheet');
+  pg.querySelector('.cp-grab').addEventListener('pointerdown', function (e) { dy = e.clientY; sh.style.transition = 'none'; e.target.setPointerCapture(e.pointerId); });
+  pg.querySelector('.cp-grab').addEventListener('pointermove', function (e) { if (dy == null) return; sh.style.transform = 'translateY(' + Math.max(0, e.clientY - dy) + 'px)'; });
+  pg.querySelector('.cp-grab').addEventListener('pointerup', function (e) { var d = e.clientY - dy; dy = null; sh.style.transition = ''; sh.style.transform = ''; if (d > 90) pg.classList.remove('on'); });
+
+  /* map page: Awake Now rows + 자세히 */
+  var mf = document.querySelector('section[data-s="F11_2323"] .fgc');
+  if (mf) {
+    ['서울', '부산', '인천', '도쿄', '뉴욕'].forEach(function (c, k) { mf.insertAdjacentHTML('beforeend', '<button class="mp-row" data-city="' + c + '" style="top:' + (793 + k * 66.3) + 'px" aria-label="' + c + ' 자세히"></button>'); });
+    mf.addEventListener('click', function (e) {
+      var r = e.target.closest('.mp-row'); if (r) { e.stopPropagation(); open(r.dataset.city); return; }
+      if (e.target.closest('.mp-more')) { e.stopPropagation(); var b = mf.querySelector('.mp-card b'); open((b.textContent.split(' · ')[0] || '서울').trim()); }
+    });
+  }
+  /* Pokes (받은 콕 듣기): back button */
+  var pf = document.querySelector('section[data-s="F11_2980"] .fgc');
+  if (pf) { pf.insertAdjacentHTML('afterbegin', '<i class="p1patch" style="left:16px;top:38px;width:200px;height:72px;z-index:2"></i><div class="bigt pks-title"><h1>Pokes</h1></div><button class="pks-back" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>');
+    pf.querySelector('.pks-back').addEventListener('click', function (e) { e.stopPropagation(); __synco.figGo('11_4706'); }); }
+  new MutationObserver(function () { if (pg.classList.contains('on') && !document.querySelector('section[data-s="F11_2323"].on')) pg.classList.remove('on'); document.body.classList.toggle('cp-open', pg.classList.contains('on')); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 })();
 
 window.__cur = () => cur;
