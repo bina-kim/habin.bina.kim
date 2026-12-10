@@ -1999,6 +1999,8 @@ body.bk-ready-state .bk-now,body:not(.bk-ready-state) .bk-ready,body:not(.bk-rea
 .bk-cal-b{height:30px;line-height:30px;padding:0 14px;border-radius:15px;background:#111113;color:#fff;font:600 12px var(--font);flex:none}
 .bk-cal.on .bk-cal-b{background:rgba(62,196,160,.14);color:#1f9c7a}
 @media (prefers-reduced-motion:reduce){.bk-now.playing .bk-eq i,.bk-modal.on,.bk-modal.on .bk-sheet{animation:none}}
+.bld .bknob{transition:none!important}
+.bld .bv{overflow:hidden}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4274,6 +4276,8 @@ window.__P1ART=["<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg
     if (paused || !window.__brkRun) last = now;
     vel += ((paused || reduce || !window.__brkRun ? 0 : .045) - vel) * Math.min(1, dt * .004); ang = (ang + vel * dt) % 360; dash = (dash + dt * (paused ? 0 : .012)) % 360;
     h.querySelector('.bv').style.transform = `rotate(${ang.toFixed(2)}deg)`;
+    { const run = window.__brkRun && !paused, el = ST.tot - ST.rem + (run ? Math.min(1, (now - last) / 1000) : 0), sa = (-90 + (el % 60) / 60 * 360) * Math.PI / 180;
+      const kn = h.querySelector('.bknob'); kn.style.transform = `translate(${(CX + R * Math.cos(sa)).toFixed(2)}px,${(CY + R * Math.sin(sa)).toFixed(2)}px)`; }
     h.querySelector('.bdash').style.transform = `rotate(${dash.toFixed(2)}deg)`;
     // heartbeat on the red ring: quick swell, slow settle
     const per = 60000 / bpm; beatT = (beatT + dt) % per; const ph = beatT / per;
@@ -4490,7 +4494,7 @@ function dzLookup(s) {
 /* ===================== v18r · Break flow: intro popup → 쉴 시간 정하기 (+ 스케줄 연동) → 휴게 시작 → countdown + music ===================== */
 (function () {
   var phone = document.getElementById('phone') || document.body;
-  var BREAK_SONGS = [12, 8, 4, 19, 16, 7];
+  var BREAK_SONGS = [16, 19, 17, 0, 5];
   var st = { mins: 30, run: false, saved: {}, cal: null, bi: 0 };
   try { st.saved = JSON.parse(localStorage.getItem('synco.saved') || '{}'); st.cal = localStorage.getItem('synco.cal'); } catch (e) {}
   window.__brkRun = false;
@@ -4510,13 +4514,16 @@ function dzLookup(s) {
       + '<div class="bk-sub">휴게를 시작하기 전이에요</div>'
       + '<i class="p1patch bk-cardp" style="left:31px;top:154px;width:331px;height:72px;background:#fff"></i>'
       + '<div class="bk-card"><div class="bk-ready"><span class="bk-ic"></span><div class="bk-tx"><b class="bk-t1">휴게 30분</b><small>눌러서 쉴 시간 조정하기</small></div><span class="bk-chev">›</span></div>'
-      + '<div class="bk-now"><div class="art bk-art" data-art="12"></div><div class="bk-tx"><b class="bk-song">Clair de Lune</b><small class="bk-art2">Claude Debussy</small></div><span class="bk-eq"><i></i><i></i><i></i></span><button class="bk-save" aria-label="현재 듣는 곡 저장하기"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div>'
+      + '<div class="bk-now"><div class="art bk-art" data-art="16"></div><div class="bk-tx"><b class="bk-song">Square (2017)</b><small class="bk-art2">백예린</small></div><span class="bk-eq"><i></i><i></i><i></i></span><button class="bk-save" aria-label="현재 듣는 곡 저장하기"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div>'
       + '<div class="bk-go"><i class="p1patch" style="left:-4px;top:-14px;width:353px;height:96px"></i><button class="bk-start">휴게 시작</button><small class="bk-hint">시작하면 타이머와 휴게 음악이 함께 시작돼요</small></div>';
     var fh = fgc.querySelector('.fh'); fh ? fh.insertAdjacentHTML('beforebegin', html) : fgc.insertAdjacentHTML('beforeend', html);
     fgc.querySelectorAll('.fh[data-fd="11_5889"]').forEach(function (b) { if (parseFloat(b.style.top) < 100) b.remove(); });
   });
   document.body.classList.add('bk-ready-state');
 
+  var vin = function (src) { return '<svg viewBox="0 0 212 212" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="bkvc"><circle cx="106" cy="106" r="89.2"/></clipPath></defs><circle cx="106" cy="106" r="106" fill="#111113"/>' + [102.2, 99.7, 97.2, 94.6, 92.1].map(function (r) { return '<circle cx="106" cy="106" r="' + r + '" stroke-width=".8" stroke="#303034" fill="none"/>'; }).join('') + '<image href="' + src + '" x="16.8" y="16.8" width="178.4" height="178.4" preserveAspectRatio="xMidYMid slice" clip-path="url(#bkvc)"/><circle cx="106" cy="106" r="10.1" fill="#fff"/></svg>'; };
+  var coverOf = function (i) { var x = SONGS[i] || {}; if (x.cover) return x.cover; try { var sv = (typeof ART !== 'undefined' && ART[i]) || artSVG(i); if (!/xmlns=/.test(sv)) sv = sv.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'); return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv); } catch (e) { return ''; } };
+  var vinCur = -1;
   function paintBreak() {
     var c = typeof window.__cur === 'function' ? window.__cur() : 0, s = SONGS[c] || {};
     document.body.classList.toggle('bk-ready-state', !st.run);
@@ -4526,6 +4533,8 @@ function dzLookup(s) {
     document.querySelectorAll('.bk-art2').forEach(function (e) { e.textContent = (s.a || '') + ' · ' + (s.c || ''); });
     document.querySelectorAll('.bk-art').forEach(function (e) { if (e.dataset.art != c) { e.dataset.art = c; e.removeAttribute('data-painted'); } });
     if (typeof paintArt === 'function') document.querySelectorAll('.bk-now').forEach(function (n) { paintArt(n); });
+    var vi = st.run ? c : BREAK_SONGS[st.bi % BREAK_SONGS.length];
+    var vk = vi + '|' + ((SONGS[vi] || {}).cover || ''); if (vk !== vinCur) { vinCur = vk; var h = vin(coverOf(vi)); document.querySelectorAll('.bld .bv').forEach(function (b) { b.innerHTML = h; }); }
     var sv = !!st.saved[c];
     document.querySelectorAll('.bk-save').forEach(function (b) { b.classList.toggle('on', sv); b.querySelector('span').textContent = sv ? '저장됨' : '저장'; });
     document.querySelectorAll('.bk-now').forEach(function (n) { n.classList.toggle('playing', !!playing); });
