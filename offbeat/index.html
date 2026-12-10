@@ -4239,6 +4239,10 @@ window.__P1ART=["<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg
   let wasOn = false; new MutationObserver(() => { const on = sec.classList.contains('on'); if (on && !wasOn && !reduce) { v = 24; shown = ''; render(); go(30); } wasOn = on; }).observe(sec, { attributes: true, attributeFilter: ['class'] });
 })();
 
+
+/* verified YouTube videos per song (index → video id); others fall back to a YouTube search for that song */
+var YTID = { 0: 'KQetemT1sWc', 2: 'd27gTrPPAyk', 4: 'BzYnNdJhZQw', 5: 'dX3k_QDnzHE', 7: 'ZEcqHA7dbwM', 8: 'c5QfXjsoNe4', 9: 'iPUmE-tne5U', 10: 'Gs069dndIYk', 12: 'CvFH_6DNRCY', 13: 'rzeLynj1GYM', 15: 'pSUydWEqKwE', 18: 'yKNxeF4KMsY', 19: 'm4jnfcX41rw' };
+function ytURL(i) { var s = SONGS[i] || {}; return YTID[i] ? 'https://www.youtube.com/watch?v=' + YTID[i] : 'https://www.youtube.com/results?search_query=' + encodeURIComponent((s.a || '') + ' ' + (s.t || '') + ' official'); }
 /* ===================== v18q · 지금 몸의 상태 ===================== */
 var BODY2 = {
   first: { st: '막 깨어남', c: '#ff5a73', hr: 62, t: [['수면', '5', 'h 40m', '권장 7h의 81%', 81, '#7cc8ff'], ['HRV', '48', 'ms', '평소보다 안정적', 70, '#3ec4a0'], ['걸음', '1,240', '보', '기상 후 22분', 18, '#ffb86b']] },
@@ -4295,8 +4299,8 @@ function musicHTML(k) {
 /* player: full track on YouTube for the current song */
 (function () {
   var t = document.getElementById('ptitle'), nx = document.querySelector('.np-next'); if (!t || !nx) return;
-  nx.insertAdjacentHTML('beforeend', '<a class="ytfull" id="ytFull" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube에서 전체 듣기</a>');
-  var up = function () { var s = SONGS[typeof window.__cur === 'function' ? window.__cur() : 0] || {}; document.getElementById('ytFull').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent((s.a || '') + ' ' + (s.t || '') + ' official'); };
+  nx.insertAdjacentHTML('beforeend', '<a class="ytfull" id="ytFull" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube에서 듣기</a>');
+  var up = function () { document.getElementById('ytFull').href = ytURL(typeof window.__cur === 'function' ? window.__cur() : 0); };
   up(); new MutationObserver(up).observe(t, { childList: true, characterData: true, subtree: true });
 })();
 
@@ -4307,11 +4311,11 @@ function musicHTML(k) {
     if (sec.dataset.s === 'F11_6296') return;
     var fgc = sec.querySelector('.fgc'); if (!fgc) return;
     var html = P.map(function (r) { return '<i class="p1patch" style="left:' + r[0] + 'px;top:' + r[1] + 'px;width:' + r[2] + 'px;height:' + r[3] + 'px"></i>'; }).join('')
-      + '<a class="ytfull ytp" target="_blank" rel="noopener" style="position:absolute;left:50%;top:763px;transform:translateX(-50%);z-index:6"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube에서 전체 듣기</a>';
+      + '<a class="ytfull ytp" target="_blank" rel="noopener" style="position:absolute;left:50%;top:763px;transform:translateX(-50%);z-index:6"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube에서 듣기</a>';
     var p1 = fgc.querySelector('.p1d'), btn = fgc.querySelector('.fh');
     (p1 || btn) ? (p1 || btn).insertAdjacentHTML('beforebegin', html) : fgc.insertAdjacentHTML('beforeend', html);
   });
-  var up = function () { var s = SONGS[typeof window.__cur === 'function' ? window.__cur() : 0] || {}; var h = 'https://www.youtube.com/results?search_query=' + encodeURIComponent((s.a || '') + ' ' + (s.t || '') + ' official'); document.querySelectorAll('.ytp').forEach(function (a) { a.href = h; }); };
+  var up = function () { var h = ytURL(typeof window.__cur === 'function' ? window.__cur() : 0); document.querySelectorAll('.ytp').forEach(function (a) { a.href = h; }); };
   up(); document.addEventListener('click', function () { setTimeout(up, 50); }, true);
   var t = document.getElementById('p1tA'); if (t) new MutationObserver(up).observe(t, { childList: true, characterData: true, subtree: true });
 })();
