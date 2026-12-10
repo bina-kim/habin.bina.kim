@@ -2004,8 +2004,9 @@ body.bk-ready-state .bk-now,body:not(.bk-ready-state) .bk-ready,body:not(.bk-rea
 .bld .barc{transition:none!important}
 /* simpler hero: one progress ring + bigger record */
 .bld .bhr,.bld .bdash{display:none!important}
-.bld .bv{left:88px;top:283px;width:214px;height:214px;box-shadow:0 14px 30px rgba(40,40,80,.22)}
+.bld .bv{left:65px;top:266px;width:260px;height:260px;box-shadow:0 14px 30px rgba(40,40,80,.22)}
 .bld .bknob{width:20px;height:20px;margin:-10px 0 0 -10px;border-width:3px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bld .bring{left:45px;top:246px;width:300px;height:300px}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4242,13 +4243,13 @@ window.__P1ART=["<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg
 /* ===================== v18f · Break hero: countdown + arc + knob + heartbeat ring + spinning vinyl ===================== */
 (function () {
   const VA = (window.__P1ART || [''])[0];
-  const R = 133.17, C = 2 * Math.PI * R, CX = 195, CY = 390;
+  const R = 143, C = 2 * Math.PI * R, CX = 195, CY = 396;
   const ST = { base: '', rem: 0, tot: 1800 };
   const hosts = [...document.querySelectorAll('.bld')];
   const parse = t => { const [m, s] = t.split(':').map(Number); return m * 60 + s; };
   hosts.forEach(h => {
-    h.innerHTML = `<svg class="bring" viewBox="0 0 276 276"><circle cx="138" cy="138" r="${R}" fill="none" stroke="rgba(17,17,19,.08)" stroke-width="9.66"/>
-      <circle class="barc" cx="138" cy="138" r="${R}" fill="none" stroke="#7cc8ff" stroke-width="9.66" transform="rotate(-90 138 138)" stroke-dasharray="0 ${C}"/></svg>
+    h.innerHTML = `<svg class="bring" viewBox="0 0 300 300"><circle cx="150" cy="150" r="${R}" fill="none" stroke="rgba(17,17,19,.08)" stroke-width="6"/>
+      <circle class="barc" cx="150" cy="150" r="${R}" fill="none" stroke="#7cc8ff" stroke-width="6" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="0 ${C}"/></svg>
       <div class="bhr"></div><div class="bv">${VA}</div>
       <div class="bdash"><svg viewBox="0 0 141.9 141.9"><circle cx="70.95" cy="70.95" r="70.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/></svg></div>
       <div class="bknob"></div><div class="bt"></div><div class="bb">68</div>`;
