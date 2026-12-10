@@ -1663,6 +1663,32 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 .dbtn .p2{display:none}.dbtn.playing .p1{display:none}.dbtn.playing .p2{display:inline}
 .dbtn.playing{background:#ff5a73!important}
 .screen.fg:not(.on),.screen.fg:not(.on) *{pointer-events:none!important}
+/* ===== v18i · synco brand splash + plain spinning record on the onboarding start ===== */
+.sbr{position:absolute;inset:0;z-index:80;background:#fcfcfc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.sbr.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.sbr .sbm{position:relative;width:116px;height:100px}
+.sbr .sbm svg{position:absolute;inset:0;width:116px;height:100px;overflow:visible}
+.sbr .sbt{animation:bmTop .9s cubic-bezier(.2,.9,.25,1.15) .15s both;transform-origin:50px 47px}
+.sbr .sbb{animation:bmBot .9s cubic-bezier(.2,.9,.25,1.15) .3s both;transform-origin:66px 53px}
+@keyframes bmTop{from{transform:translateY(-70px) rotate(-90deg);opacity:0}60%{opacity:1}to{transform:none}}
+@keyframes bmBot{from{transform:translateY(70px) rotate(90deg);opacity:0}60%{opacity:1}to{transform:none}}
+.sbr .sbm::after{content:"";position:absolute;left:0;top:-8px;width:116px;height:116px;border-radius:50%;border:2px solid #d7ff3a;opacity:0;animation:bmRing 1.1s ease-out 1s both}
+@keyframes bmRing{from{transform:scale(.4);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.sbr b{font:700 40px/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;color:#111113;display:flex}
+.sbr b i{font-style:normal;display:inline-block;animation:bmL .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes bmL{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.sbr p{font:600 11px/14px "Space Grotesk",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8e8e97;animation:bmL .7s cubic-bezier(.2,.9,.3,1.1) 1.25s both}
+.sbr .sbeat{position:absolute;bottom:72px;display:flex;gap:5px;align-items:flex-end;height:22px}
+.sbr .sbeat i{width:4px;border-radius:2px;background:#111113;animation:bmEq .8s ease-in-out infinite alternate}
+.sbr .sbeat i:nth-child(2){animation-delay:-.2s}.sbr .sbeat i:nth-child(3){animation-delay:-.45s}.sbr .sbeat i:nth-child(4){animation-delay:-.1s}
+@keyframes bmEq{from{height:5px}to{height:22px}}
+/* onboarding record: no album photo, just a spinning record with a synco label */
+.v3{background:repeating-radial-gradient(circle,#2a2a2e 0 1.5px,#1b1b1e 1.5px 3px)!important;overflow:hidden}
+.v3 .spin{position:absolute;inset:0;border-radius:50%;animation:spin2 6s linear infinite}
+.v3 .spin::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.16) 30deg,rgba(255,255,255,0) 70deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.12) 215deg,rgba(255,255,255,0) 250deg)}
+.v3 .lbl{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;border-radius:50%;background:#d7ff3a;display:grid;place-items:center}
+.v3 .lbl svg{width:30px;height:26px;margin-top:-18px}
+.v3 .lbl em{position:absolute;bottom:13px;font:700 8px/1 "Space Grotesk",sans-serif;letter-spacing:.14em;color:#111113;font-style:normal}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -2421,9 +2447,10 @@ body.fgon .home-ind{display:none}</style>
   </div>
 
   <!-- A1 스플래시 -->
+  <div class="sbr" id="brand" aria-label="synco"><div class="sbm"><svg viewBox="0 0 116 100" aria-hidden="true"><path class="sbt" d="M10 47A40 40 0 0 1 90 47Z" fill="#D7FF3A"/><path class="sbb" d="M26 53A40 40 0 0 0 106 53Z" fill="#111113"/></svg></div><b><i style="animation-delay:0.70s">s</i><i style="animation-delay:0.76s">y</i><i style="animation-delay:0.82s">n</i><i style="animation-delay:0.88s">c</i><i style="animation-delay:0.94s">o</i></b><p>Same time, other place</p><div class="sbeat"><i></i><i></i><i></i><i></i></div></div>
   <div class="splash" id="splash">
     <div class="sp-logo"><svg viewBox="0 0 116 100" aria-hidden="true"><path d="M10 47A40 40 0 0 1 90 47Z" fill="#D7FF3A"/><path d="M26 53A40 40 0 0 0 106 53Z" fill="currentColor"/></svg><b>synco</b></div>
-    <div class="sp-vinyl"><i class="v v1"><b></b></i><i class="v v2"><b></b></i><div class="v3"><div class="art" data-art="0"></div><span></span></div></div>
+    <div class="sp-vinyl"><i class="v v1"><b></b></i><i class="v v2"><b></b></i><div class="v3"><div class="spin"><div class="lbl"><svg viewBox="0 0 116 100" aria-hidden="true"><path d="M10 47A40 40 0 0 1 90 47Z" fill="#111113"/><path d="M26 53A40 40 0 0 0 106 53Z" fill="#111113" opacity=".35"/></svg><em>SIDE · A</em></div></div><span></span></div></div>
     <div class="sp-tape" aria-hidden="true"><div class="tp-label"><b>B</b><span>SIDE · SAME TIME, OTHER PLACE</span></div><div class="tp-win"><i class="reel"></i><i class="reel"></i></div><em>90</em></div>
     <h1 class="sp-h"><span>남들과 다른</span><span class="g">시간에도,</span><span>같은 박자로.</span></h1>
     <p class="sp-p">밤에 일하고 낮에 잠드는 당신을, 지금 같은 시각을 사는 도시의 음악과 이어드려요.</p>
@@ -3333,7 +3360,7 @@ $('#sbIsland').addEventListener('click', () => { if (playing) openPlayer(); });
 function enter(skip) { audio.play().catch(() => {}); audio.pause(); $('#splash').classList.add('out'); if (skip) { setHome('wake'); rhythm = 'auto'; selectTab('home'); } else show('intro'); setTimeout(() => $('#splash').remove(), 800); }
 $('#start').addEventListener('click', () => enter());
 paintArt(); setSong(0); setHome('first'); renderRhythm(); syncPlay();
-if (location.hash === '#home') enter(true);
+if (location.hash === '#home') { enter(true); $('#brand') && $('#brand').remove(); } else setTimeout(() => { const b = $('#brand'); if (!b) return; b.classList.add('out'); setTimeout(() => b.remove(), 700); }, reduce ? 300 : 2300);
 
 /* ===================== v16 · wireframe GUI logic ===================== */
 (function v16() {
