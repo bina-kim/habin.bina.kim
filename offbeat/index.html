@@ -1874,6 +1874,7 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 #hbody2 .foot{margin-top:10px;font:400 12px/17px "Noto Sans KR",sans-serif;color:#8e8e97;display:flex;align-items:center;gap:6px}
 [data-s=home] .fhead,[data-s=home] .fgrid,[data-s=home] div:has(> .js-songlist){display:none!important}
 #hbody2{margin-top:8px}
+#nsToast{position:absolute;left:50%;top:118px;z-index:999;transform:translate(-50%,12px);width:max-content;max-width:330px;padding:12px 18px;border-radius:16px;background:rgba(17,17,17,.92);color:#fff;font-size:13px;line-height:1.45;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}#nsToast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#nsToast a{color:#d4ff3a;font-weight:600;text-decoration:none}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -2804,7 +2805,7 @@ function lookup(s) {
   if (s.q) return s.q;
   return s.q = new Promise(res => {
     const cb = 'it' + Math.random().toString(36).slice(2), sc = document.createElement('script');
-    const done = v => { delete window[cb]; sc.remove(); res(v); };
+    const done = v => { delete window[cb]; sc.remove(); if (!s.preview) setTimeout(() => { if (!s.preview) s.q = null; }, 0); res(v); };
     const t = setTimeout(() => done(null), 7000);
     window[cb] = d => { clearTimeout(t); const norm = x => (x || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
       const want = norm(s.t), who = norm(s.a).slice(0, 5), list = (d && d.results) || [];
@@ -2821,7 +2822,7 @@ function coverReady(i) { clearTimeout(coverReady.t); coverReady.t = setTimeout((
 /* covers: cached between visits, home-deck songs looked up first, spaced out so the iTunes API doesn't throttle */
 function covLoad() { try { return JSON.parse(localStorage.getItem('synco.cov.v1') || '{}'); } catch (e) { return {}; } }
 function covSave(s) { try { const m = covLoad(); m[s.a + '|' + s.t] = { cover: s.cover, preview: s.preview, url: s.url, album: s.album }; localStorage.setItem('synco.cov.v1', JSON.stringify(m)); } catch (e) {} }
-function covBoot() { const m = covLoad(); SONGS.forEach(s => { const c = m[s.a + '|' + s.t]; if (c && c.cover) { Object.assign(s, s.local ? { preview: c.preview, url: c.url } : c); s.q = Promise.resolve(c); } });
+function covBoot() { const m = covLoad(); SONGS.forEach(s => { const c = m[s.a + '|' + s.t]; if (c && c.cover) { Object.assign(s, s.local ? { preview: c.preview, url: c.url } : c); if (c.preview) s.q = Promise.resolve(c); } });
   const first = []; Object.values(DECK).forEach(d => d.forEach(r => first.includes(r[3]) || first.push(r[3])));
   const order = first.concat(SONGS.map((_, i) => i).filter(i => !first.includes(i)));
   order.forEach((i, n) => setTimeout(() => lookup(SONGS[i]), 120 + n * 260)); setTimeout(() => coverReady(-1), 50); }
@@ -2829,11 +2830,12 @@ function setPlayerBg() { const s = SONGS[cur]; $('#pcover').style.backgroundImag
 setTimeout(covBoot, 0);
 function playAudio() {
   const s = SONGS[cur];
-  if (!s.preview) { $('#pstate').textContent = '미리듣기 불러오는 중'; lookup(s).then(() => { if (SONGS[cur] === s && playing && s.preview) playAudio(); else if (!s.preview) $('#pstate').textContent = '미리듣기 없음'; }); return; }
+  if (!s.preview) { $('#pstate').textContent = '미리듣기 불러오는 중'; lookup(s).then(() => { if (SONGS[cur] === s && playing && s.preview) playAudio(); else if (!s.preview && SONGS[cur] === s && playing) { $('#pstate').textContent = '미리듣기 없음'; playing = false; syncPlay(); noSound(); } }); return; }
   if (audio.src !== s.preview) { audio.src = s.preview; }
   $('#pstate').textContent = '미리듣기 30초';
-  audio.play().catch(() => { playing = false; syncPlay(); });
+  audio.play().catch(err => { playing = false; syncPlay(); if (!err || err.name !== 'AbortError') noSound(); });
 }
+audio.addEventListener('error', () => { if (audio.src && !audio.src.startsWith('data:') && playing) { playing = false; syncPlay(); noSound(); } });
 audio.addEventListener('ended', () => { setSong(cur + 1); playing = true; syncPlay(); });
 
 let cur = 0, playing = false, pos = 0, dur = 30;
@@ -4223,6 +4225,17 @@ function renderBody2(k) {
 }
 setInterval(() => { const e = $('#hbody2 .js-hr'); if (!e || !$('[data-s=home]').classList.contains('on')) return; b2t++; const v = b2hr + Math.round(Math.sin(b2t * 1.7) * 2 + (Math.random() - .5) * 2); e.textContent = v; }, 2200);
 renderBody2(typeof HS !== 'undefined' ? HS : 'wake');
+
+/* when a preview can't play (blocked host / no preview), say so instead of showing a "playing" button with no sound */
+function noSound() {
+  var gh = /github\.io$/.test(location.hostname);
+  var host = document.getElementById('phone') || document.body, t = document.getElementById('nsToast');
+  if (!t) { t = document.createElement('div'); t.id = 'nsToast'; host.appendChild(t); }
+  t.innerHTML = gh ? '미리듣기를 불러오지 못했어요 · 잠시 후 다시 눌러 주세요'
+    : '여기(Claude 미리보기)에선 외부 음원이 막혀 있어요<br><a href="https://bina-kim.github.io/habin.bina.kim/offbeat/" target="_blank" rel="noopener">GitHub 페이지에서 듣기 ›</a>';
+  t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
+  clearTimeout(noSound.t); noSound.t = setTimeout(function () { t.classList.remove('on'); }, 4200);
+}
 
 window.__cur = () => cur;
 /* ===================== v18j · Awake page + vertical feed ===================== */
