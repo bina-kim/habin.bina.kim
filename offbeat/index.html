@@ -4534,13 +4534,13 @@ function dzLookup(s) {
       + '<i class="p1patch" style="left:20px;top:114px;width:290px;height:22px"></i>'
       + '<i class="p1patch" style="left:18px;top:60px;width:170px;height:54px"></i><div class="bigt bk-title"><h1>Break</h1></div>'
       + '<i class="p1patch" style="left:31px;top:747px;width:331px;height:148px;background:#fcfbfc"></i>'
-      + '<div class="bk-hl"><div class="bk-hlh"><b>좋아하는 곡 하이라이트</b><span>5곡 · 18분</span></div><div class="bk-hlr" data-r="0"></div><div class="bk-hlr" data-r="1"></div></div>'
+      + '<div class="bk-hl"><div class="bk-hlh"><b>다음 재생될 곡</b><span class="bk-hlc">이어서 4곡</span></div><div class="bk-hlr" data-r="0"></div><div class="bk-hlr" data-r="1"></div></div>'
       + '<div class="bk-sub">휴게를 시작하기 전이에요</div>'
       + '<i class="p1patch bk-cardp" style="left:31px;top:154px;width:331px;height:72px;background:#fff"></i>'
       + '<div class="bk-card"><div class="bk-ready"><span class="bk-ic"></span><div class="bk-tx"><b class="bk-t1">휴게 30분</b><small>눌러서 쉴 시간 조정하기</small></div><span class="bk-chev">›</span></div>'
       + '<div class="bk-now"><div class="art bk-art" data-art="16"></div><div class="bk-tx"><b class="bk-song">Square (2017)</b><small class="bk-art2">백예린</small></div><span class="bk-eq"><i></i><i></i><i></i></span><button class="bk-save" aria-label="현재 듣는 곡 저장하기"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div>'
       + '<button class="bk-skip" data-sk="-1" style="left:104px;top:664px" aria-label="이전 곡"></button><button class="bk-skip" data-sk="1" style="left:248px;top:664px" aria-label="다음 곡"></button>'
-      + '<div class="bk-go"><i class="p1patch" style="left:-4px;top:-14px;width:353px;height:96px"></i><button class="bk-start">휴게 시작</button><small class="bk-hint">시작하면 타이머와 휴게 음악이 함께 시작돼요</small></div>';
+      + '<div class="bk-go"><i class="p1patch" style="left:-4px;top:-14px;width:353px;height:96px"></i><button class="bk-start">휴게 시작</button></div>';
     var fh = fgc.querySelector('.fh'); fh ? fh.insertAdjacentHTML('beforebegin', html) : fgc.insertAdjacentHTML('beforeend', html);
     fgc.querySelectorAll('.fh[data-fd="11_5889"]').forEach(function (b) { if (parseFloat(b.style.top) < 100) b.remove(); });
   });
@@ -4561,8 +4561,9 @@ function dzLookup(s) {
     var vi = st.run ? c : BREAK_SONGS[st.bi % BREAK_SONGS.length];
     var vk = vi + '|' + ((SONGS[vi] || {}).cover || ''); if (vk !== vinCur) { vinCur = vk; var h = vin(coverOf(vi)); document.querySelectorAll('.bld .bv').forEach(function (b) { b.innerHTML = h; }); }
     var bk = BREAK_SONGS.indexOf(c); if (bk < 0) bk = (st.bi - 1 + BREAK_SONGS.length) % BREAK_SONGS.length;
-    var rows = [[BREAK_SONGS[(bk + 1) % BREAK_SONGS.length], st.run ? '다음 곡' : '첫 곡'], [BREAK_SONGS[(bk + 2) % BREAK_SONGS.length], '하이라이트 0:52']];
-    if (!st.run) rows[0][0] = BREAK_SONGS[st.bi % BREAK_SONGS.length], rows[1][0] = BREAK_SONGS[(st.bi + 1) % BREAK_SONGS.length];
+    var base = st.run ? bk + 1 : st.bi % BREAK_SONGS.length;
+    var rows = [[BREAK_SONGS[base % BREAK_SONGS.length], st.run ? '바로 다음' : '첫 곡'], [BREAK_SONGS[(base + 1) % BREAK_SONGS.length], st.run ? '그다음' : '두 번째']];
+    document.querySelectorAll('.bk-hlc').forEach(function (e) { e.textContent = st.run ? '이어서 ' + (BREAK_SONGS.length - 1) + '곡' : '휴게 음악 ' + BREAK_SONGS.length + '곡'; });
     var rk = rows.map(function (r) { return r[0] + r[1]; }).join('|');
     if (rk !== paintBreak.rk) { paintBreak.rk = rk; document.querySelectorAll('.bk-hlr').forEach(function (el) { var r = rows[+el.dataset.r], sg = SONGS[r[0]];
       el.innerHTML = '<div class="art bk-hla" data-art="' + r[0] + '"></div><div class="bk-tx"><b>' + sg.t + '</b><small>' + sg.a + ' · ' + r[1] + '</small></div><button class="play js-play bk-hlp" data-song="' + r[0] + '" aria-label="재생">' + svg('play', 16).replace('<svg', '<svg class="i-play"') + svg('pause', 16).replace('<svg', '<svg class="i-pause"') + '</button>'; });
