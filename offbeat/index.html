@@ -2972,7 +2972,7 @@ function playAudio() {
   audio.play().catch(err => { playing = false; syncPlay(); if (!err || err.name !== 'AbortError') noSound(); });
 }
 audio.addEventListener('error', () => { if (audio.src && !audio.src.startsWith('data:') && playing) { playing = false; syncPlay(); noSound(); } });
-audio.addEventListener('ended', () => { setSong(cur + 1); playing = true; syncPlay(); });
+audio.addEventListener('ended', () => { setSong(realStep(cur, 1)); playing = true; syncPlay(); });
 
 let cur = 0, playing = false, pos = 0, dur = 30;
 
@@ -3019,8 +3019,8 @@ document.addEventListener('click', e => {
     if (i !== cur) { setSong(i); playing = true; } else playing = !playing;
     syncPlay(); return;
   }
-  if (e.target.closest('[data-next]')) { e.stopPropagation(); setSong(cur + 1); playing = true; syncPlay(); return; }
-  if (e.target.closest('[data-prev]')) { setSong(cur - 1); playing = true; syncPlay(); return; }
+  if (e.target.closest('[data-next]')) { e.stopPropagation(); setSong(realStep(cur, 1)); playing = true; syncPlay(); return; }
+  if (e.target.closest('[data-prev]')) { setSong(realStep(cur, -1)); playing = true; syncPlay(); return; }
   const sg = e.target.closest('[data-song]');
   if (sg) { if (+sg.dataset.song !== cur) setSong(+sg.dataset.song); playing = true; syncPlay(); openPlayer(); return; }
   if (e.target.closest('#mini')) { openPlayer(); return; }
@@ -4346,6 +4346,9 @@ window.__P1ART=["<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg
   let wasOn = false; new MutationObserver(() => { const on = sec.classList.contains('on'); if (on && !wasOn && !reduce) { v = 24; shown = ''; render(); go(30); } wasOn = on; }).observe(sec, { attributes: true, attributeFilter: ['class'] });
 })();
 
+/* songs that have real album covers in the app */
+var REAL = [0, 5, 16, 17, 19];
+function realStep(c, d) { var k = REAL.indexOf(c); k = k < 0 ? (d > 0 ? 0 : REAL.length - 1) : (k + d + REAL.length) % REAL.length; return REAL[k]; }
 
 /* verified YouTube videos per song (index → video id); others fall back to a YouTube search for that song */
 var YTID = { 0: 'KQetemT1sWc', 1: 'OAMuNfs89yE', 2: 'd27gTrPPAyk', 3: 'DFC_00u_wgs', 4: 'BzYnNdJhZQw', 5: 'dX3k_QDnzHE', 6: 'T_lC2O1oIew', 7: 'ZEcqHA7dbwM', 8: 'c5QfXjsoNe4', 9: 'iPUmE-tne5U', 10: 'Gs069dndIYk', 11: 'N_MqfF0WBsU', 12: 'CvFH_6DNRCY', 13: 'rzeLynj1GYM', 14: 'vk6014HuxcE', 15: 'pSUydWEqKwE', 16: '4iFP_wd6QU8', 17: 'nuU2YHtxMik', 18: 'yKNxeF4KMsY', 19: 'm4jnfcX41rw', 20: '0tAuAwhO6kk' };
@@ -4383,15 +4386,15 @@ function noSound() {
 
 /* ===================== music sections under 몸의 상태 (like other music apps) ===================== */
 function musicHTML(k) {
-  var MREC = { first: [0, 19, 11, 9, 15], wake: [0, 9, 15, 10, 2], tired: [5, 16, 17, 6, 13], wrap: [16, 4, 19, 12, 7] };
+  var MREC = { first: [0, 19, 17, 5, 16], wake: [0, 19, 16, 17, 5], tired: [5, 17, 0, 19, 16], wrap: [16, 19, 17, 0, 5] };
   var MBODY = { first: '아침 7시', wake: '아침 7시', tired: '오후 3시', wrap: '밤 10시' };
   var MPL = [
-    { t: '아침 7시 출근길', d: '몸이 막 깨어날 때', s: [0, 9, 15, 10], c: '#ffd6b8', g: 0, k: 'MORNING' },
-    { t: '오후 졸음 깨우기', d: '심박을 살짝 올려요', s: [5, 10, 14, 6], c: '#d4ff3a', g: 10, k: 'AFTERNOON' },
-    { t: '휴게 30분 리셋', d: '숨 고르기 좋은 곡', s: [12, 8, 4, 19], c: '#cdeedd', g: 8, k: 'BREAK' },
-    { t: '밤 산책 시티팝', d: '도쿄 · 서울의 밤', s: [17, 6, 16, 5], c: '#e0c8f5', g: 6, k: 'NIGHT' }
+    { t: '아침 7시 출근길', d: '몸이 막 깨어날 때', s: [0, 19, 16, 17], c: '#ffd6b8', g: 0, k: 'MORNING' },
+    { t: '오후 졸음 깨우기', d: '심박을 살짝 올려요', s: [5, 17, 0, 19], c: '#d4ff3a', g: 10, k: 'AFTERNOON' },
+    { t: '휴게 30분 리셋', d: '숨 고르기 좋은 곡', s: [16, 19, 0, 17], c: '#cdeedd', g: 8, k: 'BREAK' },
+    { t: '밤 산책 시티팝', d: '도쿄 · 서울의 밤', s: [17, 5, 16, 19], c: '#e0c8f5', g: 6, k: 'NIGHT' }
   ];
-  var MRECENT = [5, 16, 17, 19, 0, 2];
+  var MRECENT = [5, 16, 17, 19, 0];
   
   var rec = MREC[k] || MREC.wake, bt = MBODY[k] || '아침 7시';
   var row = function (i, n) { var s = SONGS[i]; return '<div class="mrow tap" data-song="' + i + '"><span class="mn">' + n + '</span><div class="art" data-art="' + i + '"></div><div class="mt"><b>' + s.t + '</b><small>' + s.a + ' · ' + s.c + '</small></div><button class="play js-play mp" data-song="' + i + '" aria-label="재생">' + svg('play', 14).replace('<svg', '<svg class="i-play"') + svg('pause', 14).replace('<svg', '<svg class="i-pause"') + '</button></div>'; };
@@ -4429,7 +4432,7 @@ function musicHTML(k) {
   var fmt = function (s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   function pickNext(c, hr) {
     var target = mode === 'calm' ? hr - 12 : mode === 'boost' ? hr + 18 : hr + 2, best = -1, bd = 1e9;
-    SONGS.forEach(function (s, i) { if (i === c) return; var d = Math.abs(bpmOf(s) - target); if (d < bd) { bd = d; best = i; } });
+    SONGS.forEach(function (s, i) { if (i === c || REAL.indexOf(i) < 0) return; var d = Math.abs(bpmOf(s) - target); if (d < bd) { bd = d; best = i; } });
     return best < 0 ? (c + 1) % SONGS.length : best;
   }
   function paint() {
@@ -4505,7 +4508,7 @@ function dzLookup(s) {
 /* ===================== v18r · Break flow: intro popup → 쉴 시간 정하기 (+ 스케줄 연동) → 휴게 시작 → countdown + music ===================== */
 (function () {
   var phone = document.getElementById('phone') || document.body;
-  var BREAK_SONGS = [12, 4, 8, 7, 13, 20];
+  var BREAK_SONGS = [16, 19, 17, 0, 5];
   var st = { mins: 30, run: false, saved: {}, cal: null, bi: 0 };
   try { st.saved = JSON.parse(localStorage.getItem('synco.saved') || '{}'); st.cal = localStorage.getItem('synco.cal'); } catch (e) {}
   window.__brkRun = false;
@@ -4525,7 +4528,7 @@ function dzLookup(s) {
       + '<div class="bk-sub">휴게를 시작하기 전이에요</div>'
       + '<i class="p1patch bk-cardp" style="left:31px;top:154px;width:331px;height:72px;background:#fff"></i>'
       + '<div class="bk-card"><div class="bk-ready"><span class="bk-ic"></span><div class="bk-tx"><b class="bk-t1">휴게 30분</b><small>눌러서 쉴 시간 조정하기</small></div><span class="bk-chev">›</span></div>'
-      + '<div class="bk-now"><div class="art bk-art" data-art="12"></div><div class="bk-tx"><b class="bk-song">Clair de Lune</b><small class="bk-art2">Claude Debussy</small></div><span class="bk-eq"><i></i><i></i><i></i></span><button class="bk-save" aria-label="현재 듣는 곡 저장하기"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div>'
+      + '<div class="bk-now"><div class="art bk-art" data-art="16"></div><div class="bk-tx"><b class="bk-song">Square (2017)</b><small class="bk-art2">백예린</small></div><span class="bk-eq"><i></i><i></i><i></i></span><button class="bk-save" aria-label="현재 듣는 곡 저장하기"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div>'
       + '<button class="bk-skip" data-sk="-1" style="left:104px;top:664px" aria-label="이전 곡"></button><button class="bk-skip" data-sk="1" style="left:248px;top:664px" aria-label="다음 곡"></button>'
       + '<div class="bk-go"><i class="p1patch" style="left:-4px;top:-14px;width:353px;height:96px"></i><button class="bk-start">휴게 시작</button><small class="bk-hint">시작하면 타이머와 휴게 음악이 함께 시작돼요</small></div>';
     var fh = fgc.querySelector('.fh'); fh ? fh.insertAdjacentHTML('beforebegin', html) : fgc.insertAdjacentHTML('beforeend', html);
