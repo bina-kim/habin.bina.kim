@@ -2011,6 +2011,13 @@ body.bk-ready-state .bk-now,body:not(.bk-ready-state) .bk-ready,body:not(.bk-rea
 .bld .bring{left:45px;top:246px;width:300px;height:300px}
 .bk-skip{position:absolute;width:44px;height:44px;border-radius:50%;background:transparent;z-index:31}
 body.bk-ready-state .bk-skip{display:none}
+
+.bk-title{position:absolute;left:24px;top:64px;margin:0;z-index:3}
+.bk-hl{position:absolute;left:40px;top:752px;width:313px;z-index:30}
+.bk-hlh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.bk-hlh b{font:700 15px var(--font);color:#111113}.bk-hlh span{font:500 12px var(--font);color:#8e8e97}
+.bk-hlr{display:flex;align-items:center;gap:12px;height:62px}
+.bk-hla{width:44px;height:44px;border-radius:50%;position:relative;overflow:hidden;flex:none}
+.bk-hlr .bk-tx b{font-size:17px}.bk-hlp{width:38px;height:38px;flex:none}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -4525,6 +4532,9 @@ function dzLookup(s) {
     var fgc = $('section[data-s="' + id + '"] .fgc'); if (!fgc) return;
     var html = '<i class="p1patch" style="left:314px;top:60px;width:66px;height:66px"></i>'
       + '<i class="p1patch" style="left:20px;top:114px;width:290px;height:22px"></i>'
+      + '<i class="p1patch" style="left:18px;top:60px;width:170px;height:54px"></i><div class="bigt bk-title"><h1>Break</h1></div>'
+      + '<i class="p1patch" style="left:31px;top:747px;width:331px;height:148px;background:#fcfbfc"></i>'
+      + '<div class="bk-hl"><div class="bk-hlh"><b>좋아하는 곡 하이라이트</b><span>5곡 · 18분</span></div><div class="bk-hlr" data-r="0"></div><div class="bk-hlr" data-r="1"></div></div>'
       + '<div class="bk-sub">휴게를 시작하기 전이에요</div>'
       + '<i class="p1patch bk-cardp" style="left:31px;top:154px;width:331px;height:72px;background:#fff"></i>'
       + '<div class="bk-card"><div class="bk-ready"><span class="bk-ic"></span><div class="bk-tx"><b class="bk-t1">휴게 30분</b><small>눌러서 쉴 시간 조정하기</small></div><span class="bk-chev">›</span></div>'
@@ -4550,6 +4560,13 @@ function dzLookup(s) {
     if (typeof paintArt === 'function') document.querySelectorAll('.bk-now').forEach(function (n) { paintArt(n); });
     var vi = st.run ? c : BREAK_SONGS[st.bi % BREAK_SONGS.length];
     var vk = vi + '|' + ((SONGS[vi] || {}).cover || ''); if (vk !== vinCur) { vinCur = vk; var h = vin(coverOf(vi)); document.querySelectorAll('.bld .bv').forEach(function (b) { b.innerHTML = h; }); }
+    var bk = BREAK_SONGS.indexOf(c); if (bk < 0) bk = (st.bi - 1 + BREAK_SONGS.length) % BREAK_SONGS.length;
+    var rows = [[BREAK_SONGS[(bk + 1) % BREAK_SONGS.length], st.run ? '다음 곡' : '첫 곡'], [BREAK_SONGS[(bk + 2) % BREAK_SONGS.length], '하이라이트 0:52']];
+    if (!st.run) rows[0][0] = BREAK_SONGS[st.bi % BREAK_SONGS.length], rows[1][0] = BREAK_SONGS[(st.bi + 1) % BREAK_SONGS.length];
+    var rk = rows.map(function (r) { return r[0] + r[1]; }).join('|');
+    if (rk !== paintBreak.rk) { paintBreak.rk = rk; document.querySelectorAll('.bk-hlr').forEach(function (el) { var r = rows[+el.dataset.r], sg = SONGS[r[0]];
+      el.innerHTML = '<div class="art bk-hla" data-art="' + r[0] + '"></div><div class="bk-tx"><b>' + sg.t + '</b><small>' + sg.a + ' · ' + r[1] + '</small></div><button class="play js-play bk-hlp" data-song="' + r[0] + '" aria-label="재생">' + svg('play', 16).replace('<svg', '<svg class="i-play"') + svg('pause', 16).replace('<svg', '<svg class="i-pause"') + '</button>'; });
+      if (typeof paintArt === 'function') document.querySelectorAll('.bk-hl').forEach(function (h) { paintArt(h); }); }
     var sv = !!st.saved[c];
     document.querySelectorAll('.bk-save').forEach(function (b) { b.classList.toggle('on', sv); b.querySelector('span').textContent = sv ? '저장됨' : '저장'; });
     document.querySelectorAll('.bk-now').forEach(function (n) { n.classList.toggle('playing', !!playing); });
