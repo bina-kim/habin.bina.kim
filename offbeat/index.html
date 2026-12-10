@@ -1853,6 +1853,25 @@ body{background:#e9e9ee}@media (max-width:500px){body{background:#fbfbfb}}
 @keyframes lsup{0%,100%{transform:translate(-50%,0);opacity:.75}50%{transform:translate(-50%,-5px);opacity:1}}
 .ls .island{background:#000!important}
 .ls .isl-wave i{background:#d7ff3a!important}
+/* ===== v18q · 지금 몸의 상태 (below the home song list) ===== */
+#hbody2 .sec{display:flex;align-items:center;justify-content:space-between}
+#hbody2 .bchip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:rgba(17,17,19,.06);font:600 12px/1 "Noto Sans KR",sans-serif;color:#111113}
+#hbody2 .bchip i{width:7px;height:7px;border-radius:50%;background:#ff5a73;animation:bbeat 1s ease-in-out infinite}
+@keyframes bbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.5)}30%{transform:scale(1)}}
+#hbody2 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#hbody2 .bt{position:relative;padding:14px 16px 12px;border-radius:22px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(70,70,120,.05),0 12px 28px rgba(70,70,120,.08);overflow:hidden;min-height:104px}
+#hbody2 .bt .k{font:500 12px/16px "Noto Sans KR",sans-serif;color:#8e8e97;display:flex;align-items:center;gap:6px}
+#hbody2 .bt .v{display:flex;align-items:baseline;gap:3px;margin-top:6px;font:600 30px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:#111113;font-variant-numeric:tabular-nums}
+#hbody2 .bt .v small{font:500 13px/1 "Space Grotesk","Noto Sans KR",sans-serif;color:#8e8e97;letter-spacing:0}
+#hbody2 .bt .s{margin-top:4px;font:400 11px/15px "Noto Sans KR",sans-serif;color:#8e8e97}
+#hbody2 .bt svg.spark{position:absolute;right:12px;top:14px;width:64px;height:26px;overflow:visible}
+#hbody2 .bt.hr .v b{color:#ff5a73}
+#hbody2 .bt.hr .heart{display:inline-block;animation:bbeat 1s ease-in-out infinite;color:#ff5a73}
+#hbody2 .ecg{stroke:#ff5a73;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:140;animation:becg 1.6s linear infinite}
+@keyframes becg{from{stroke-dashoffset:140}to{stroke-dashoffset:-140}}
+#hbody2 .bar{height:6px;border-radius:3px;background:rgba(17,17,19,.08);margin-top:10px;overflow:hidden}
+#hbody2 .bar i{display:block;height:100%;border-radius:3px;background:var(--c,#7cc8ff);width:0;transition:width 1.1s cubic-bezier(.2,.9,.3,1)}
+#hbody2 .foot{margin-top:10px;font:400 12px/17px "Noto Sans KR",sans-serif;color:#8e8e97;display:flex;align-items:center;gap:6px}
 body.fgon .home-ind{display:none}</style>
 </head>
 <body>
@@ -1869,7 +1888,7 @@ body.fgon .home-ind{display:none}</style>
     <section class="screen" data-s="home">
       <div class="pad homehead">
         <div class="bigt" data-r><h1>Now</h1><div style="display:flex;gap:8px"><button class="ib2 tap" data-go="lock" aria-label="알림" data-ic="bell"></button><button class="ib2 tap" data-go="search" aria-label="디스커버" data-ic="sliders"></button></div></div>
-        <div class="nowline" data-r><span class="chip bodyt"><i class="dot live"></i><b>몸의 시각</b><span id="hchip2">오전 7:12 · 런던과 같은 시각</span></span><b id="hstate2" hidden></b></div>
+        <div class="nowline" data-r><span class="chip bodyt"><i class="dot live"></i><b>몸의 시각</b><span id="hchip2">오전 7:12</span></span><b id="hstate2" hidden></b></div>
       </div>
       <div class="deck" id="deck" data-r></div>
       <div class="deckdots" id="deckdots"></div>
@@ -1907,6 +1926,7 @@ body.fgon .home-ind{display:none}</style>
           <div class="sec"><h2 class="t2" id="hsongT">아침 7시 런던에 어울리는 곡</h2></div>
           <div class="glass list js-songlist"></div>
         </div>
+        <div data-r style="--i:2" id="hbody2"></div>
         <div class="h-more" data-r style="--i:2">
           <div class="sec"><h2 class="t2">지금 같은 시각의 도시 믹스</h2><button class="more tap" data-go="cities">전체 보기 ›</button></div>
           <div class="carousel" id="mixes"></div>
@@ -3098,10 +3118,10 @@ function deckFx() { const dk = $('#deck'); if (!dk) return; const mid = dk.scrol
 /* ---------- Home states (B0–B3) ---------- */
 let rhythm = false, HS = 'first';
 const HOME = {
-  first: { label: '첫 진입', city: '런던', h: 7, m: 12, ap: 'AM', loc: '런던 현지 07:12', sky: ['#8c9db0', '#b9c3ce', '#ebd3d3'], sun: '#f7eeea', songT: '이런 곡부터 들어보세요', songs: [0, 3, 8] },
-  wake: { label: '막 깨어남', city: '런던', h: 7, m: 12, ap: 'AM', loc: '런던 현지 07:12', sky: ['#8c9db0', '#b9c3ce', '#ebd3d3'], sun: '#f7eeea', songT: '아침 7시 런던에 어울리는 곡', songs: [0, 1, 2] },
-  tired: { label: '피로 감지', city: '뉴욕', h: 11, m: 4, ap: 'AM', loc: '뉴욕 현지 11:04', sky: ['#7d8aa3', '#a7b6cb', '#dcd8e8'], sun: '#ffffff', songT: '지금 긴장을 풀어줄 곡', songs: [9, 10, 5] },
-  wrap: { label: '마무리', city: '런던', h: 8, m: 2, ap: 'PM', loc: '런던 현지 20:02', sky: ['#a58aa8', '#d9b0b8', '#f3d3c8'], sun: '#ffe6d6', songT: '하루를 정리하는 곡', songs: [11, 4, 12] }
+  first: { label: '첫 진입', city: '런던', h: 7, m: 12, ap: 'AM', loc: '런던 현지 07:12', sky: ['#8c9db0', '#b9c3ce', '#ebd3d3'], sun: '#f7eeea', songT: '이런 곡부터 들어보세요', songs: [0, 19, 17] },
+  wake: { label: '막 깨어남', city: '런던', h: 7, m: 12, ap: 'AM', loc: '런던 현지 07:12', sky: ['#8c9db0', '#b9c3ce', '#ebd3d3'], sun: '#f7eeea', songT: '아침 7시 런던에 어울리는 곡', songs: [0, 19, 5] },
+  tired: { label: '피로 감지', city: '뉴욕', h: 11, m: 4, ap: 'AM', loc: '뉴욕 현지 11:04', sky: ['#7d8aa3', '#a7b6cb', '#dcd8e8'], sun: '#ffffff', songT: '지금 긴장을 풀어줄 곡', songs: [5, 16, 17] },
+  wrap: { label: '마무리', city: '런던', h: 8, m: 2, ap: 'PM', loc: '런던 현지 20:02', sky: ['#a58aa8', '#d9b0b8', '#f3d3c8'], sun: '#ffe6d6', songT: '하루를 정리하는 곡', songs: [16, 17, 0] }
 };
 $('#statepick').innerHTML = Object.entries(HOME).map(([k, v]) => `<button data-hs="${k}">${v.label}</button>`).join('');
 $('#statepick').addEventListener('click', e => { const b = e.target.closest('[data-hs]'); if (b) setHome(b.dataset.hs, true); });
@@ -3126,7 +3146,7 @@ function deco(root) { $$('[data-ic]', root).forEach(el => { if (!el.querySelecto
   $$('.play', root).forEach(b => { if (b.querySelector('.i-play')) return; const sz = Math.round(parseFloat(b.style.width) * .45) || 18; b.innerHTML = svg('play', sz).replace('<svg', '<svg class="i-play"') + svg('pause', sz).replace('<svg', '<svg class="i-pause"'); });
   paintArt(root); }
 function setHome(k, anim) {
-  HS = k; const h = HOME[k]; renderDeck(k); if ($('#hstate2')) { $('#hstate2').textContent = h.label; $('#hchip2').textContent = `${h.ap === 'AM' ? '오전' : '오후'} ${h.h}:${String(h.m).padStart(2, '0')} · ${h.city}과 같은 시각`; }
+  HS = k; const h = HOME[k]; renderDeck(k); if ($('#hstate2')) { $('#hstate2').textContent = h.label; $('#hchip2').textContent = `${h.ap === 'AM' ? '오전' : '오후'} ${h.h}:${String(h.m).padStart(2, '0')}`; }
   $$('#statepick button').forEach(b => b.classList.toggle('on', b.dataset.hs === k));
   $('#hchip').textContent = `${h.city} · ${h.ap === 'AM' ? '오전' : '오후'} ${h.h}:${String(h.m).padStart(2, '0')}`;
   $('#hh').textContent = h.h; mm = h.m; const ms = String(h.m).padStart(2, '0'); $('#m1').textContent = ms[0]; $('#m2').textContent = ms[1];
@@ -3135,6 +3155,7 @@ function setHome(k, anim) {
   $('#hnow').innerHTML = nowCard[k](); $('#hbody').innerHTML = bodyCard[k](); $('#hbody').style.display = k === 'first' ? 'none' : '';
   $('#hextra').innerHTML = extraCard[k](); $('#hextra').style.display = extraCard[k]() ? '' : 'none';
   $('.js-songlist').innerHTML = h.songs.map(i => songRow(i)).join('');
+  if (typeof renderBody2 === 'function') renderBody2(k);
   deco($('[data-s=home]')); countUp($('[data-s=home]')); syncPlay();
   if (anim) ['#hnow', '#hbody', '#hextra'].forEach((q, i) => $(q).animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: i * 70, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
 }
@@ -4027,8 +4048,6 @@ function deckFx() {}
   });
 })();
 
-/* 지금 듣기 → play it and open the player */
-document.addEventListener('click', e => { const db = e.target.closest('#deck .dbtn'); if (!db) return; setTimeout(() => { if (!playing) { playing = true; syncPlay(); } figGo('11_6078'); }, 80); });
 
 window.__P1ART=["<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"vg0\" x1=\"0\" y1=\"16.8\" x2=\"0\" y2=\"195.2\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#FFB38A\"/><stop offset=\".6\" stop-color=\"#FFE3C2\"/><stop offset=\"1\" stop-color=\"#FFD1B0\"/></linearGradient><clipPath id=\"vc0\"><circle cx=\"106\" cy=\"106\" r=\"89.2\"/></clipPath></defs><circle cx=\"106\" cy=\"106\" r=\"106\" fill=\"#111113\"/><circle cx=\"106\" cy=\"106\" r=\"102.2\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><circle cx=\"106\" cy=\"106\" r=\"99.7\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><circle cx=\"106\" cy=\"106\" r=\"97.2\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><circle cx=\"106\" cy=\"106\" r=\"94.6\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><circle cx=\"106\" cy=\"106\" r=\"92.1\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><g clip-path=\"url(#vc0)\"><rect x=\"16.8\" y=\"16.8\" width=\"178.4\" height=\"178.4\" fill=\"url(#vg0)\"/><circle cx=\"87.8\" cy=\"109.6\" r=\"23.2\" fill=\"#FFF2C4\" opacity=\".95\"/><rect x=\"16.8\" y=\"101.6\" width=\"23.9\" height=\"118.5\" fill=\"#C98A86\"/><rect x=\"41.8\" y=\"106.8\" width=\"19.4\" height=\"113.3\" fill=\"#C98A86\"/><rect x=\"62.3\" y=\"99.8\" width=\"24.4\" height=\"120.3\" fill=\"#C98A86\"/><rect x=\"87.8\" y=\"97.8\" width=\"15.0\" height=\"122.3\" fill=\"#C98A86\"/><rect x=\"103.9\" y=\"88.5\" width=\"24.2\" height=\"131.6\" fill=\"#C98A86\"/><rect x=\"129\" y=\"91.8\" width=\"14.8\" height=\"128.3\" fill=\"#C98A86\"/><rect x=\"144.9\" y=\"116\" width=\"20.1\" height=\"104.1\" fill=\"#C98A86\"/><rect x=\"166.1\" y=\"88\" width=\"23.4\" height=\"132.1\" fill=\"#C98A86\"/><rect x=\"190.5\" y=\"110.3\" width=\"22.9\" height=\"109.8\" fill=\"#C98A86\"/><rect x=\"134.5\" y=\"70.3\" width=\"12.5\" height=\"89.2\" fill=\"#7A4F5A\"/><path d=\"M134.5 70.3L140.8 52.5L147 70.3Z\" fill=\"#7A4F5A\"/><circle cx=\"140.8\" cy=\"84.6\" r=\"3.9\" fill=\"#FFD1B0\"/><rect x=\"13.3\" y=\"148\" width=\"17.1\" height=\"57.9\" fill=\"#7A4F5A\"/><rect x=\"32.2\" y=\"140.4\" width=\"28.9\" height=\"65.5\" fill=\"#7A4F5A\"/><rect x=\"62.8\" y=\"147.3\" width=\"28.2\" height=\"58.6\" fill=\"#7A4F5A\"/><rect x=\"92.8\" y=\"137.9\" width=\"18.7\" height=\"68.0\" fill=\"#7A4F5A\"/><rect x=\"113.3\" y=\"137.7\" width=\"14.5\" height=\"68.2\" fill=\"#7A4F5A\"/><rect x=\"129.5\" y=\"142.9\" width=\"22.5\" height=\"63.0\" fill=\"#7A4F5A\"/><rect x=\"153.8\" y=\"141.9\" width=\"18.0\" height=\"64.0\" fill=\"#7A4F5A\"/><rect x=\"173.6\" y=\"146.4\" width=\"13.0\" height=\"59.5\" fill=\"#7A4F5A\"/><rect x=\"188.4\" y=\"155.3\" width=\"18.5\" height=\"50.6\" fill=\"#7A4F5A\"/></g><circle cx=\"106\" cy=\"106\" r=\"10.1\" fill=\"#fff\"/><circle cx=\"106\" cy=\"106\" r=\"9.5\" stroke-width=\"1.3\" stroke=\"#111113\" stroke-opacity=\".1\" fill=\"none\"/></svg>", "<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"vg1\" x1=\"0\" y1=\"16.8\" x2=\"0\" y2=\"195.2\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#5AA9F2\"/><stop offset=\".6\" stop-color=\"#BFE1FF\"/><stop offset=\"1\" stop-color=\"#E8F4FF\"/></linearGradient><clipPath id=\"vc1\"><circle cx=\"106\" cy=\"106\" r=\"89.2\"/></clipPath></defs><circle cx=\"106\" cy=\"106\" r=\"106\" fill=\"#111113\"/><circle cx=\"106\" cy=\"106\" r=\"102.2\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><circle cx=\"106\" cy=\"106\" r=\"99.7\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><circle cx=\"106\" cy=\"106\" r=\"97.2\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><circle cx=\"106\" cy=\"106\" r=\"94.6\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><circle cx=\"106\" cy=\"106\" r=\"92.1\" stroke-width=\"0.8\" stroke=\"#303034\" fill=\"none\"/><g clip-path=\"url(#vc1)\"><rect x=\"16.8\" y=\"16.8\" width=\"178.4\" height=\"178.4\" fill=\"url(#vg1)\"/><circle cx=\"74.6\" cy=\"59.6\" r=\"23.2\" fill=\"#FFF8D8\" opacity=\".95\"/><rect x=\"16.8\" y=\"93.2\" width=\"20.7\" height=\"126.9\" fill=\"#7AA2C8\"/><rect x=\"38.6\" y=\"104.3\" width=\"18.5\" height=\"115.8\" fill=\"#7AA2C8\"/><rect x=\"58.2\" y=\"105.2\" width=\"16.8\" height=\"114.9\" fill=\"#7AA2C8\"/><rect x=\"76\" y=\"98.5\" width=\"11.8\" height=\"121.6\" fill=\"#7AA2C8\"/><rect x=\"88.9\" y=\"87.9\" width=\"17.5\" height=\"132.2\" fill=\"#7AA2C8\"/><rect x=\"107.4\" y=\"87.5\" width=\"23.9\" height=\"132.6\" fill=\"#7AA2C8\"/><rect x=\"132.6\" y=\"104.1\" width=\"15.3\" height=\"116.0\" fill=\"#7AA2C8\"/><rect x=\"149\" y=\"93.6\" width=\"14.4\" height=\"126.5\" fill=\"#7AA2C8\"/><rect x=\"164.3\" y=\"87.5\" width=\"9.5\" height=\"132.6\" fill=\"#7AA2C8\"/><rect x=\"175\" y=\"97\" width=\"20.5\" height=\"123.1\" fill=\"#7AA2C8\"/><path d=\"M127.4 163.1L139.9 56.1L152.4 163.1Z M132.8 127.4H147\" fill=\"#2F4A6B\" stroke=\"#2F4A6B\" stroke-width=\"2.1\"/><path d=\"M135.4 163.1C138.4 146.4 141.4 146.4 144.3 163.1Z\" fill=\"#E8F4FF\"/><rect x=\"13.3\" y=\"150.7\" width=\"19.6\" height=\"55.2\" fill=\"#2F4A6B\"/><rect x=\"34.7\" y=\"140.4\" width=\"14.9\" height=\"65.5\" fill=\"#2F4A6B\"/><rect x=\"51.4\" y=\"147.4\" width=\"21.8\" height=\"58.5\" fill=\"#2F4A6B\"/><rect x=\"75.1\" y=\"132.6\" width=\"30.9\" height=\"73.3\" fill=\"#2F4A6B\"/><rect x=\"107.6\" y=\"138.1\" width=\"23.2\" height=\"67.8\" fill=\"#2F4A6B\"/><rect x=\"132.8\" y=\"151.7\" width=\"12.4\" height=\"54.2\" fill=\"#2F4A6B\"/><rect x=\"147\" y=\"153.6\" width=\"20\" height=\"52.3\" fill=\"#2F4A6B\"/><rect x=\"168.8\" y=\"147.2\" width=\"24.6\" height=\"58.7\" fill=\"#2F4A6B\"/></g><circle cx=\"106\" cy=\"106\" r=\"10.1\" fill=\"#fff\"/><circle cx=\"106\" cy=\"106\" r=\"9.5\" stroke-width=\"1.3\" stroke=\"#111113\" stroke-opacity=\".1\" fill=\"none\"/></svg>"];
 /* ===================== v18e · P1 player: the Figma Motion timeline (12 s loop) ===================== */
@@ -4181,6 +4200,25 @@ window.__P1ART=["<svg viewBox=\"0 0 212 212\" xmlns=\"http://www.w3.org/2000/svg
   const sec = root.closest('section');
   let wasOn = false; new MutationObserver(() => { const on = sec.classList.contains('on'); if (on && !wasOn && !reduce) { v = 24; shown = ''; render(); go(30); } wasOn = on; }).observe(sec, { attributes: true, attributeFilter: ['class'] });
 })();
+
+/* ===================== v18q · 지금 몸의 상태 ===================== */
+var BODY2 = {
+  first: { st: '막 깨어남', c: '#ff5a73', hr: 62, t: [['수면', '5', 'h 40m', '권장 7h의 81%', 81, '#7cc8ff'], ['HRV', '48', 'ms', '평소보다 안정적', 70, '#3ec4a0'], ['걸음', '1,240', '보', '기상 후 22분', 18, '#ffb86b']] },
+  wake: { st: '막 깨어남', c: '#ff5a73', hr: 62, t: [['수면', '5', 'h 40m', '권장 7h의 81%', 81, '#7cc8ff'], ['HRV', '48', 'ms', '평소보다 안정적', 70, '#3ec4a0'], ['걸음', '1,240', '보', '기상 후 22분', 18, '#ffb86b']] },
+  tired: { st: '근무 중 · 피로', c: '#ff9a3c', hr: 88, t: [['HRV', '24', 'ms', '평소보다 낮아요', 34, '#ff9a3c'], ['근무', '4', 'h 02m', '다음 휴게 01:30', 50, '#7cc8ff'], ['수면', '4', 'h 10m', '어젯밤', 59, '#b89cff']] },
+  wrap: { st: '하루 마무리', c: '#b89cff', hr: 72, t: [['근무', '8', 'h 12m', '오늘 근무 완료', 100, '#7cc8ff'], ['걸음', '9,840', '보', '목표의 98%', 98, '#ffb86b'], ['수면 예정', '23', ':30', '몸의 시각 밤 11시', 60, '#b89cff']] } };
+var b2hr = 62, b2t = 0;
+function renderBody2(k) {
+  const el = $("#hbody2"); if (!el || !BODY2) return; const d = BODY2[k] || BODY2.first; b2hr = d.hr;
+  el.innerHTML = `<div class="sec"><h2 class="t2">지금 몸의 상태</h2><span class="bchip"><i style="background:${d.c}"></i>${d.st}</span></div>
+    <div class="bgrid"><div class="bt hr"><span class="k"><span class="heart">♥</span>심박</span><span class="v"><b class="js-hr">${d.hr}</b><small>bpm</small></span><span class="s">Apple Watch · 실시간</span>
+      <svg class="spark" viewBox="0 0 64 26"><path class="ecg" d="M0 16 H16 L20 10 L24 22 L29 2 L34 24 L38 16 H64"/></svg></div>
+      ${d.t.map(([lab, v, u, s, p, c]) => `<div class="bt"><span class="k">${lab}</span><span class="v">${v}<small>${u}</small></span><span class="s">${s}</span><div class="bar" style="--c:${c}"><i data-w="${p}"></i></div></div>`).join('')}</div>
+    <p class="foot">몸의 시각은 기상 시간 · 심박 · 수면으로 계산해요</p>`;
+  requestAnimationFrame(() => setTimeout(() => $$('#hbody2 .bar i').forEach(i => i.style.width = i.dataset.w + '%'), 120));
+}
+setInterval(() => { const e = $('#hbody2 .js-hr'); if (!e || !$('[data-s=home]').classList.contains('on')) return; b2t++; const v = b2hr + Math.round(Math.sin(b2t * 1.7) * 2 + (Math.random() - .5) * 2); e.textContent = v; }, 2200);
+renderBody2(typeof HS !== 'undefined' ? HS : 'wake');
 
 window.__cur = () => cur;
 /* ===================== v18j · Awake page + vertical feed ===================== */
