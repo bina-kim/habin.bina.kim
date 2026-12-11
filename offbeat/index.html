@@ -1950,6 +1950,12 @@ body.p1-playing #p1d .p1v{animation-play-state:running}
 
 .mos.one{display:block}.mos.one .art{position:absolute;inset:0;width:100%;height:100%}
 .mpt{position:absolute;left:10px;top:10px;height:20px;line-height:20px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.85);font:700 10px var(--font);letter-spacing:.06em;color:#111113}
+/* play buttons inside lists: keep them in the row (a deck-card rule made them absolute) */
+.mrow .play,.ms-pl,.pk-pl,.bk-hlp,.ps-play,.ps-ipl,.psd-play{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none}
+.mrow .mp{width:36px;height:36px;background:#f2f2f5!important;color:#111113!important;box-shadow:none}
+.mrow .mp svg{width:14px;height:14px}
+.mrow .mp.playing{background:#111113!important;color:#d4ff3a!important}
+.mrow{cursor:pointer}
 /* v18r · Break flow */
 .bld .bt i.tick{animation:none!important;transform:none!important}
 .bk-sub{position:absolute;left:24px;top:116px;font:500 13px var(--font);color:#8e8e97;z-index:3}
